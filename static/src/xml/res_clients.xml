@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+
+    <!-- Tree View Template -->
+    <t t-name="ClientsListTreeHeader">
+        <script>
+            $(".assets_home_nav").bind("click", (function() {
+            $(".o_menu_brand").click();
+            }));
+            $(".create_employee_asset_header").bind("click", (function() {
+            $(".create_employee_asset_form").click();
+            }));
+            $(".import_employee_asset_header").bind("click", (function(){
+            $(".import_employee_asset_form").click();
+            }));
+            $(".allocate_employee_assets_header").bind("click", (function(){
+            $(".allocate_employee_assets_form").click();
+            }));
+            $(".deallocate_employee_assets_header").bind("click", (function(){
+            $(".deallocate_employee_assets_form").click();
+            }));
+        </script>
+        <style>
+            .assets_home_nav a:hover{color: var(--color-primary-dft) !important;}
+        </style>
+        <div class="page-title">
+            <div class="container-outer">
+                <h2>Clients</h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item active assets_home_nav">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">Clients</li>
+                </ol>
+                <ul class="list-links right" t-if="session and session.is_admin == true">
+                    <li class="employee_tree_actions"> <!-- style="display:none;" -->
+                        <div class="dropdown">
+                            <a href="javascript:;"
+                               class="btn btn-outline-primary employee_asset_actions_button_header dropdown-toggle employee_selected_action"
+                               data-bs-toggle="dropdown" style="display:none;">Actions
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item allocate_employee_assets_header employee_selected_action"
+                                       href="javascript:;">Allocate
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item deallocate_employee_assets_header employee_selected_action"
+                                       href="javascript:;" style="display:none;">De-Allocate
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <!--               <li>-->
+                    <!--                  <div class="dropdown">-->
+                    <!--                     <button class="btn btn-outline-primary import_employee_asset_header">Import</button>-->
+                    <!--                     <button class="btn btn-outline-primary create_employee_asset_header">Create</button>-->
+                    <!--                  </div>-->
+                    <!--               </li>-->
+                </ul>
+            </div>
+        </div>
+    </t>
+
+
+    <t t-name="ClientsTreeViewTemplate">
+
+        <style>
+            .clients_profile_tree{cursor: pointer;}
+            .select_tree_view_filter .select9-selection.select9-selection--single{
+            height: 34px !important;
+            padding-top: 3px !important;
+            border:1px solid #ccc !important;
+            }
+            .select_tree_view_filter .select9-selection__arrow{
+            top: 5px !important;
+            }
+            .cand_profile_btn .icon_with_text_btn, .req_btn_items .icon_with_text_btn {
+            padding: 1px 3px !important;
+            }
+            .employee_ftr_search_btn{
+            height: 38px;
+            padding-top: 0px;
+            margin-top: 0px;
+            background: var(--color-primary-drk) !important;
+            border-color: var(--color-primary-drk) !important;
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            line-height: 0px;
+            }
+            .employee_ftr_clear_btn{
+            height: 38px;
+            padding-top: 0px;
+            margin-top: 0px;
+            background: var(--color-primary-drk) !important;
+            border-color: var(--color-primary-drk) !important;
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            line-height: 0px;
+            }
+            .table tr td:nth-child(8){padding-left:35px;}
+            span.tooltip_horizonatal_line{
+            display: inline-block !important;
+            width: 100% !important;
+            border-top: 0.2px solid rgba(125, 125, 125, 0.20);
+            margin-top : 7px !important;
+            padding-top : 5px !important;
+            padding-bottom : 5px !important;
+            }
+            .dataTables_wrapper .dataTables_paginate {
+            float: none !important;
+            text-align: right !important;
+
+            }
+
+    /* Optional: Center the 'info' text ("Showing 0 to 0 of 0 entries") */
+    .dataTables_wrapper .dataTables_info {
+        text-align: center !important;
+        float: none !important;
+    }
+
+<!--    /* Make pagination buttons spaced evenly */-->
+<!--    .dataTables_wrapper .dataTables_paginate .paginate_button {-->
+<!--        display: inline-block;-->
+<!--        padding:5px;-->
+<!--    }-->
+<!--    /* Wrap pagination and info in a flex container */-->
+<!--.dataTables_wrapper .dataTables_info,-->
+.dataTables_wrapper .dataTables_paginate {
+    display:inline-block;
+    text-align: right !important;
+    float: none !important;
+
+}
+
+/* Center pagination buttons */
+<!--.dataTables_wrapper .dataTables_paginate .paginate_button {-->
+<!--    display: inline-block;-->
+<!--    margin: 0 5px;-->
+<!--}-->
+
+<!--/* Optional: Remove weird spacing that Bootstrap may cause */-->
+<!--.dataTables_wrapper .row {-->
+<!--    display: flex;-->
+<!--    justify-content: center;-->
+<!--    flex-wrap: wrap;-->
+<!--}-->
+
+
+        </style>
+<div class="site-content" style="font-size: 16px;">
+    <div class="container-outer" style="padding-right: 8% !important; padding-left: 8% !important;">
+        <div class="inner-content p-2">
+
+            <!-- Filter Row -->
+            <div class="row mb-3 p-1">
+                <!-- Left: Checkbox Filter Buttons -->
+                <div class="col-md-6">
+                    <div class="btn-group" role="group">
+                        <input type="checkbox" class="btn-check" id="employee_ftr_all"
+                               name="employee_exit_status_group_filter" value="All" autocomplete="off"/>
+                        <label class="btn btn-outline-secondary" for="employee_ftr_all"
+                               style="border-top-left-radius: 25px !important; border-bottom-left-radius: 25px !important; font-size:16px !important; border:1px solid #ccc;">
+                            All
+                        </label>
+
+                        <input type="checkbox" class="btn-check" id="employee_ftr_initiated"
+                               name="employee_exit_status_group_filter" value="Active" autocomplete="off" checked="true"/>
+                        <label class="btn btn-outline-secondary" for="employee_ftr_initiated"
+                               style="font-size:16px !important; border:1px solid #ccc;">
+                            Active
+                        </label>
+
+                        <input type="checkbox" class="btn-check" id="employee_ftr_submitted"
+                               name="employee_exit_status_group_filter" value="InActive" autocomplete="off"/>
+                        <label class="btn btn-outline-secondary" for="employee_ftr_submitted"
+                               style="border-top-right-radius: 25px !important; border-bottom-right-radius: 25px !important; font-size:16px !important; border:1px solid #ccc;">
+                            InActive
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Right: Search Input -->
+                <div class="col-md-6 d-flex justify-content-end align-items-center">
+                    <label for="client_filter_search" class="me-2 mb-0">Search</label>
+                    <input id="client_filter_search"
+                           type="search"
+                           class="form-control"
+                           placeholder="Search..."
+                           style="width: 300px; border: 1px solid #CED4DA; font-size: 16px !important;"/>
+                </div>
+            </div>
+
+            <!-- Clients Table -->
+            <div class="col-12 mb-3 mt-1">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <table id="clients-table" class="table tableProfiles"
+                               style="position: relative; top: -35px; width: 100%;">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Company</th>
+                                    <th>Industry</th>
+                                    <th>Payment Term Days</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="result" t-as="res">
+                                    <tr t-att-id="res[0]" >
+                                        <td style="width: 12% !important;">
+                                            <t t-esc="res[0]"/>
+                                        </td>
+                                        <td style="width: 12% !important;">
+                                            <t t-esc="res[1]"/>
+                                        </td>
+                                        <td style="text-transform: capitalize; width: 16% !important;">
+                                            <t t-esc="res[2]"/>
+                                        </td>
+                                        <td style="width: 10% !important; text-overflow: ellipsis; overflow: hidden; max-width: 120px; white-space: nowrap;">
+                                            <t t-esc="res[3]"/>
+                                        </td>
+                                        <td style="width: 10% !important; text-overflow: ellipsis; overflow: hidden; max-width: 120px; white-space: nowrap;">
+                                            <t t-esc="res[4]"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+    </t>
+<t t-name='clients_profile_exit_new_row'>
+      <tr t-att-cand_id="res[0]" >
+         <td style="text-transform:capitalize;width: 16% !important;">
+            <t t-esc="res[0]"/>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[2]"/>
+         </td>
+         <td style="width: 12% !important;">
+            <t t-esc="res[3]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[4]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[1]"/>
+         </td>
+
+<!--         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">-->
+<!--            <span  t-if="res[6] == 'Approved'"  class="badge bg-success"><t t-esc="res[6]"/></span>-->
+<!--            <span  t-if="res[6] == 'Revoked'"  class="badge bg-success"><t t-esc="res[6]"/></span>-->
+<!--            <span  t-if="res[6] == 'Rejected'"  class="badge bg-danger"><t t-esc="res[6]"/></span>-->
+<!--            <span  t-if="res[6] != 'Rejected' and res[6] != 'Approved' and res[6] != 'Revoked'"  class="badge bg-info"><t t-esc="res[6]"/></span>-->
+<!--         </td>-->
+      </tr>
+   </t>
+    <!-- Form View Template -->
+<!--    <t t-name="ClientsFormViewTemplate">-->
+<!--        <div class="card p-3">-->
+<!--            <h3>-->
+<!--                <t t-esc="client.name"/>-->
+<!--            </h3>-->
+<!--            <p>-->
+<!--                <strong>Alias Name:</strong>-->
+<!--                <t t-esc="client.alias_name"/>-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                <strong>Active:</strong>-->
+<!--                <t t-esc="client.is_active and 'Yes' or 'No'"/>-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                <strong>Company:</strong>-->
+<!--                <t t-esc="client.company_id and client.company_id[1] or ''"/>-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                <strong>Website:</strong>-->
+<!--                <t t-esc="client.website"/>-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                <strong>LinkedIn:</strong>-->
+<!--                <t t-esc="client.linkedin_url"/>-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                <strong>Industry:</strong>-->
+<!--                <t t-esc="client.industry_id and client.industry_id[1] or ''"/>-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                <strong>Payment Term Days:</strong>-->
+<!--                <t t-esc="client.payment_term_days"/>-->
+<!--            </p>-->
+<!--            <p>-->
+<!--                <strong>Notes:</strong>-->
+<!--                <t t-esc="client.notes"/>-->
+<!--            </p>-->
+<!--        </div>-->
+<!--    </t>-->
+
+</templates>

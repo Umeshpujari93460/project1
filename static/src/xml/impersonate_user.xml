@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="Impersonate_User">
+        <style>
+            .header_right_sec_parent{
+	            display: flex;
+	            float: left;
+	            padding-top:0.1rem;
+            }
+          <!--   span.select9-container{
+            	width : 225px !important;
+            } -->
+            .impersonate_user_employee_icon{
+            	--aui-icon-size : 25px !important;
+            	cursor : pointer;
+            	margin-top: 10px;
+            }
+            .impersonateUserDpdMenu.show{
+                inset: 0px 0px auto auto !important;
+            }
+            li.select9-results__option{
+                color: black;
+            }
+        </style>
+        <div class="header_right_sec_parent">
+            <div class="header_impersonate">
+            	<div class="dropdown">
+				  <a class="btn dropdown-toggle stop_propagation impersonate_user_employee_icon aui-icon aui-iconfont-people-group mr-4" href="#" role="button" id="impersonateUserDpd" data-bs-toggle="dropdown" aria-expanded="false" style="color:white;"></a>
+				  <ul class="dropdown-menu impersonateUserDpdMenu" aria-labelledby="impersonateUserDpd" style="width:280px;overflow:hidden;">
+				  <div class="row">
+                      <div class="col-sm-9">
+                          <div class="form-floating floating_select_div ml-2">
+			                <select class="form-select select-search impersonate_user" id="impersonate_user_employee"></select>	
+			                <label>Impersonate User</label>
+			            </div>
+			        </div>
+			        <div class="col-sm-3">
+			            <button type="button" class="btn btn-primary btn-lg impersonate_go float-end mr-2 mt-1">Go</button>
+			        </div>
+			      </div>
+				  </ul>
+				</div>
+            </div>
+        </div>
+    </t>
+    <t t-name="Impersonate_User_Options">
+    	<select class="form-select select-search impersonate_user" id="impersonate_user_employee">
+    		<t t-if="datas.length">
+    			<t t-foreach="datas" t-as="data">
+    				<option t-att-value="data['id']">
+					    <t t-esc="data['partner_id'][1]"/>
+					</option>
+    			</t>
+    		</t>
+        </select>
+    </t>
+</templates>

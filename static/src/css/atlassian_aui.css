@@ -1,0 +1,167 @@
+:root{
+	--aui-toggle-default-bg-color: #6b778c;
+    --aui-toggle-default-bg-hover-color: #a5adba;
+    --aui-toggle-button-color: #fff;
+    --aui-toggle-on-color: #00875a;
+    --aui-toggle-on-hover-color: #36b37e;
+    --aui-toggle-disabled-overlay-color: hsla(0, 0%, 100%, 0.5);
+    --aui-toggle-tick-color: #fff;
+    --aui-toggle-cross-color: #fff;
+}
+
+
+aui-toggle {
+    border-radius: 2.16666667em;
+    box-sizing: border-box;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 12px;
+    height: 2.16666667em;
+    padding: 6px 8px;
+    position: relative;
+    vertical-align: initial;
+    width: 60px
+}
+
+aui-toggle .aui-toggle-view .aui-icon {
+    --aui-icon-size: 16px
+}
+
+aui-toggle:before {
+    content: "\00a0"
+}
+
+aui-toggle:after {
+    background-color: initial;
+    border-radius: 2.16666667em;
+    bottom: 0;
+    content: "";
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+aui-toggle:not([disabled]):not([busy]):hover .aui-toggle-input+.aui-toggle-view {
+    background-color: var(--aui-toggle-default-bg-hover-color)
+}
+
+aui-toggle:not([disabled]):not([busy]):hover .aui-toggle-input:checked+.aui-toggle-view {
+    background-color: var(--aui-toggle-on-hover-color)
+}
+
+aui-toggle[busy],
+aui-toggle[disabled] {
+    cursor: auto
+}
+
+aui-toggle[busy] .aui-toggle-input,
+aui-toggle[disabled] .aui-toggle-input {
+    cursor: auto;
+    pointer-events: none
+}
+
+aui-toggle[busy] .aui-toggle-cross:before,
+aui-toggle[busy] .aui-toggle-tick:before {
+    opacity: 0;
+    transition: auto
+}
+
+aui-toggle[busy]:after {
+    background-color: var(--aui-toggle-disabled-overlay-color)
+}
+
+aui-toggle[busy] .aui-icon aui-spinner[size=small] {
+    color: inherit;
+    left: -2px;
+    position: absolute;
+    top: -2px
+}
+
+aui-toggle[disabled] {
+    -webkit-filter: opacity(.5);
+    filter: opacity(.5)
+}
+
+aui-toggle:focus-within {
+    box-shadow: 0 0 0 2px var(--aui-focus);
+    outline-style: none
+}
+
+aui-toggle.active {
+    box-shadow: 0 0 0 2px var(--aui-focus);
+    outline-style: none
+}
+
+.aui-toggle-input {
+    -webkit-appearance: button;
+    -moz-appearance: radio-container;
+    cursor: pointer;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    width: 100%
+}
+
+.aui-toggle-input,
+.aui-toggle-view {
+    border-radius: 2.16666667em;
+    bottom: 0;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0
+}
+
+.aui-toggle-view {
+    background-color: var(--aui-toggle-default-bg-color);
+    box-sizing: border-box;
+    display: block;
+    pointer-events: none;
+    transition: background-color .1s linear
+}
+
+.aui-toggle-view:after {
+    background-color: var(--aui-toggle-button-color);
+    border-radius: 50%;
+    bottom: 2px;
+    content: "";
+    display: block;
+    left: 2px;
+    position: absolute;
+    top: 2px;
+    transition: transform .15s ease-in-out;
+    width: 23px
+}
+
+.aui-toggle-cross,
+.aui-toggle-tick {
+    position: absolute;
+    top: 5px
+}
+
+.aui-toggle-cross:before,
+.aui-toggle-tick:before {
+    transition: opacity .25s ease-in-out
+}
+
+.aui-toggle-tick {
+    color: var(--aui-toggle-tick-color);
+    left: 8px
+}
+
+.aui-toggle-cross {
+    color: var(--aui-toggle-cross-color);
+    right: 8px
+}
+
+.aui-toggle-input.indeterminate-checked+.aui-toggle-view,
+.aui-toggle-input:checked:enabled+.aui-toggle-view {
+    background-color: var(--aui-toggle-on-color)
+}
+
+.aui-toggle-input.indeterminate-checked+.aui-toggle-view:after,
+.aui-toggle-input:checked+.aui-toggle-view:after {
+    transform: translateX(32px)
+}

@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+	<t t-name="ContactsTreeView">
+        <style>
+            .open_contacts_form_view {
+                cursor: pointer;
+                text-decoration-line: underline;
+            }
+            .contacts_ftr_search_btn{
+            	height: 38px;
+			    padding-top: 0px;
+			    margin-top: 0px;
+			    background: var(--color-primary-drk) !important;
+			    border-top-left-radius: 0 !important;
+    			border-bottom-left-radius: 0 !important;
+    			line-height: 0px;
+            }
+            .contacts_ftr_clear_btn{
+            	height: 38px;
+			    padding-top: 0px;
+			    margin-top: 0px;
+			    background: var(--color-primary-drk) !important;
+			    border-top-left-radius: 0 !important;
+    			border-bottom-left-radius: 0 !important;
+    			line-height: 0px;
+            }
+
+        </style>
+		<div class="site-content" style="padding-top: 66px;font-size: 16px; ">
+			<button type="button" class="create_contacts_profile" style="float:right;display:none;height:0px !important" />
+            <div class="container-outer">
+                <div class="inner-content">
+                    <div class="row">
+                	<div class="col-md-12 mb-5" style="display:block;">
+                    		<div class="row mb-3">
+                        		<div class="col-md-9">
+								</div>
+								<div class="col-md-3" >
+						         	    <div class="header-search" style="width:75%;">
+                                                <input id="contacts_search_filter" type="search" class="form-control" autocomplete="off" placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;"/>
+                                                <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                                <button class="btn btn_primary  d-none" type="button"><i class="fa fa-search"></i></button>
+                                            </div>
+							            <!-- <label class="sr-only">Search...</label>
+							            <div class="input-group" >
+							               <input type="text" id="contacts_search_filter" class="form-control" placeholder="Search..."/>
+							               <div class="input-group-btn  position-relative">
+							                  <button type="button" class="btn btn-primary contacts_ftr_search_btn" aria-controls="contacts_tree_view_table"><i class="fa fa-search"></i></button>
+							                  <button type="button" class="btn btn-primary contacts_ftr_clear_btn" style="display:none;"><i class="fa fa-times"></i></button>
+							               </div>
+							            </div> -->
+						         </div>
+    						</div>
+                    	</div>
+                        <div class="col-md-12">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <table id="contacts_tree_view_table" class="table tableProfiles" style="position:relative;top:-35px;">
+                                        <thead style="margin-top:10px;">
+                                            <tr>
+                                                <th scope="col"> Name </th>
+                                                <th scope="col"> Company </th>
+                                                <th scope="col"> Email ID </th>
+                                                <th scope="col"> Phone </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="data" t-as="res">
+                                                <tr t-att-id="res[4]" class='contacts_profile_tree'>
+                                                    <td class="open_contacts_form_view">
+                                                        <t t-esc="res[0]" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="res[1]" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="res[2]" />
+                                                    </td>
+													<td>
+                                                        <t t-esc="res[3]" />
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+		</div>
+	</t>
+    <t t-name='contacts_profile_new_row'>
+        <tr t-att-cand_id="res[4]">
+            <td>
+                <t t-esc="res[0]" />
+            </td>
+            <td>
+                <t t-esc="res[1]" />
+            </td>
+            <td>
+                <t t-esc="res[2]" />
+            </td>
+            <td>
+                <t t-esc="res[3]" />
+            </td>
+        </tr>
+    </t>
+    <t t-name='partner_contacts'>
+        <style>
+        	.step_number{
+			    font-weight: 300;
+			    box-sizing: border-box;
+			    transform: translateY(-50%);
+			    position: absolute;
+			    top: 50%;
+			    left: 20px;
+			    text-align: center;
+			    background: #e0e0e0;
+			    border-radius: 50%;
+			    width: 30px;
+			    height: 30px;
+			    font-size: 24px;
+			    line-height: 30px;
+			    color: #3f51b5;
+			    background-color: #fff;
+			  }
+            .ext_panel_left {
+                background: #fff;
+                border-radius: 6px 0 0 6px;
+            }
+
+            .save_candidate,
+            .new_candidate_btn,
+            .back_candidate_btn {
+                display: block;
+                font-size: 14px;
+                color: #4e445a !important;
+                cursor: pointer;
+            }
+
+            #contacts_form_div #tab_header ul li.nav-item {
+                padding: 0 !important;
+            }
+
+            #contacts_form_div #tab_header ul.nav-pills li a.nav-link {
+                padding: 15px;
+            }
+
+            #contacts_form_div #tab_header ul.nav-pills li a.nav-link.active {
+               background: var(--color-primary-drk) !important;
+               color: #ffffff !important;
+               border-radius: 0;
+            }
+
+            #tab_header {
+                background: #eee;
+            }
+
+            #tab_header li.nav-item .nav-link {
+                background: #eee !important;
+                color: #2d2d2d !important;
+            }
+
+            #tab_header > ul > li{
+            	cursor:pointer !important;
+            }
+
+            .res_contacts_logo{
+				position: absolute;
+			    top: 49px;
+			    right: 5px;
+			    width: 200px;
+			    height: 200px;
+			    padding: 0px;
+			    <!--background-color: skyblue;-->
+			}
+
+            .contacts-right-content{
+				position: relative;
+			    width: calc( 100% - -27px);
+			    z-index: 10;
+			}
+			.iti__selected-flag{
+            	padding: 0px 6px 0px 8px !important;
+            }
+            .iti--allow-dropdown .iti__flag-container:hover .iti__selected-flag {
+			     background-color: inherit !important;
+			}
+			.iti__country-list{  <!--Dropdown Margin Width-->
+				margin-left:11px !important;
+			}
+			.secTitle{
+	           	display: block;
+			    font-size: 18px;
+			    font-weight: 600;
+			    padding-left: 0px;
+			    margin-bottom: 0px;
+			    opacity:0.65 !important;
+           }
+           #res_contacts_favicon > div > img{
+            	max-width: 100% !important;
+            	height: 90px !important;
+            }
+        </style>
+        <div class="site-content" style="padding-top: 60px;">
+            <button type="button" class="create_contacts_profile" style="float:right;display:none;height:0px !important" />
+            <div class="container-outer">
+                <div class="inner-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <div id='contacts_form_div' class="container-fluid" style="overflow:hidden;"> <!--overflow:auto-->
+                                        <div style="background-color:white;">
+                                            <div class="panel-heading mb-0 pt-1" style="width: 100%;margin:0;">
+                                                <div class="col-lg-12 d-flex p-0 py-2">
+                                                    <div class="col-sm-6 req_btn">
+                                                        <button class="save_profile_button" id="action_save_contact_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Save</button>
+                                                        <!-- <button class="delete_contact_profile_button" id="delete_contact_profile_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Delete</button> -->
+                                                        <button class="back_contact_tree" id="contact_form_back" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+                                                        <button class="back_to_home" id="back_to_home" style="background:none !important;display:none;height:0px !important;" type="button">Home </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-content">
+					                            <div class="secHeader">
+					                                <span class="secTitle">
+					                                    <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='partner_contacts_label_id'>Partner Details</label></h4></strong>
+					                                </span>
+					                            </div>
+					                        	<div class="secContent">
+                                                    <div class="row" style="margin-bottom:0.5rem !important;">
+                                                        <div class="col-sm-3 mb-3">
+                                                            <div class="form-check form-switch float-start">
+                                                                <input class="form-check-input" type="checkbox" role="switch" id="res_partner_is_company"/>
+                                                                <label class="form-check-label" for="res_partner_is_company" id="partner_is_company_label">Company</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-3 mb-3" id='res_partner_div_gst_number'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="res_partner_gst_number" minlength="3" class="form-control" t-att-value="data['gst_number'] || '' " placeholder="GST Number" autocomplete="off"/>
+		                                                        <label for="res_partner_gst_number" id='res_partner_gst_number_label'>GST Number</label>
+					                                        </div>
+					                                    </div>
+                                                        <div class="col-sm-3 mb-3" id='res_partner_div_name'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="partner_name" minlength="3" class="form-control" t-att-value="data['name'] || '' " placeholder="Name" autocomplete="off" style="text-transform:capitalize;" onblur="capitalizeFunction(event)" pattern="^[a-zA-Z ][a-zA-Z0-9-. ]*$" title="Invalid partner Name"/>
+		                                                        <label for="partner_name" id='res_partner_label_name'>Name</label>
+					                                        </div>
+					                                    </div>
+                                                        <div class="col-sm-3 mb-3" id='res_email_div_website'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="website_name" minlength="3" class="form-control" t-att-value="data['website'] || '' " placeholder="Website" autocomplete="off"  />
+		                                                        <label for="website_name" id='res_website_label_name'>Website</label>
+					                                        </div>
+					                                    </div>
+                                                        <div class="col-sm-3 mb-3" id='res_partner_div_email'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="email_name" minlength="3" class="form-control" t-att-value="data['email'] || '' " placeholder="Email" autocomplete="off"   />
+		                                                        <label for="email_name" id='res_email_label_name'>Email</label>
+					                                        </div>
+					                                    </div>
+                                                        <div class="col-sm-3 mb-3" id='res_partner_div_phone'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="phone" minlength="3" class="form-control" t-att-value="data['phone'] || '' " placeholder="Phone" autocomplete="off" onkeypress='return isNumericKey(event);' />
+		                                                        <label for="phone" id='res_phone_no_label_name'>Phone</label>
+					                                        </div>
+					                                    </div>
+                                                    </div>
+                                                </div>
+                                                <div class="secHeader">
+					                                <span class="secTitle">
+					                                    <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='partner_address_label_id'>Partner Address</label></h4></strong>
+					                                </span>
+					                            </div>
+					                        	<div class="secContent">
+                                                    <div class="row" style="margin-bottom:0.5rem !important;">
+                                                        <div class="col-sm-4 mb-4" id='res_partner_div_street'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="street_name" minlength="3" class="form-control" t-att-value="data['street'] || '' " placeholder="Line 2" autocomplete="off" onblur="capitalizeFunction(event)" />
+		                                                        <label for="street_name" id='res_street_label_name'>Line 1</label>
+					                                        </div>
+					                                    </div>
+                                                        <div class="col-sm-4 mb-4" id='res_partner_div_street2'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="street2_name" minlength="3" class="form-control" t-att-value="data['street2'] || '' " placeholder="Line 2" autocomplete="off" onblur="capitalizeFunction(event)" />
+		                                                        <label for="street2_name" id='res_street2_label_name'>Line 2</label>
+					                                        </div>
+					                                    </div>
+                                                        <div class="col-sm-4 mb-4" id='res_partner_div_city'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="city_name" minlength="3" class="form-control" t-att-value="data['city'] || '' " placeholder="City" autocomplete="off" onblur="capitalizeFunction(event)" />
+		                                                        <label for="city_name" id='res_city_label_name'>City</label>
+					                                        </div>
+					                                    </div>
+                                                    </div>
+                                                    <div class="row" style="margin-bottom:0.5rem !important;">
+                                                        <div class="col-sm-4 mb-4" id='res_partner_div_country'>
+					                                        <div class="form-floating">
+                                                                <select class="form-select select-search" id="partner_addr_country">
+                                                                    <t t-if="data['country_id'][0]">
+                                                                        <t t-if="data['country_id'][1]">
+                                                                            <option t-att-value="data['country_id'][0]" selected="selected">
+                                                                                <t t-esc="data['country_id'][1]" />
+                                                                            </option>
+                                                                        </t>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="corres_addr_country" id='res_contacts_label_country_id'>Country</label>
+                                                            </div>
+					                                    </div>
+                                                        <div class="col-sm-4 mb-4" id='res_partner_div_state'>
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search" id="partner_addr_state">
+                                                                    <t t-if="data['state_id'][0]">
+                                                                        <t t-if="data['state_id'][1]">
+                                                                            <option t-att-value="data['state_id'][0]" selected="selected">
+                                                                                <t t-esc="data['state_id'][1]" />
+                                                                            </option>
+                                                                        </t>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="corres_addr_state" id='res_contacts_label_state_id'>State</label>
+                                                            </div>
+					                                    </div>
+                                                        <div class="col-sm-4 mb-4" id='res_contacts_div_city'>
+                                                            <div class="form-floating">
+                                                                <input type="text" class="form-control corrs_addr" maxlength="6" id="zip_name" placeholder="Zipcode" autocomplete="off" t-att-value="data['zip'] || '' " onkeypress='return isNumericKey(event);' />
+                                                                <label for="zip_name" id='res_contacts_label_zip'>Zipcode</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+	                                		</div>
+                                            <div class="panel-heading header-float-navbar row" id="tab_header">
+                                                <ul class="nav nav-pills">
+                                                    <li class="nav-item">
+                                                        <a class="nav-link active" data-target="#bank_information" data-toggle="tab">Bank Details</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link " data-target="#internal_notes" data-toggle="tab">Internal Notes</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="row mr-0 pt-2" style="position: relative;">
+                                                <div class="container-fluid pr-0">
+                                                    <div class="tab-content">
+                                                        <div class="tab-pane header_tab_pane active" id="bank_information">
+                                                            <div class="row">
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" maxlength="11" id="res_contacts_ifsc_code" autocomplete="off" placeholder="IFSC Code" t-att-value="data['ifsc_code'] || '' " onkeyup="allCaps(event)" onkeypress="return isCharacterNumericKey(event);" ondrop="return false;"/>
+                                                                        <label>IFSC Code</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_contacts_bank_name" placeholder="Bank Name" autocomplete="off" disabled="true" t-att-value="data['bank_name'] || '' "  />
+                                                                        <label>Bank Name</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_contacts_branch_name" placeholder="Branch Name" autocomplete="off" disabled="true" t-att-value="data['branch_name'] || '' "/> <!--  rel="popover" data-trigger="hover"  -->
+                                                                        <label>Branch Name</label>
+                                                                        <a class="form-icon" id="res_contacts_branch_name_tooltip" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="left" autocomplete="off" t-att-data-bs-title="data['branch_address'] || ' ' " t-att-title="data['branch_address'] || ' ' "><i class="evi-info-circle"></i></a>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" minlength="12" maxlength="16" id="res_contacts_bank_account_name" autocomplete="off" placeholder="Account Number" t-att-value="data['bank_account_number'] || '' " onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);" ondrop="return false;"/>
+                                                                        <label>Enter Account Number</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" minlength="3" id="res_contacts_name_as_per_bank_records" autocomplete="off" placeholder="Name (As Per Bank Records)" t-att-value="data['name_as_per_bank_records'] || '' " style="text-transform:uppercase;" bank_name="true" onblur="capitalizeFunction(event)" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);" onpaste="return isCharacterPaste(event);" ondrop="return false;"/>
+                                                                        <label>Name (as per Bank Records)</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-8 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_contacts_bank_address" placeholder="Address" autocomplete="off" t-att-value="data['branch_address'] || '' " style="text-transform:uppercase;" />
+                                                                        <label>Address</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_contacts_branch_city" placeholder="City" autocomplete="off" t-att-value="data['branch_city'] || '' " style="text-transform:uppercase;" />
+                                                                        <label>City</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4" id='res_contacts_bank_country_div'>
+                                                                    <div class="form-floating">
+                                                                        <select class="form-select select-search bank_details_input_data" id="res_contacts_bank_country">
+                                                                            <t t-if="data['branch_country'][0]">
+                                                                                <t t-if="data['branch_country'][1]">
+                                                                                    <option t-att-value="data['branch_country'][0]" selected="selected">
+                                                                                        <t t-esc="data['branch_country'][1]" />
+                                                                                    </option>
+                                                                                </t>
+                                                                            </t>
+                                                                        </select>
+                                                                        <label for="res_contacts_bank_country" id='res_contacts_label_bank_country'>Country</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4" id='res_contacts_bank_state_div'>
+                                                                    <div class="form-floating">
+                                                                        <select class="form-select select-search" id="res_contacts_bank_state">
+                                                                            <t t-if="data['branch_state']">
+                                                                                <t t-if="data['branch_state'][0]">
+                                                                                    <option t-att-value="data['branch_state'][0]" selected="selected">
+                                                                                        <t t-esc="data['branch_state'][1]" />
+                                                                                    </option>
+                                                                                </t>
+                                                                            </t>
+                                                                        </select>
+                                                                        <label for="res_contacts_bank_state" id='res_contacts_label_bank_state'>State</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" maxlength="6" class="form-control bank_details_input_data" autocomplete="off" id="res_contacts_bank_zipcode" placeholder="Zipcode" t-att-value="data['branch_zipcode'] || '' " style="text-transform:uppercase;"  onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);"/>
+                                                                        <label>Zipcode</label>
+                                                                    </div>
+                                                                </div>
+                                                             </div>
+                                                        </div>
+                                                        <div class="tab-pane header_tab_pane" id="internal_notes">
+                                                            <div class="form-group col-md-12 d-flex internal_notes_editor_div">
+                                                                <div class="pr-0 pl-0 col-md-12" id="res_contacts_div_internal_notes">
+                                                                    <label for="internal_notes_editor" id="res_contacts_div_internal_notes">Internal Notes</label>
+                                                                    <textarea class="o_field_text o_field_widget o_input" id="internal_notes_editor" type="text" style="height: 70px; resize: none;" ><t t-raw="data['internal_notes'] || '' "/></textarea>
+                                                                    <script>
+                                                                        CKEDITOR.replace('internal_notes_editor');
+                                                                    </script>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="contactTreeHeader">
+        <div class="page-title">
+            <script>
+                $(".create_contacts_profile_header").bind("click", (function() {
+                    $(".create_contacts_profile").click();
+                }));
+                $(".contacts_home_nav").bind("click", (function() {
+                    $(".o_menu_brand").click();
+                }));
+            </script>
+            <style>
+        		.contacts_home_nav a:hover{color: var(--color-primary-dft) !important;}
+        	</style>
+            <div class="container-outer">
+                <h2>Contacts</h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item active contacts_home_nav">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">Contacts</li>
+                </ol>
+                <ul class="list-links right">
+                    <li>
+                        <a href="javascript:;" class="btn btn-outline-primary create_contacts_profile_header">Add Contacts</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </t>
+    <t t-name="contactFormHeader">
+        <div class="page-title">
+            <script>
+                $(".contact_breadcrumb_data").bind("click", (function() {
+                    $("#contact_form_back").click();
+                }));
+                $(".contact_breadcrumb_home").bind("click", (function() {
+                    $(".o_menu_brand").click();
+                }));
+                $(".save_contact_profile_header").bind("click", (function() {
+                    $("#action_save_contact_form").click();
+                }));
+            </script>
+            <style>
+        		.contact_breadcrumb_home a:hover{color: var(--color-primary-dft) !important;}
+        	</style>
+            <div class="container-outer">
+                <h2>
+                    <a href="javascript:;" class="btn btn-outline-primary btn-sm contact_breadcrumb_data">
+                        <i class="evi-arrow-left"></i>
+                    </a>
+                    <![CDATA[&nbsp;]]>
+                    <span class="contact_breadcrumb_data">
+                        <t t-esc="data || 'Contact'"/>
+                    </span>
+                </h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item contact_breadcrumb_home">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active ">Contact</li>
+                </ol>
+                <ul class="list-links right">
+                    <!-- <li>
+                    	<a href="javascript:;" id="delete_contact_profile" class="btn btn-outline-danger delete_contact_profile_header" style="display:none;">Delete</a>
+                    </li> -->
+                    <li>
+                    	<a href="javascript:;" class="btn btn-primary save_contact_profile_header">Save</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="tabDivCustomFields">
+        <div class="tab-pane mb-3" id="custom_fieldstab">
+            <!-- <div class="row"> -->
+                <div class="row lead_content">
+                    <t t-foreach="custom_fields" t-as="field">
+                        <t t-if="field[1] == 'char'" t-call="single_line_text"/>
+                        <t t-if="field[1] == 'numeric'" t-call="single_line_numeric"/>
+                        <t t-if="field[1] == 'date'" t-call="date_input"/>
+                        <t t-if="field[1] == 'text'" t-call="multi_line_text"/>
+                        <t t-if="field[1] == 'selection'" t-call="dropdown_static"/>
+                    </t>
+                </div>
+            <!-- </div> -->
+        </div>
+    </t>
+    <t t-name="single_line_text">
+        <div class=" col-md-4 col-sm-4 col-xs-6 ">
+        <div class="form-floating">
+            <input type="text" t-att-placeholder="field[0]" t-att-name="'custom_field_'+field[2]" t-att-field_name="field[0]" t-att-field_type="field[1]" t-att-value="field[3]"  t-att-is_mandatory="field[5]"  class="form-control custom_fields" />
+            <label t-att-for="'custom_field_'+field[2]" class="labels">
+                <t t-esc="field[0]" />
+                <t t-if="field[5]==true"><span style="color:red">*</span></t>
+            </label>
+        </div>
+        </div>
+    </t>
+    <t t-name="date_input">
+        <div class=" col-md-4 col-sm-4 col-xs-6 ">
+        <div class="form-floating">
+            <input type="text" t-att-id="'custom_field_'+field[2]" t-att-placeholder="field[0]" t-att-name="'custom_field_'+field[2]" t-att-field_name="field[0]" t-att-field_type="field[1]" t-att-value="field[3]"  t-att-is_mandatory="field[5]" class="form-control custom_fields date-picker" />
+            <label t-att-for="'custom_field_'+field[2]" class="labels">
+                <t t-esc="field[0]" />
+                <t t-if="field[5]==true"><span style="color:red">*</span></t>
+            </label>
+            <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+        </div>
+        </div>
+    </t>
+    <t t-name="single_line_numeric">
+        <div class="form-group col-md-6 col-sm-6 col-xs-12 ">
+            <label t-att-for="'custom_field_'+field[2]" class="labels">
+                <t t-esc="field[0]" />
+                <t t-if="field[5]==true"><span style="color:red">*</span></t>
+            </label>
+            <input type="text" t-att-name="'custom_field_'+field[2]" onkeypress="return isNumericKey(event);"  t-att-field_name="field[0]" t-att-field_type="field[1]" t-att-value="field[3]" t-att-is_mandatory="field[5]" style="text-align:right;" class="form-control custom_fields"/>
+        </div>
+    </t>
+    <t t-name="multi_line_text">
+        <div class="form-group col-md-12 col-sm-12 col-xs-12 ">
+            <label t-att-for="'custom_field_'+field[2]" class="labels">
+                <t t-esc="field[0]" />
+                <t t-if="field[5]==true"><span style="color:red">*</span></t>
+            </label>
+            <textarea class="form-control custom_fields" t-att-name="'custom_field_'+field[2]"  t-att-field_name="field[0]" t-att-field_type="field[1]" t-att-is_mandatory="field[5]"
+                cols="16" id="next_steps" rows="2"><t t-esc="field[3]"/></textarea>
+        </div>
+    </t>
+    <t t-name="dropdown_static">
+        <div class="form-group col-md-6 col-sm-6 col-xs-12 ">
+            <label t-att-for="'custom_field_'+field[2]" class="labels">
+                <t t-esc="field[0]" />
+                <t t-if="field[5]==true"><span style="color:red">*</span></t>
+            </label>
+            <select class ="customfield_select2 custom_fields" t-att-name="'custom_field_'+field[2]"  
+                t-att-field_type="field[1]" t-att-is_mandatory="field[5]"  t-att-field_name="field[0]" style="padding-left:15px;" >
+                <option value="" >Select</option>
+                <t t-foreach="field[4]" t-as="option_val">
+                    <option t-if="option_val['f1']!=field[3]" t-att-value="option_val['f1']" >
+                        <t t-esc="option_val['f2']"/>
+                    </option>
+                    <option t-if="option_val['f1']==field[3]" selected="true" t-att-value="option_val['f1']" >
+                        <t t-esc="option_val['f2']"/>
+                    </option>
+                </t>
+            </select>
+        </div>
+    </t>
+</templates>

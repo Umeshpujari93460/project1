@@ -1,0 +1,720 @@
+<odoo>
+    <!-- Preference menu UI changes -->
+    <record id="view_user_pref_inherit_form_inherit" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.inherit</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='image_1920']" position="replace">
+            </xpath>
+            <xpath expr="//form/notebook/page[2]" position="replace">
+            </xpath>
+            <xpath expr="//form/notebook/page[1]" position="replace">
+                <page name="user_preferences" string="User Preferences">
+                    <div class="card card-upload-doc mb-2 user_email_card_block">
+                        <div class="card-header pb-0 mb-0 row" style="height:56px;">
+                            <h5 class="card-title col-sm-12"><i class="fa fa-envelope"></i>    Email Configuration </h5>
+                        </div>
+                        <div class="row m-0">
+                            <div class="card-body p-0 user_email_data_block_div">
+                                <xpath expr="//group" position="replace">
+                                    <label class=" col-sm-3" for="email" style="width:50% !important;">Email</label>
+                                    <field name="email" widget="email" readonly="1"/>
+                                </xpath>
+                            </div>
+                        </div>
+                        <div class="row m-0">
+                            <div class="card-body p-0 user_email_data_block_div">
+                                <xpath expr="//group" position="replace">
+                                    <label class=" col-sm-3" for="signature" style="width:50% !important;">User Signature</label>
+                                    <field class="p-3" name="signature" readonly="0" widget="html"/>
+                                </xpath>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-upload-doc mb-2 user_password_card_block">
+                        <div class="card-header pb-0 mb-0 row" style="height:56px;">
+                            <h5 class="card-title col-sm-12"><i class="fa fa-key"></i>    Password Configuration </h5>
+                        </div>
+                        <div class="row m-0">
+                            <div class="card-body p-0 user_password_data_block_div">
+                                <xpath expr="//group" position="replace">
+                                    <label class=" col-sm-8" for="preference_change_password" style="width:50% !important;">Click To Change Your Password </label>
+                                    <button name="preference_change_password" type="object" string="Change password" class="btn btn-primary btn-sm mr-3 mb-3" style="float:right !important;"/>
+                                </xpath>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card card-upload-doc mb-2 user_locale_card_block">
+                        <div class="card-header pb-0 mb-0 row" style="height:56px;">
+                            <h5 class="card-title col-sm-12"><i class="fa  fa-language"></i>    Locale Configuration </h5>
+                        </div>
+                        <div class="row m-0">
+                            <div class="card-body p-0 user_lang_data_block_div">
+                                <xpath expr="//group" position="replace">
+                                    <label class=" col-sm-3" for="lang" style="width:50% !important;">Language </label>
+                                    <field name="lang" required="1" class="col-sm-3" readonly="0"/>
+                                    <button
+                                        type="action"
+                                        name="%(base.res_lang_act_window)d"
+                                        class="btn-sm btn-link mb4 fa fa-globe"
+                                        aria-label="More languages"
+                                        groups="base.group_system"
+                                        title="More languages"
+                                    />
+                                </xpath>
+                            </div>
+                        </div>
+                        <div class="row m-0">
+                            <div class="card-body p-0 user_tz_data_block_div">
+                                <xpath expr="//group" position="replace">
+                                    <label class=" col-sm-3" for="tz" style="width:50% !important;">Timezone</label>
+                                <field name="tz" class="col-sm-3 mb-3" widget="timezone_mismatch" options="{'tz_offset_field': 'tz_offset'}" readonly="0"/>
+                                <field name="tz_offset" invisible="1"/>
+                                </xpath>
+                            </div>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- account.fiscalyear : form -->
+    <record id="view_account_fiscalyear_form" model="ir.ui.view">
+        <field name="name">account.fiscalyear.form</field>
+        <field name="model">account.fiscalyear</field>
+        <field name="arch" type="xml">
+            <form string="Fiscal year" version="7.0">
+                <header>
+                    <button name="create_period" string="Create Monthly Periods" type="object" class="oe_highlight"/>
+                    <button name="create_period3" string="Create 3 Months Periods" type="object" class="oe_highlight"/>
+                </header>
+                <group>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="company_id"/>
+                    </group>
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_stop"/>
+                    </group>
+                </group>
+                <field colspan="4" name="period_ids" nolabel="1" widget="one2many">
+                    <form string="Period">
+                        <group col="4">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="date_start"/>
+                            <field name="date_stop"/>
+                        </group>
+                    </form>
+                </field>
+            </form>
+        </field>
+    </record>
+
+    <!-- account.fiscalyear : tree -->
+    <record id="view_account_fiscalyear_tree" model="ir.ui.view">
+        <field name="name">account.fiscalyear.tree</field>
+        <field name="model">account.fiscalyear</field>
+        <field name="arch" type="xml">
+            <tree string="Fiscalyear">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- account.fiscalyear : search -->
+    <record id="view_account_fiscalyear_search" model="ir.ui.view">
+        <field name="name">account.fiscalyear.search</field>
+        <field name="model">account.fiscalyear</field>
+        <field name="arch" type="xml">
+            <search string="Search Fiscalyear">
+                <field name="name" filter_domain="['|', ('name','ilike',self), ('code','ilike',self)]" string="Fiscal Year"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- email.template : tree -->
+    <record id="email_template_tree" model="ir.ui.view">
+        <field name="name">email.template.tree</field>
+        <field name="model">email.template</field>
+        <field name="arch" type="xml">
+            <tree string="Email Template Configuration">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- email.template : form -->
+    <record id="email_template_form" model="ir.ui.view">
+        <field name="name">email.template.form</field>
+        <field name="model">email.template</field>
+        <field name="arch" type="xml">
+            <form string="Email Template Configuration">
+                <group col="4">
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="active"/>
+                    <field name="is_template"/>
+                </group>
+                <group>
+                    <field name="description"/>
+                    <field name="email_subject"/>
+                    <field name="email_body" widget="html"/>
+                </group>
+            </form>
+         </field>
+    </record>
+
+    <!-- email.template : action -->
+    <record model="ir.actions.act_window" id="email_template_menu_action">
+         <field name="name">Email Template Configuration</field>
+         <field name="res_model">email.template</field>
+         <field name="view_mode">tree,form</field>
+         <field name="context">{"active_test":False}</field>
+     </record>
+
+    <!-- email.template.category : tree -->
+    <record id="email_template_category_tree" model="ir.ui.view">
+        <field name="name">email.template.category.tree</field>
+        <field name="model">email.template.category</field>
+        <field name="arch" type="xml">
+            <tree string="Email Template Category Configuration">
+                <field name="code"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- email.template.category : action -->
+    <record model="ir.actions.act_window" id="email_template_category_menu_action">
+         <field name="name">Template Category Configuration</field>
+         <field name="res_model">email.template.category</field>
+         <field name="view_mode">tree,form</field>
+         <field name="context">{"active_test":False}</field>
+     </record>
+
+    <!-- payslip.template.data : form -->
+    <record model="ir.ui.view" id="employee_payslip_import_view">
+        <field name="name">Employee Payslip Import</field>
+        <field name="model">payslip.template.data</field>
+        <field name="arch" type="xml">
+            <form version="7.0" string="Employee Payslip Data">
+                <style>
+                .o_form_view.o_form_nosheet .o_form_statusbar{
+                    margin: 0px !important;
+                    border_bottom: 0px !important;
+                }
+                .modal-footer{
+                    display:none;
+                }
+                .fa-file-excel-o span{
+                    padding-left: 3px;
+                }
+                .o_input {
+                    border-radius: 4px !important;
+                    border: 1px solid #9a9a9a !important;
+                }
+                .o_field_widget .o_input_dropdown > input {
+                    height: 100% !important;
+                }
+                .o_form_statusbar .o_statusbar_buttons{
+                    position: relative;
+                }
+                .o_form_view .o_group.o_inner_group > tbody > tr > td {
+                    vertical-align: middle !important;
+                }
+                .o_form_view .o_group {
+                    margin: 0 !important;
+                }
+                .fa-download span,.fa-close span{
+                    padding-left:5px;
+                }
+                button span{
+                    font-family: Assistant !important;
+                }
+                </style>
+                <script>
+                    $(document).on('keydown','.closed_order_report_datepicker .datetimepicker-input',function(){
+                        event.preventDefault();
+                    });
+                </script>
+                <group col="2">
+                    <field name="fiscalyear_id" options="{'no_create_edit': True, 'no_quick_create': True, 'no_open': True}"/>
+                    <field name="fiscalperiod_id" domain="[('fiscal_year_id','=',fiscalyear_id)]" options="{'no_create_edit': True, 'no_quick_create': True, 'no_open': True}"/>
+                </group>
+                <group col="2">
+                    <field name="calendar_days"/>
+                    <field name="no_of_working_days"/>
+                </group>
+                <group>
+                    <field name="import_data"/>
+                </group>
+                <div class="mb-3" style="float:right;display:flex;">
+                    <button name="import_payslip_data_template"
+                             string="Import" type="object" colspan="2" default_focus="2" class="fa fa-download btn-primary mr-2" />
+                    <button name="export_payslip_data_template"
+                             string="Download Template" type="object" colspan="2" default_focus="2" class="fa fa-download btn-primary mr-2" />
+                    <button string="Cancel" class="fa fa-close btn-primary" special="cancel" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- payslip.template.data : action -->
+    <record id="employee_payslip_data_action" model="ir.actions.act_window">
+        <field name="name">Employee Payslip Import</field>
+        <field name="res_model">payslip.template.data</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Adding Custom CSS in report -->
+    <record id="asset_styles_company_report_new_inherit" model="ir.attachment">
+        <field name="datas" model="res.company" eval="obj()._get_asset_style_b64()"/>
+        <field name="mimetype">text/scss</field>
+        <field name="name">res.company.new.scss</field>
+        <field name="type">binary</field>
+        <field name="url">/hr_xploria/static/src/scss/asset_styles_company_report_new.scss</field>
+    </record>
+
+    <!-- employee.tax.declarations.template : form -->
+    <record model="ir.ui.view" id="employee_tax_declarations_import_view">
+        <field name="name">Employee Tax Declarations Import</field>
+        <field name="model">employee.tax.declarations.template</field>
+        <field name="arch" type="xml">
+            <form version="7.0" string="Employee Tax Declarations Import">
+                <style>
+                    .o_form_view.o_form_nosheet .o_form_statusbar{
+                        margin: 0px !important;
+                        border_bottom: 0px !important;
+                    }
+                    .modal-footer{
+                        display:none;
+                    }
+                    .fa-file-excel-o span{
+                        padding-left: 3px;
+                    }
+                    .o_input {
+                        border-radius: 4px !important;
+                        border: 1px solid #9a9a9a !important;
+                    }
+                    .o_field_widget .o_input_dropdown > input {
+                        height: 100% !important;
+                    }
+                    .o_form_statusbar .o_statusbar_buttons{
+                        position: relative;
+                    }
+                    .o_form_view .o_group.o_inner_group > tbody > tr > td {
+                        vertical-align: middle !important;
+                    }
+                    .o_form_view .o_group {
+                        margin: 0 !important;
+                    }
+                    .fa-download span,.fa-close span{
+                        padding-left:5px;
+                    }
+                    button span{
+                        font-family: Assistant !important;
+                    }
+                  </style>
+                  <script>
+                     $(document).on('keydown','.closed_order_report_datepicker .datetimepicker-input',function(){
+                        event.preventDefault();
+                     });
+                </script>
+                <group>
+                    <field name="fiscalyear_id"/>
+                    <field name="import_data"/>
+                </group>
+                <div class="mb-3" style="float:right;display:flex;">
+                    <button name="export_tax_declarations_data"
+                        string="Export Data" type="object" colspan="2" default_focus="2" class="fa fa-download btn-primary mr-2" />
+                    <button name="import_tax_declarations_template"
+                        string="Import" type="object" colspan="2" default_focus="2" class="fa fa-download btn-primary mr-2" />
+                    <button name="export_tax_declarations_template"
+                        string="Download Template" type="object" colspan="2" default_focus="2" class="fa fa-download btn-primary mr-2" />
+                    <button string="Cancel" class="fa fa-close btn-primary" special="cancel" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- equipment.category : form -->
+    <record id="hr_equipment_category_view_form" model="ir.ui.view">
+        <field name="name">equipment.category.form</field>
+        <field name="model">equipment.category</field>
+        <field name="arch" type="xml">
+            <form string="Equipment Categories">
+                <sheet>
+                    <group col="4">
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only" string="Category Name"/>
+                            <h3>
+                                <field name="name"/>
+                            </h3>
+                        </div>
+                    </group>
+                    <group col="4">
+                       <field name="active" widget="boolean_toggle"/>
+                    </group>
+                    <label for="note" class="oe_edit_only" string="Notes"/>
+                    <field name="note" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- equipment.category : tree -->
+    <record id="hr_equipment_category_view_tree" model="ir.ui.view">
+        <field name="name">equipment.category.tree</field>
+        <field name="model">equipment.category</field>
+        <field name="arch" type="xml">
+            <tree string="Equipment Category">
+                <field name="name" string="Name"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- payslip.components : tree -->
+    <record id="hr_payslip_components_view_tree" model="ir.ui.view">
+        <field name="name">payslip.components.tree</field>
+        <field name="model">payslip.components</field>
+        <field name="arch" type="xml">
+            <tree string="Payslip Components">
+                <field name="name" string="Name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+<!--     &lt;!&ndash; payslip.components : form &ndash;&gt;-->
+<!--    <record id="hr_payslip_components_view_form" model="ir.ui.view">-->
+<!--        <field name="name">payslip.components.form</field>-->
+<!--        <field name="model">payslip.components</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree string="Payslip Components">-->
+<!--                <field name="name" string="Name"/>-->
+<!--                <field name="company_id"/>-->
+<!--                <field name="year"/>-->
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+
+    <!-- employee.tax.declarations.components : tree -->
+    <record id="hr_employee_tax_declarations_components_view_tree" model="ir.ui.view">
+        <field name="name">employee.tax.declarations.components.tree</field>
+        <field name="model">employee.tax.declarations.components</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Tax Declarations Components">
+                <field name="name" string="Name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- company.announcement.messages : tree -->
+    <record id="company_announcement_messages_view_tree" model="ir.ui.view">
+        <field name="name">company.announcement.messages.tree</field>
+        <field name="model">company.announcement.messages</field>
+        <field name="arch" type="xml">
+            <tree string="Company Announcements">
+                <field name="name" string="Name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- employee.document.signature : tree -->
+    <record id="employee_document_signature_view_tree" model="ir.ui.view">
+        <field name="name">employee.document.signature.tree</field>
+        <field name="model">employee.document.signature</field>
+        <field name="arch" type="xml">
+            <tree string="Document Signatures">
+                <field name="name" string="Name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- increment.letter.components : tree -->
+    <record id="increment_letter_components_view_tree" model="ir.ui.view">
+        <field name="name">increment.letter.components.tree</field>
+        <field name="model">increment.letter.components</field>
+        <field name="arch" type="xml">
+            <tree string="Increment Letter Components">
+                <field name="name" string="Name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- document.type : tree -->
+    <record id="document_type_view_tree" model="ir.ui.view">
+        <field name="name">document.type.tree</field>
+        <field name="model">document.type</field>
+        <field name="arch" type="xml">
+            <tree string="Document Type">
+                <field name="name" string="Name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- company.important.contacts : tree -->
+    <record id="company_important_contacts_view_tree" model="ir.ui.view">
+        <field name="name">company.important.contacts.tree</field>
+        <field name="model">company.important.contacts</field>
+        <field name="arch" type="xml">
+            <tree string="Company Important Contacts">
+                <field name="name" string="Name"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- equipment.category : kanban -->
+    <record id="view_maintenance_equipment_category_kanban" model="ir.ui.view">
+        <field name="name">equipment.category.kanban</field>
+        <field name="model">equipment.category</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="mb4">
+                                <strong><field name="name"/></strong>
+                            </div>
+                            <div class="row mt4">
+                                <div class="col-6">
+                                    <span class="badge badge-info">
+                                        <strong>Equipments:</strong> <field name="equipment_count"/>
+                                    </span>
+                                </div>
+                                <div class="col-6 text-right">
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- equipment.category : actions -->
+    <record id="hr_equipments_category_action" model="ir.actions.act_window">
+        <field name="name">Equipment Categories</field>
+        <field name="res_model">equipment.category</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="view_id" ref="view_maintenance_equipment_category_kanban"/>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add a new equipment category
+            </p>
+        </field>
+    </record>
+
+    <!-- Partner Action Changes -->
+    <record id="action_partner_contacts" model="ir.actions.act_window">
+        <field name="name">Customers</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="base.view_res_partner_filter"/>
+        <field name="domain">[('is_company', '=', True)]</field>
+        <field name="context">{'default_is_company': True}</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Create a customer in your address book
+          </p>
+        </field>
+    </record>
+
+    <!-- Partner Action Tree View Changes -->
+    <record id="action_partner_contacts_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="base.view_partner_tree"/>
+        <field name="act_window_id" ref="action_partner_contacts"/>
+    </record>
+
+    <!-- Partner Action Form View Changes -->
+    <record id="action_partner_contacts_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="base.view_partner_form"/>
+        <field name="act_window_id" ref="action_partner_contacts"/>
+    </record>
+
+    <!-- employee.tax.declarations.template : actions -->
+    <record id="employee_tax_declarations_template_data_action" model="ir.actions.act_window">
+        <field name="name">Employee Tax Declarations Import</field>
+        <field name="res_model">employee.tax.declarations.template</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- employee.asset.sequence : sequence -->
+    <record id="seq_employee_asset_internal_number" model="ir.sequence">
+        <field name="name">employee.asset.sequence</field>
+        <field name="code">employee.asset.sequence</field>
+        <field name="prefix">[[COMPANY_NAME]]-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- db.backup : form -->
+    <record id="view_backup_config_form" model="ir.ui.view">
+        <field name="name">db.backup.form</field>
+        <field name="model">db.backup</field>
+        <field name="type">form</field>
+        <field name="arch" type="xml">
+            <form string="Back-up view">
+                <sheet>
+                    <group col="4" colspan="4">
+                        <separator col="2" string="Local backup configuration"/>
+                    </group>
+                    <group name="configuration">
+                        <field name="host" colspan="2"/>
+                        <field name="name"/>
+                        <field name="port"/>
+                        <field name="backup_type"/>
+                        <field name="folder"/>
+                        <field name="autoremove"/>
+                        <field name="days_to_keep" attrs="{'invisible': [('autoremove','=',False)]}"/>
+                    </group>
+                    <group name="allow_stfp" col="4" colspan="4">
+                        <separator col="2" string="SFTP"/>
+                    </group>
+                    <div style="width:50%;border-radius:10px;margin: 10px 0px;padding:15px 10px 15px 10px;
+                        background-repeat: no-repeat;background-position: 10px center;color: #9F6000;
+                        background-color: #FEEFB3;"
+                         attrs="{'invisible': [('sftp_write','=',False)]}">
+                        <b>Warning:</b>
+                        Use SFTP with caution! This writes files to external servers under the path you specify.
+                    </div>
+                    <group name="sftp_configuration">
+                        <field name="sftp_write"/>
+                        <field name="sftp_host"
+                               attrs="{'invisible':[('sftp_write', '=', False)],'required':[('sftp_write', '=', True)]}"/>
+                        <field name="sftp_port"
+                               attrs="{'invisible':[('sftp_write', '=', False)],'required':[('sftp_write', '=', True)]}"/>
+                        <field name="sftp_user"
+                               attrs="{'invisible':[('sftp_write', '=', False)], 'required':[('sftp_write', '=', True)]}"/>
+                        <field name="sftp_password"
+                               attrs="{'invisible':[('sftp_write', '=', False)],'required': [('sftp_write', '=', True)]}"
+                               password="True"/>
+                        <field name="sftp_path"
+                               attrs="{'invisible':[('sftp_write', '==', False)],'required':[('sftp_write', '==', True)]}"
+                               placeholder="For example: /odoo/backups/"/>
+                        <field name="days_to_keep_sftp"
+                               attrs="{'invisible': [('sftp_write', '=', False)], 'required': [('sftp_write', '=', True)]}"/>
+                        <field name="send_mail_sftp_fail" attrs="{'invisible': [('sftp_write','=',False)]}"/>
+                        <field name="email_to_notify"
+                               attrs="{'invisible':['|',('send_mail_sftp_fail', '==', False), ('sftp_write', '=', False)], 'required': [('send_mail_sftp_fail', '=', True)]}"/>
+                        <button name="test_sftp_connection" type="object"
+                                attrs="{'invisible': [('sftp_write','=',False)]}" string="Test SFTP Connection"/>
+                    </group>
+                    <separator string="Help" colspan="2"/>
+                    <div name="configuration_details">
+                        This configures the scheduler for automatic backup of the given database running on given host
+                        at given port on regular intervals.
+                        <br/>
+                        Automatic backups of the database can be scheduled as follows:
+                        <ol>
+                            <li>
+                                Go to Settings / Technical / Automation / Scheduled Actions.
+                            </li>
+                            <li>
+                                Search the action named 'Backup scheduler'.
+                            </li>
+                            <li>
+                                Set the scheduler to active and fill in how often you want backups generated.
+                            </li>
+                        </ol>
+
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- db.backup : tree -->
+    <record id="view_backup_config_tree" model="ir.ui.view">
+        <field name="name">db.backup.tree</field>
+        <field name="model">db.backup</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name='host'/>
+                <field name='port'/>
+                <field name='name'/>
+                <field name='folder'/>
+                <field name="autoremove"/>
+                <field name="sftp_host"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- employee.reimbursement.sequence : sequence -->
+    <record id="seq_employee_reimbursement_internal_number" model="ir.sequence">
+        <field name="name">employee.reimbursement.sequence</field>
+        <field name="code">employee.reimbursement.sequence</field>
+        <field name="prefix">REMB/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <!-- hr.location : tree -->
+    <record id="view_office_location_tree" model="ir.ui.view">
+        <field name="name">office.location.tree</field>
+        <field name="model">office.location</field>
+        <field name="type">tree</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name='name'/>
+                <field name='company_id'/>
+                <field name='is_active'/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_res_clients_tree" model="ir.actions.client">
+    <field name="name">Clients Tree</field>
+    <field name="tag">hrms.res.clients.tree.view</field>
+    </record>
+
+
+<!--    <record id="view_res_clients_tree" model="ir.ui.view">-->
+<!--        <field name="name">res.clients.tree</field>-->
+<!--        <field name="model">res.clients</field>-->
+<!--        <field name="type">tree</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <tree editable="bottom">-->
+<!--                <field name='name'/>-->
+<!--                <field name='company_id'/>-->
+<!--                <field name="industry_id"/>-->
+<!--                <field name='is_active'/>-->
+<!--            </tree>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+
+
+
+
+
+
+
+</odoo>

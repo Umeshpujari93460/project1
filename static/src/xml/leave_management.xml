@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="EmployeeLeaveTreeHeader">
+      <script>
+         $(".leave_home_nav").bind("click", (function() {
+             $(".o_menu_brand").click();
+         }));
+          $(".apply_leave").bind("click", (function() {
+             $(".hrms_create_leave_record").click();
+         }));
+         $(".apply_wfh").bind("click", (function() {
+            $(".hrms_create_wfh_record").click();
+        }));
+      </script>
+      <style>
+         .leave_home_nav a:hover{color: var(--color-primary-dft) !important;}
+      </style>
+      <div class="page-title">
+         <div class="container-outer">
+            <h2>Leave/WFH Management</h2>
+            <ol class="breadcrumb mb-0">
+               <li class="breadcrumb-item active leave_home_nav">
+                  <a href="javascript:;">Home</a>
+               </li>
+               <li class="breadcrumb-item">Leaves</li>
+            </ol>
+            <ul class="list-links right" t-if="session.is_admin != true">
+               <li>
+                  <div class="dropdown">
+                     <a href="javascript:;" class="btn btn-outline-primary create_leave_record_header dropdown-toggle" data-bs-toggle="dropdown">Apply</a>
+                     <ul class="dropdown-menu">
+                        <li><a class="dropdown-item apply_leave" href="javascript:;">Apply Leave</a></li>
+                        <li><a class="dropdown-item apply_wfh" href="javascript:;">Apply Work From Home</a></li>
+                     </ul>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </t>
+   
+   <t t-name="EmployeeProfileLeaveTreeView">
+      <style>
+         .employee_profile_tree{cursor: pointer;}
+         .select_tree_view_filter .select9-selection.select9-selection--single{
+         height: 34px !important;
+         padding-top: 3px !important;
+         border:1px solid #ccc !important;
+         }
+         .select_tree_view_filter .select9-selection__arrow{
+         top: 5px !important;
+         }
+         .cand_profile_btn .icon_with_text_btn, .req_btn_items .icon_with_text_btn {
+         padding: 1px 3px !important;
+         }
+         .employee_ftr_search_btn{
+         height: 38px;
+         padding-top: 0px;
+         margin-top: 0px;
+         background: var(--color-primary-drk) !important;
+         border-color: var(--color-primary-drk) !important;
+         border-top-left-radius: 0 !important;
+         border-bottom-left-radius: 0 !important;
+         line-height: 0px;
+         }
+         .employee_ftr_clear_btn{
+         height: 38px;
+         padding-top: 0px;
+         margin-top: 0px;
+         background: var(--color-primary-drk) !important;
+         border-color: var(--color-primary-drk) !important;
+         border-top-left-radius: 0 !important;
+         border-bottom-left-radius: 0 !important;
+         line-height: 0px;
+         }
+         .table tr td:nth-child(8){padding-left:35px;}
+         span.tooltip_horizonatal_line{
+         display: inline-block !important;
+         width: 100% !important;
+         border-top: 0.2px solid rgba(125, 125, 125, 0.20);
+         margin-top : 7px !important;
+         padding-top : 5px !important;
+         padding-bottom : 5px !important;
+         }
+      </style>
+      <div class="site-content" style="font-size: 16px; ">
+         <div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+            <div class="inner-content">
+               <div class="row">
+                  <div class="col-md-12">
+                     <div class="row mb-5">
+                        <div class="col-md-9">
+                           <div class="d-flex  ml-3 mt-2">
+                              <div class="btn-group" role="group">
+                                 <input type="checkbox" class="btn-check" name="type_group_filter" value="All" id="type_all" autocomplete="off" checked="1"/>
+	                              <label class="btn btn-outline-secondary " for="type_all" style="border-top-left-radius: 25px !important;border-bottom-left-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">All</label>
+                                 <input type="checkbox" class="btn-check" name="type_group_filter" value="Leave" id="type_leave" autocomplete="off"/>
+	                              <label class="btn btn-outline-secondary " for="type_leave" style="font-size:16px !important;border:1px solid #ccc;">Leave</label>
+                                 <input type="checkbox" class="btn-check" name="type_group_filter" value="Work From Home" id="type_wfh" autocomplete="off"/>
+	                              <label class="btn btn-outline-secondary " for="type_wfh" style="border-top-right-radius: 25px !important;border-bottom-right-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">Work From Home</label>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-md-3" >
+                           <div class="m-3">
+                              <div class="header-search" style="width:75%;">
+                                 <input id="employee_leave_search_filter" type="search" class="form-control "  placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;font-size:16px !important;"/>
+                                 <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                 <button class="btn btn_primary d-none" type="button"><i class="fa fa-search"></i></button>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-12">
+                     <div class="card mb-3">
+                        <div class="card-body">
+                           <button class="hrms_create_leave_record" style="height:0px !important;display:none !important;"></button>
+                           <button class="hrms_create_wfh_record" style="height:0px !important;display:none !important;"></button>
+                           <table id="employee_profile_leave_tree_view_table" class="table tableProfiles" style="position:relative;top:-35px;width:100%;">
+                              <thead>
+                                 <th scope="col"> Employee ID </th>
+                                 <th scope="col"> Type </th>
+                                 <th scope="col"> Name </th>
+                                 <th scope="col"> From Date</th>
+                                 <th scope="col"> To Date</th>
+                                 <th scope="col"> Leave Type</th>
+                                 <th scope="col"> Status</th>
+                                 <th scope="col"> No of days</th>
+                              </thead>
+                              <tbody>
+                                 <t t-foreach="result" t-as="res">
+                                    <tr t-att-id="res[0]" class="employee_profile_tree">
+                                       <td style="width: 12% !important;">
+                                          <t t-esc="res[1]"/>
+                                       </td>
+                                       <td class="type" style="width: 12% !important;">
+                                          <t t-esc="res[8]"/>
+                                       </td>
+                                       <td style="text-transform:capitalize;width: 16% !important;">
+                                          <t t-esc="res[2]"/>
+                                       </td>
+                                       <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+                                          <t t-esc="res[3]"/>
+                                       </td>
+                                       <td style="width: 12% !important;">
+                                          <t t-esc="res[4]"/>
+                                       </td>
+                                       <td style="width: 12% !important;">
+                                          <t t-esc="res[5]"/>
+                                       </td>
+                                       <td style="width: 12% !important;">
+                                          <span  t-if="res[6] == 'Approved'"  class="badge bg-success"><t t-esc="res[6]"/></span>
+                                          <span  t-if="res[6] == 'Rejected'"  class="badge bg-danger"><t t-esc="res[6]"/></span>
+                                          <span  t-if="res[6] != 'Rejected' and res[6] != 'Approved'"  class="badge bg-info"><t t-esc="res[6]"/></span>
+                                       </td>
+                                       <td style="width: 12% !important;">
+                                          <t t-esc="res[9]"/>
+                                       </td>
+                                    </tr>
+                                 </t>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </t>
+   
+   <t t-name='employee_profile_leave_new_row'>
+      <tr t-att-cand_id="res[0]" >
+         <td style="text-transform:capitalize;width: 16% !important;">
+            <t t-esc="res[1]"/>
+         </td>
+         <td style="width: 12% !important;">
+            <t t-esc="res[8]"/>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[2]"/>
+         </td>
+         <td style="width: 12% !important;">
+            <t t-esc="res[3]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[4]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[5]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <span  t-if="res[6] == 'Approved'"  class="badge bg-success"><t t-esc="res[6]"/></span>
+            <span  t-if="res[6] == 'Rejected'"  class="badge bg-danger"><t t-esc="res[6]"/></span>
+            <span  t-if="res[6] != 'Rejected' and res[6] != 'Approved'"  class="badge bg-info"><t t-esc="res[6]"/></span>
+         </td>
+         <td style="width: 12% !important;">
+            <t t-esc="res[9]"/>
+         </td>
+      </tr>
+   </t>
+   
+   <t t-name="CandidateLeaveHeaderView">
+      <script>
+         $(".leave_home_nav").bind("click", (function() {
+             $(".o_menu_brand").click();
+         }));
+          $(".create_leave_record_header").bind("click", (function() {
+             $(".hrms_create_leave_record").click();
+         }));
+      </script>
+      <style>
+         .leave_home_nav a:hover{color: var(--color-primary-dft) !important;}
+      </style>
+      <div class="page-title">
+         <div class="container-outer">
+            <h2>Leave/WFH Management</h2>
+            <ol class="breadcrumb mb-0">
+               <li class="breadcrumb-item active leave_home_nav">
+                  <a href="javascript:;">Home</a>
+               </li>
+               <li class="breadcrumb-item">Leaves</li>
+            </ol>
+            <ul class="list-links right">
+               <li>
+                  <div class="dropdown">
+                     <a href="javascript:;" class="btn btn-outline-primary create_leave_record_header" >Apply Leave</a>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </t>
+   
+   <t t-name="EmployeeLeaveFormView">
+      <style>
+         .evi-calender-alt-2{
+            cursor: pointer;
+         }
+         .secTitle{
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            padding-left: 0px;
+            margin-bottom: 0px;
+         }
+      </style>
+      <div class="site-content">
+         <div class="container-outer">
+            <div class="inner-content" style="border-radius:0px !important; border: 0px !important;">
+                <div class="row">
+	                 <div class="col-md-12">
+	                     <div class="card mb-3">
+	                         <div class="card-body">
+	                             <div id='leave_form_div' class="container-fluid" style="overflow:hidden;"> <!--overflow:auto-->
+	                                 <div style="background-color:white;">
+	                                     <div class="panel-heading mb-0 pt-1" style="width: 100%;margin:0;">
+	                                         <div class="col-lg-12 d-flex p-0 py-2">
+	                                             <div class="col-sm-6">
+	                                                 <button class="emp_leave_approve_form header_buttons" id="emp_leave_approve_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Approve</button>
+	                                                 <button class="emp_leave_reject_form header_buttons" id="emp_leave_reject_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Reject</button>
+	                                                 <button class="action_save_leave_form header_buttons" id="action_save_leave_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Save</button>
+	                                                 <button class="action_submit_leave_form header_buttons" id="action_submit_leave_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Submit</button>
+	                                                 <button class="delete_company_profile_button header_buttons" id="delete_employee_leave_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Delete</button>
+	                                                 <button class="back_company_tree" id="leave_form_back" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+	                                             </div>
+	                                         </div>
+	                                     </div>
+	                                     <div class="tab-content company-right-content">
+	                                         <div class="secHeader">
+	                                             <span class="secTitle">
+	                                                 <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='personal_details_label_id'><t t-if="isWFH">Work From Home Details</t><t t-else="">Leave Details</t></label></h4></strong>
+	                                             </span>
+	                                         </div>
+	                                         <div class="secContent">
+	                                             <div class="row secBasicInfo" style="margin-bottom:0.5rem !important;">
+	                                                   <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating" t-if="!isWFH">
+                                                                <select class="form-select select-search" id="leave_type">
+                                                                    <t t-if="data[4]">
+                                                                        <option t-att-value="data[7]" selected="selected">
+                                                                            <t t-esc="data[4]"/>
+                                                                        </option>
+                                                                    </t>
+                                                                    <t t-else="">
+                                                                        <option value="" selected="selected">
+                                                                            Select
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="leave_type">Leave Type</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-8 mb-4">
+                                                            <div class="row comp_leaves d-none" >
+                                                                <div class="col-sm-6">
+                                                                    <div class="form-floating">
+		                                                                <input type="text" id="employee_leave_comp_from_date" class="form-control date-picker" placeholder="From Date" autocomplete="off" t-att-value="data[12] || '' "/>
+		                                                                <label for="employee_leave_comp_from_date">Compensation From Date</label>
+		                                                                <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+		                                                            </div>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <div class="form-floating">
+		                                                                <input type="text" id="employee_leave_comp_to_date" class="form-control date-picker" placeholder="To Date" autocomplete="off" t-att-value="data[13] || '' "/>
+		                                                                <label for="employee_leave_comp_to_date">Compensation To Date</label>
+		                                                                <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+		                                                            </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <!-- <div class="col-sm-4 mb-4"></div> -->
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <input type="text" id="employee_leave_from_date" class="form-control date-picker" placeholder="From Date" autocomplete="off" t-att-value="data[2] || '' "/>
+                                                                <label for="employee_leave_from_date">From Date</label>
+                                                                <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4 pl-3 mt-3">
+                                                            <div class="form-floating">
+                                                                <t t-if="data[8] == true">
+                                                                    <input id="is_from_date_partial_leave" class="form-check-input" type="checkbox" checked="true"/>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <input id="is_from_date_partial_leave" class="form-check-input" type="checkbox"/>
+                                                                </t>
+                                                                <label for="is_from_date_partial_leave" class="pt-0">Is Partial Leave</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4"></div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <input type="text" id="employee_leave_to_date" class="form-control date-picker" placeholder="To Date" autocomplete="off" t-att-value="data[3] || '' "/>
+                                                                <label for="employee_leave_to_date">To Date</label>
+                                                                <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                                                            </div>
+                                                            <div class="form-floating">
+                                                            <span>No. of days: <span class="age_span" t-esc="data[11] || '0' " ></span></span>
+                                                            </div>
+                                                        </div>
+				                                        <div class="col-sm-4 mb-4 pl-3 mt-3">
+                                                            <div class="form-floating">
+                                                                <t t-if="data[9] == true">
+                                                                    <input id="is_to_date_partial_leave" class="form-check-input" type="checkbox" checked="true"/>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <input id="is_to_date_partial_leave" class="form-check-input" type="checkbox"/>
+                                                                </t>
+                                                                <label for="is_to_date_partial_leave" class="pt-0">Is Partial Leave</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <input type="text" id="no_of_leaves" class="form-control" t-att-value="data[11] || '0' " style="display:none;"/>
+                                                        </div>
+                                                        <div class="col-sm-8 mb-4">
+                                                            <label for="leave_reason_editor"><t t-if="isWFH">Work From Home Reason</t><t t-else="">Leave Reason</t></label>
+                                                            <textarea class="o_field_text o_field_widget o_input" id="leave_reason_editor" type="text" style="height: 70px; resize: none;" ><t t-raw="data[10] || '' "/></textarea>
+                                                            <script>
+                                                                CKEDITOR.replace('leave_reason_editor');
+                                                            </script>
+                                                        </div>
+                                                        <div class="col-sm-8 mb-4" t-if="data[5] == 'Rejected'">
+                                                            <label for="leave_rejection_reason_editor">Leave Rejection Reason</label>
+                                                            <textarea class="o_field_text o_field_widget o_input" id="leave_rejection_reason_editor" type="text" style="height: 30px; resize: none;" ><t t-raw="data[15] || '' "/></textarea>
+                                                            <script>
+                                                                CKEDITOR.replace('leave_rejection_reason_editor');
+                                                            </script>
+                                                        </div>
+                                                        <div t-if="data[5] == 'Initiated' || data[5] == '' || data[5] == undefined ">
+	                                                        <div class="col-sm-4"></div>
+	                                                        <div class="col-sm-8 mb-4">
+	                                                            <ul class="list-links left">
+		                                                            <li>
+		                                                                <button href="javascript:;" class="btn btn-primary action_submit_leave_form">Submit</button>
+		                                                            </li>
+		                                                            <li>
+		                                                                <button href="javascript:;" class="btn btn-primary action_save_leave_form">Save</button>
+		                                                            </li>
+		                                                        </ul>
+	                                                        </div>
+                                                        </div>
+	                                             </div>
+	                                         </div>
+	                                     </div>
+	                                 </div>
+	                             </div>
+	                         </div>
+	                     </div>
+	                 </div>
+	             </div>
+            </div>
+        </div>
+    </div>
+   </t>
+   
+   <t t-name="LeaveProfileFormHeader">
+        <div class="page-title">
+            <script>
+                $(".leave_breadcrumb_home").bind("click", (function() {
+                    $("#leave_form_back").click();
+                }));
+                $(".save_leave_profile_header").bind("click", (function() {
+                    $("#action_save_leave_form").click();
+                }));
+                $(".submit_leave_profile_header").bind("click", (function() {
+                    $("#action_submit_leave_form").click();
+                }));
+                $(".delete_leave_profile_header").bind("click",(function(){
+                    $("#delete_employee_leave_form").click();
+                }));
+                
+                $(".emp_leave_approve_header").bind("click",(function(){
+                    $("#emp_leave_approve_form").click();
+                }));
+                $(".emp_leave_reject_header").bind("click",(function(){
+                    $("#emp_leave_reject_form").click();
+                }));
+            </script>
+            <style>
+                .leave_breadcrumb_home a:hover{color: var(--color-primary-dft) !important;}
+            </style>
+            <div class="container-outer">
+                <h2>
+                    <a href="javascript:;" class="btn btn-outline-primary btn-sm leave_breadcrumb_home">
+                        <i class="evi-arrow-left"></i>
+                    </a>
+                    <![CDATA[&nbsp;]]>
+                    <span class="leave_breadcrumb_data">
+                        <t t-if="isWFH">
+                           Work From Home Management
+                        </t>
+                        <t t-else="">
+                           Leave Management
+                        </t>
+                    </span>
+                </h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item leave_breadcrumb_home">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active leave_breadcrumb_data">Leaves</li>
+                </ol>
+                <ul class="list-links right">
+                	<li t-if="recordId and data[5] == 'Submitted' and session.is_admin">
+	                  <div class="dropdown">
+	                     <a href="javascript:;" class="btn btn-outline-primary emp_leave_actions_header dropdown-toggle" data-bs-toggle="dropdown">Actions</a>
+	                     <ul class="dropdown-menu">
+                           <t t-if="isWFH">
+                              <li><a class="dropdown-item emp_leave_approve_header" href="javascript:;">Approve WFH</a></li>
+	                        <li><a class="dropdown-item emp_leave_reject_header" href="javascript:;">Reject WFH</a></li>
+                           </t>
+                           <t t-else="">
+	                        <li><a class="dropdown-item emp_leave_approve_header" href="javascript:;">Approve Leave</a></li>
+	                        <li><a class="dropdown-item emp_leave_reject_header" href="javascript:;">Reject Leave</a></li>
+                           </t>
+	                     </ul>
+	                  </div>
+	               </li>
+                    <li t-if="recordId and ((data[5] == 'Initiated' || data[5] == 'Submitted') and (data[5] != '' || data[5] != undefined))">
+                        <a href="javascript:;" id="delete_leave_profile" class="btn btn-outline-danger delete_leave_profile_header">Delete</a>
+                    </li>
+                    <li t-if="data[5] == 'Initiated' || data[5] == '' || data[5] == undefined ">
+                        <button href="javascript:;" class="btn btn-primary submit_leave_profile_header">Submit</button>
+                    </li>
+                    <li t-if="data[5] == 'Initiated' || data[5] == '' || data[5] == undefined ">
+                        <button href="javascript:;" class="btn btn-primary save_leave_profile_header">Save</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </t>
+    
+    <t t-name="EmployeeProfileLeaveCountTreeView">
+	    <style>
+	       .employee_profile_leave_count_tree{cursor: pointer;}
+	    </style>
+        <table id="employee_profile_leave_count_tree_view_table" class="table tableProfiles" style="width:100%;">
+              <thead>
+                 <th scope="col"> Employee Name </th>
+                 <th scope="col"> Leaves Taken </th>
+                 <th scope="col"> Leaves Rejected </th>
+                 <th scope="col"> Leaves Pending for Approval </th>
+                 <!-- <th scope="col"> Total Leaves </th> -->
+              </thead>
+              <tbody>
+                <t t-foreach="result" t-as="res">
+                   <tr t-att-rec_id="res[5]" class="employee_profile_leave_count_tree">
+                    <td><t t-esc="res[0]"/></td>
+                    <td><t t-esc="res[1]"/></td>
+                    <td><t t-esc="res[2]"/></td>
+                    <td><t t-esc="res[3]"/></td>
+                    <!-- <td><t t-esc="res[4]"/></td> -->
+                   </tr>
+               </t>
+              </tbody>
+          </table>
+    </t>
+    
+    <t t-name="companyHolidayListViewHeader">
+      <script>
+         $(".company_holiday_home_nav").bind("click", (function() {
+             $(".o_menu_brand").click();
+         }));
+      </script>
+      <style>
+         .company_holiday_home_nav a:hover{color: var(--color-primary-dft) !important;}
+      </style>
+      <div class="page-title">
+         <div class="container-outer">
+            <h2>Holiday List</h2>
+            <ol class="breadcrumb mb-0">
+               <li class="breadcrumb-item active company_holiday_home_nav">
+                  <a href="javascript:;">Home</a>
+               </li>
+               <li class="breadcrumb-item">Holiday List</li>
+            </ol>
+         </div>
+      </div>
+   </t>
+    
+    <t t-name="companyHolidayListView">
+    	<div class="site-content" style="font-size: 16px; ">
+         <div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+            <div class="inner-content">
+               <div class="row">
+                  <div class="col-md-12 mt-3 mb-3">
+                     <div class="row mb-5">
+                     	<div class="col-md-3 pl-4">
+                     		<div class="form-floating">
+                                <select class="form-select" id="holiday_list_search_filter" style="width: 100% !important;">
+                                	<!--<t t-if="data">
+                                        <option t-att-value="data['id']" selected="selected">
+                                            <t t-esc="data['name']"/>
+                                        </option>
+                                    </t>-->
+                                </select>
+                                <label for="holiday_list_search_filter">Search Filter</label>
+                            </div>
+                     	</div>
+                        <div class="col-md-6"></div>
+                        <div class="col-md-3" >
+                           <!--<div class="m-3">
+                              <div class="header-search" style="width:75%;">
+                                 <input id="employee_search_filter" type="search" class="form-control "  placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;font-size:16px !important;"/>
+                                 <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                 <button class="btn btn_primary d-none" type="button"><i class="fa fa-search"></i></button>
+                              </div>
+                           </div>-->
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-12">
+                     <div class="card mb-3">
+                        <div class="card-body">
+                           <table id="company_holiday_list_view_table" class="table tableProfiles" style="position:relative;top:-35px;width:100%;">
+                              <thead>
+                                 <th scope="col"> Date </th>
+                                 <th scope="col"> Day </th>
+                                 <th scope="col"> Holiday Description</th>
+                              </thead>
+                              <tbody>
+                                 <t t-foreach="result" t-as="res">
+                                    <tr class="company_holiday_list">
+                                       <td style="width: 12% !important;">
+                                          <t t-esc="res[0]"/>
+                                       </td>
+                                       <td style="text-transform:capitalize;width: 16% !important;">
+                                          <t t-esc="res[1]"/>
+                                       </td>
+                                       <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+                                          <t t-esc="res[2]"/>
+                                       </td>
+                                    </tr>
+                                 </t>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+    </t>
+    
+    <t t-name='companyHolidayListViewRows'>
+        <tr t-att-cand_id="res[0]" >
+            <td style="width: 12% !important;">
+                <t t-esc="res[0]"/>
+            </td>
+            <td style="text-transform:capitalize;width: 16% !important;">
+                <t t-esc="res[1]"/>
+            </td>
+            <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+                <t t-esc="res[2]"/>
+            </td>
+        </tr>
+    </t>
+
+    <t t-name="leaveRejectionPopupView">
+        <div class="row">
+            <div class="col-sm-12 mb-4">
+                <label for="leave_rejection_reason_editor">Leave Rejection Reason</label>
+                <textarea class="o_field_text o_field_widget o_input" id="leave_rejection_reason_editor" type="text" style="height: 30px; resize: none;" ></textarea>
+                <script>
+                    CKEDITOR.replace('leave_rejection_reason_editor');
+                </script>
+            </div>
+            <div class="col-sm-12">
+                <ul class="list-links left">
+                    <li>
+                        <a href="javascript:;" class="btn btn-primary action_save_leave_rejection_form">Save</a>
+                    </li>
+                    <li>
+                        <a href="javascript:;" class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </t>
+</templates>

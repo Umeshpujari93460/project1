@@ -1,0 +1,565 @@
+<odoo>
+    <template id="minimal_layout" inherit_id="web.minimal_layout">
+    <xpath expr="//body" position="replace">
+        <body class="" t-att-onload="subst_needed and 'subst()'" style="font-family:Montserrat !important;">
+             <t t-raw="body"/>
+         </body>
+    </xpath>
+        <xpath expr="//t[@t-if='subst_needed']" position="replace">
+            <t t-if="subst is True">
+                <script>
+                    function subst() {
+                        var vars = {};
+                        var x = document.location.search.substring(1).split('&amp;');
+                        for (var i in x) {
+                            var z = x[i].split('=', 2);
+                            vars[z[0]] = unescape(z[1]);
+                        }
+                        var fromPage = document.getElementsByClassName('page');
+                        for(var j = 0; j&lt;fromPage.length; j++)
+                            fromPage[j].textContent = vars['sitepage'];
+                        var toPage = document.getElementsByClassName('topage');
+                        for(var j = 0; j&lt;toPage.length; j++)
+                            toPage[j].textContent = vars['sitepages'];
+
+                        var index = vars['webpage'].split('.', 4)[3]
+                        var header = document.getElementById('minimal_layout_report_headers');
+                        if(header !== null){
+                            var companyHeader = header.children[index];
+                            header.textContent = '';
+                            header.appendChild(companyHeader);
+                        }
+                        var footer = document.getElementById('minimal_layout_report_footers');
+                        if(footer !== null){
+                            var companyFooter = footer.children[index];
+                            footer.textContent = '';
+                            footer.appendChild(companyFooter);
+                        }
+                        var operations = {
+                            'not-first-page': function (elt) {
+                                elt.style.display = (vars.sitepage === vars.frompage) ? "none" : "block";
+                            },
+                            'not-last-page': function (elt) {
+                                elt.style.display = (vars.sitepage === vars.sitepages) ? "none" : "block";
+                            },
+                            'first-page': function (elt) {
+                                elt.style.display = (vars.sitepage === vars.frompage) ? "block" : "none";
+                            },
+                            'last-page': function (elt) {
+                                elt.style.display = (vars.sitepage === vars.sitepages) ? "none" : "block";
+                            },
+                        };
+                        for (var klass in operations) {
+                            var y = document.getElementsByClassName(klass);
+                            for (var j=0; j&lt;y.length; ++j)
+                                operations[klass](y[j]);
+                        }
+                    }
+                </script>
+            </t>
+        </xpath>
+    </template>
+    
+    <template id="external_layout_standard_inherited" name="inherited_standard_layout" inherit_id="web.external_layout_standard">
+    
+        <xpath expr="//div[@class='row zero_min_height']" position="replace"><div class="col-6"></div><!--<div t-if="company.logo or company.report_header" class="row zero_min_height"></div>--></xpath>
+    
+        <xpath expr="//div[@name='company_address']" position="replace"><div class="col-6"></div></xpath>
+        
+        <xpath expr="//div/div/div[@class='col-9 text-right']" position="replace"></xpath>
+        
+        <xpath expr="//div/div[@class='row']" position="replace">
+           <div class="row">
+             	<div class="col-3">
+             		<img src="/hr_xploria/static/src/img/xploria_official_logo.png" alt="Xploria_Logo" style="max-height: 100px;max-width: 100px;"/>
+             	</div>
+             	<div class="col-9">
+             		<span id="company_title" style="font-size: 14px;font-weight: bold;margin-left: 30% !important;">XPLORIA</span><br/>
+					<span class="company_address_line1" style="margin-left: 16%;font-size:14px;"># 104, T1, 3rd Floor, 4th Cross, 13th Main Road </span><br/>
+					<span class="company_address_line2" style="margin-left: 16%;font-size:14px;">HSR Layout, 5th Sector, Bengaluru - 560034</span><br/><br/>
+					<span class="document_title" style="font-weight:bold;font-size:14px;margin-left: 25%;padding-top: 10% !important;">SALARY SLIP</span>
+             	</div>
+             </div>
+        </xpath>
+       	<xpath expr="//ul[@class='list-inline mb4']" position="replace"></xpath>
+        
+        <xpath expr="//div[@class='text-center']" position="replace">
+        	<div class="container row mb-2" style="font-size:14px;font-family:Montserrat !important;">
+                <div class="col-6">
+                    <div class="text-left">
+                        <strong>Scheme Opted : Old</strong>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="text-right">
+		                <div t-if="report_type == 'pdf'">
+		                    Page: <span class="page"/> / <span class="topage"/>
+		                </div>
+		            </div>
+                </div>
+            </div>
+            <div class="container row mb-2" style="font-size:14px;font-family:Montserrat !important;">
+                <div class="col-12">
+                    <div class="text-left">
+                        <div> This is a computer generated slip and does not require authentication </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container row mb-2" style="font-size:14px;font-family:Montserrat !important;">
+                <div class="col-12">
+                    <div class="text-left">
+						<div>This document contains confidential information. If you are not the intended recipient, you are not authorised to use or disclose it in any form. If you have received this in error, please destroy it along with any copies and notify the sender immediately</div>
+		            </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+    
+    <template id="report_employee_pay_slip_data">
+    		<style>
+    			tr{
+    				height: 2px !important;
+    				max-height: 5px !important;
+    			}
+    		</style>
+           <t t-call="web.html_container">
+               <t t-set="font" t-value="'Montserrat'" />
+               <t t-set="data_report_header_spacing" t-value="16"/>
+               <t t-set="company_fixed_logo" t-value="company_fixed_logo"/>
+               <t t-set="data_report_margin_top" t-value="12"/>
+               <t t-call="web.external_layout">
+                   <t t-set="report_header_style"><!--background-color:#f1f1f1;-->border : 2px solid ;margin-top:8mm;padding-top:4mm; padding-left:5.2mm; padding-right:5.2mm;padding-bottom:3mm;</t>
+                   <div class="" style="padding-top:-2mm;font-family:Montserrat !important;font-size:16px;">
+                   <div class="page">
+                   		<div class="row" style="border-bottom : 2px solid;border-left : 2px solid !important;border-right : 2px solid !important;">
+	                   		<div class="col-6">
+	                   			<div class="row" style="display:flex;">
+	                   				<div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Employee ID :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="employee_obj['employee_internal_id'] or '-' "/></span>
+                                        </div>
+                                    </div>
+	                   			</div>
+	                   			<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Employee Name :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span>
+                                                 <t t-esc="employee_obj['first_name'] or '' "/>
+	                                              <t t-if="employee_obj['middle_name']">
+	                                                  <t t-esc="' '+ employee_obj['middle_name'] or '' "/>
+	                                              </t>
+	                                              <t t-if="employee_obj['last_name']">
+                                                      <t t-esc="' '+ employee_obj['last_name'] or '' "/>
+                                                  </t>
+                                              </span>
+                                        </div>
+                                    </div>
+                   				</div>
+                   				<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Designation :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pay_slip_obj['employee_designation'] or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+                   				<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Location :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pay_slip_obj['employee_location'] or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+                   				<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Working Days :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pay_slip_obj['no_of_working_days'] or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+                   				<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Days Present :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pay_slip_obj['no_of_days_present'] or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+	                   		</div>
+	                   		<div class="col-6">
+	                   			<div class="row" style="display:flex;">
+	                   				<div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Month :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span>March - 2022</span>
+                                        </div>
+                                    </div>
+	                   			</div>
+	                   			<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>PAN NO :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pan_number or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+                   				<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Bank Name :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pay_slip_obj['employee_bank_name'] or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+                   				<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>Bank A/C No :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pay_slip_obj['employee_bank_acc_number'] or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+                   				<div class="row" style="display:flex;">
+                                    <div class="col-6">
+	                   					<div class="form-group-static mb4">
+	                   						<label>IFSC Code :</label>
+               							</div>
+                   					</div>
+                                    <div class="col-6">
+                                        <div class="form-group-static mb4">
+                                            <span><t t-esc="pay_slip_obj['employee_bank_ifsc_code'] or '' "/></span>
+                                        </div>
+                                    </div>
+                   				</div>
+	                   		</div>
+                   		</div>
+                   		<div id="xploriaPayslipTableDiv" class="row mt2" style="padding: 3mm;">
+                   		<table class="table table-bordered" id="xploriaPayslipTable" style="page-break-inside: avoid;border-color: #000000;" name="xploria_payslip_table" border="1">
+                           <thead>
+                               <tr class="border-black">
+                                   <th name="th_earnings" class="text-left"><span>Earnings</span></th>
+                                   <th name="th_earned_amount" class="text-center"><span>Amount (Rs.)</span></th>
+                                   <th name="th_deductions" class="text-left"><span>Deductions</span></th>
+                                   <th name="th_deducted_amount" class="text-center"><span>Amount (Rs.)</span></th>
+                               </tr>
+                           </thead>
+                           <tbody class="xploria_payslip_table_body">
+                           		<tr class="border-black">
+                           			<td class="text-left">Basic</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">10,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">Professional Tax</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">200.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">House Rent Allowance</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">8,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">TDS</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">-</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">Other Allowances</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">3,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">PF</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">1,200.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">Gross Pay</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">21,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">Total Deduction</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">1,400.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr colspan="4">
+                           		   <td>
+                           		   		<span class="text-nowrap">Net Pay <br/> In Words </span>
+                           		   </td>
+                                   <td class="text-right o_price_total">
+                                   	   <span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">19,600.00</span>
+                           				</span> <br/>
+                                       <span class="text-nowrap">Nineteen Thousand Six Hundred Only</span>
+                                   </td>
+                           		</tr>
+                           </tbody>
+                   		</table>
+                   		</div>
+                   		<!-- <p style="page-break-after:always;"></p> -->
+                   </div>
+                   <div class="pt-3"/>
+                   <div class="page">
+                   		<div class="row mt2" style="padding: 3mm;">
+                   		<table class="table table-bordered" id="xploriaPayslipYTDTable" style="page-break-inside: avoid;border-color: #000000;" name="xploria_payslip_ytd_table" border="1pt solid #000000">
+                           <thead>
+                               <tr class="border-black">
+                                   <th name="th_earnings" class="text-left"><span>YTD Earnings</span></th>
+                                   <th name="th_earned_amount" class="text-center"><span>Amount (Rs.)</span></th>
+                                   <th name="th_deductions" class="text-left"><span>YTD Deductions</span></th>
+                                   <th name="th_deducted_amount" class="text-center"><span>Amount (Rs.)</span></th>
+                               </tr>
+                           </thead>
+                           <tbody class="xploria_payslip_ytd_table_body">
+                           		<tr class="border-black">
+                           			<td class="text-left">Basic</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">20,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">Professional Tax</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">400.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">House Rent Allowance</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">16,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">TDS</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">-</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">Other Allowances</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">6,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">PF</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">2,400.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">Gross Pay</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">42,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">Total Deduction</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">2,800.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr colspan="4">
+                           		   <td>
+                           		   		<span class="text-nowrap">Net Pay <br/> In Words </span>
+                           		   </td>
+                                   <td class="text-right o_price_total">
+                                   	   <span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">39,800.00</span>
+                           				</span> <br/>
+                                       <span class="text-nowrap">Thirty Nine Thousand Eight Hundred Only</span>
+                                   </td>
+                           		</tr>
+                           </tbody>
+                   		</table>
+                   		</div>
+                   		<!-- <p style="page-break-after:always;"></p> -->
+                   </div>
+                   <div class="pt-3"/>
+                   	<div class="page">
+                   			<table class="table table-bordered" id="xploriaPayslipExemptionTable" style="page-break-inside: avoid;border-color: #000000;" name="xploria_payslip_exemptions_table" border="1pt solid #000000">
+                           <thead>
+                               <tr class="border-black">
+                                   <th name="th_exemptions" class="text-left"><span>Exemptions</span></th>
+                                   <th name="th_exemptions_amount" class="text-center"><span>Amount (Rs.)</span></th>
+                                   <th name="th_deductions" class="text-left"><span>Deductions</span></th>
+                                   <th name="th_deducted_amount" class="text-center"><span>Amount (Rs.)</span></th>
+                               </tr>
+                           </thead>
+                           <tbody class="xploria_payslip_ytd_table_body">
+                           		<tr class="border-black">
+                           			<td class="text-left">House Rent Allowance</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">-</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">U/s 80C to 80 CCC</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">21,600.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">Standard Deductions</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">50,000.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">U/s 80 CCD</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">-</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">Professional Tax </td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">2,400.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">U/s 80 D</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">18,000.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           			<td><![CDATA[&nbsp;]]></td>
+                           		</tr>
+                           		<tr class="border-black">
+                           			<td class="text-left">Total Exemptions</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">52,400.00</span>
+                           				</span>
+                           			</td>
+                           			<td class="text-left">Total Deduction</td>
+                           			<td class="text-right">
+                           				<span class="text-nowrap">&#x20b9;
+                           					<span class="oe_currency_value">39,600.00</span>
+                           				</span>
+                           			</td>
+                           		</tr>
+                           </tbody>
+                   		</table>
+                   		</div>
+                   </div>
+           		</t>
+           </t>
+       </template>
+</odoo>

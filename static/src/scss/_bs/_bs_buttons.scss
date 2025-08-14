@@ -1,0 +1,786 @@
+
+
+
+.btn {
+    //font-size: 14px;
+    font-weight: 400;
+    //line-height: 1.9;
+    color: $color-txt-lit-dft;
+    //padding: 0.3rem 0.75rem;
+    padding: 4px 10px;
+    border-radius: $border-radious-sm;
+    //border-radius: 3.01px;
+    /*height: 2.14285714em;*/
+    
+    &:hover { color: $color-txt-lit-drk; }
+}
+
+.btn-check:focus + .btn,
+.btn:focus {
+    outline: 0;
+    //Commented as requested
+    box-shadow:  none !important; //0 0 0 0.25rem rgba(var(--color-primary-dft), 0.1);
+}
+
+.btn-link {
+    font-weight: 400; //600
+    color: var(--color-primary-dft);
+    text-decoration: none;
+    
+    &:hover { color: var(--color-primary-drk); }
+
+    &:disabled,
+    &.disabled {
+        color: #6c757d;
+    }
+    
+}
+
+.btn-group-sm > .btn,
+.btn-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: .85rem;
+    border-radius: 0.2rem;
+    
+    i {
+        margin-left: -2px;
+        vertical-align: -1.5px;
+    }
+}
+
+
+.theme-light,
+.theme-dark {
+    
+    .btn-primary {
+        color: #fff;
+        background-color: var(--color-primary-dft);
+        border-color:  var(--color-primary-dft);
+        font-weight: 600;
+
+        &:hover {
+            color: #fff;
+            background-color:  var(--color-primary-drk);
+            border-color:  var(--color-primary-drk);
+            font-weight: 600;
+        }
+    }
+
+    .btn-check:focus + .btn-primary,
+    .btn-primary:focus {
+        color: #fff;
+        background-color: var(--color-primary-dft);
+        border-color: var(--color-primary-drk);
+        box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+    }
+
+    .btn-check:checked + .btn-primary,
+    .btn-check:active + .btn-primary,
+    .btn-primary:active, .btn-primary.active,
+    .show > .btn-primary.dropdown-toggle {
+        color: #fff;
+        background-color: var(--color-primary-dft);
+        border-color: var(--color-primary-drk);
+    }
+
+    .btn-check:checked + .btn-primary:focus,
+    .btn-check:active + .btn-primary:focus,
+    .btn-primary:active:focus,
+    .btn-primary.active:focus,
+    .show > .btn-primary.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+    }
+
+    .btn-primary:disabled,
+    .btn-primary.disabled {
+        color: #fff;
+        background-color: var(--color-primary-lit);
+        border-color: var(--color-primary-lit);
+    }
+
+    
+    .btn-success {
+        color: #fff;
+        background-color: $color-success-dft;
+        border-color: $color-success-dft;
+        font-weight: 600;
+
+        &:hover {
+            color: #fff;
+            background-color: $color-success-drk;
+            border-color:$color-success-drk;
+            font-weight: 600;
+        }
+
+    }
+
+    .btn-check:focus + .btn-success,
+    .btn-success:focus {
+        color: #fff;
+        background-color: $color-success-dft;
+        border-color: $color-success-dft;
+        box-shadow: 0 0 0 0.25rem rgba($color-success-dft, 0.4);
+        font-weight: 600;
+    }
+
+    .btn-check:checked + .btn-success,
+    .btn-check:active + .btn-success,
+    .btn-success:active, .btn-success.active,
+    .show > .btn-success.dropdown-toggle {
+        color: #fff;
+        background-color: $color-success-dft;
+        border-color: $color-success-drk;
+    }
+
+    .btn-check:checked + .btn-success:focus,
+    .btn-check:active + .btn-success:focus,
+    .btn-success:active:focus,
+    .btn-success.active:focus,
+    .show > .btn-success.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-success-dft, 0.4);
+    }
+
+    .btn-success:disabled,
+    .btn-success.disabled {
+        color: #fff;
+        background-color: $color-success-lit;
+        border-color: $color-success-lit;
+    }
+
+
+
+
+    .btn-info {
+        color: #fff;
+        background-color: $color-info-dft;
+        border-color: $color-info-dft;
+        font-weight: 600;
+
+        &:hover {
+            color: #fff;
+            background-color: $color-info-drk;
+            border-color: $color-info-drk;
+            font-weight: 600;
+        }
+    }
+
+    .btn-check:focus + .btn-info,
+    .btn-info:focus {
+        color: #fff;
+        background-color: $color-info-drk;
+        border-color: $color-info-drk;
+        box-shadow: 0 0 0 0.25rem rgba($color-info-dft, 0.4);
+        font-weight: 600;
+    }
+
+    .btn-check:checked + .btn-info,
+    .btn-check:active + .btn-info,
+    .btn-info:active, .btn-info.active,
+    .show > .btn-info.dropdown-toggle {
+        color: #FFFFFF;
+        background-color: $color-info-dft;
+        border-color: $color-info-drk;
+    }
+
+    .btn-check:checked + .btn-info:focus, .btn-check:active + .btn-info:focus,
+    .btn-info:active:focus, .btn-info.active:focus,
+    .show > .btn-info.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-info-dft, 0.4)
+    }
+
+    .btn-info:disabled,
+    .btn-info.disabled {
+        color: #FFF;
+        background-color: $color-info-lit;
+        border-color: $color-info-lit;
+    }
+
+
+
+
+    .btn-warning {
+        color: $color-txt-lit-dft;
+        background-color: $color-warning-dft;
+        border-color: $color-warning-dft;
+        font-weight: 600;
+
+        &:hover {
+            color: $color-txt-lit-dft;
+            background-color: $color-warning-drk;
+            border-color: $color-warning-drk;
+            font-weight: 600;
+        }
+
+    }
+
+    .btn-check:focus + .btn-warning,
+    .btn-warning:focus {
+        color: $color-txt-lit-dft;
+        background-color: $color-warning-drk;
+        border-color: $color-warning-drk;
+        box-shadow: 0 0 0 0.25rem rgba($color-warning-dft, 0.4);
+        font-weight: 600;
+    }
+
+    .btn-check:checked + .btn-warning, .btn-check:active + .btn-warning,
+    .btn-warning:active, .btn-warning.active, .show > .btn-warning.dropdown-toggle {
+        color: $color-txt-lit-dft;
+        background-color: $color-warning-drk;
+        border-color: $color-warning-drk;
+    }
+    .btn-check:checked + .btn-warning:focus, .btn-check:active + .btn-warning:focus,
+    .btn-warning:active:focus, .btn-warning.active:focus,
+    .show > .btn-warning.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-warning-dft, 0.4)
+    }
+
+    .btn-warning:disabled,
+    .btn-warning.disabled {
+        color: $color-txt-lit-dft;
+        background-color: $color-warning-lit;
+        border-color: $color-warning-lit;
+    }
+
+
+
+
+    .btn-danger {
+        color: #fff;
+        background-color: $color-danger-dft;
+        border-color: $color-danger-dft;
+
+        &:hover {
+            color: #fff;
+            background-color: $color-danger-drk;
+            border-color: $color-danger-drk;
+        }
+    }
+
+    .btn-check:focus + .btn-danger,
+    .btn-danger:focus {
+        color: #fff;
+        background-color: $color-danger-drk;
+        border-color: $color-danger-drk;
+        box-shadow: 0 0 0 0.25rem rgba($color-danger-dft, 0.4)
+    }
+
+    .btn-check:checked + .btn-danger, .btn-check:active + .btn-danger,
+    .btn-danger:active, .btn-danger.active, .show > .btn-danger.dropdown-toggle {
+        color: #fff;
+        background-color: $color-danger-drk;
+        border-color: $color-danger-drk;
+    }
+
+    .btn-check:checked + .btn-danger:focus, .btn-check:active + .btn-danger:focus,
+    .btn-danger:active:focus, .btn-danger.active:focus,
+    .show > .btn-danger.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-danger-dft, 0.4)
+    }
+
+    .btn-danger:disabled, .btn-danger.disabled {
+        color: #fff;
+        background-color: $color-danger-lit;
+        border-color: $color-danger-lit;
+    }
+    
+}
+
+
+.btn-light {
+    color: $color-txt-lit-dft;
+    background-color: transparent;
+    border-color: transparent;
+
+    &:hover {
+        color: $color-txt-lit-dft;
+        background-color: rgba(211, 212, 213, 0.3);
+        border-color: rgba(211, 212, 213, 0.3);
+    }
+}
+
+.btn-check:focus + .btn-light,
+.btn-light:focus {
+    color: $color-txt-lit-dft;
+    background-color: rgba(211, 212, 213, 0.3);
+    border-color: rgba(211, 212, 213, 0.3);
+    box-shadow: 0 0 0 0.25rem rgba(211, 212, 213, 0.2);
+}
+
+.btn-check:checked + .btn-light, .btn-check:active + .btn-light,
+.btn-light:active, .btn-light.active, .show > .btn-light.dropdown-toggle {
+    color: $color-txt-lit-dft;
+    background-color: rgba(211, 212, 213, 0.3);
+    border-color: rgba(211, 212, 213, 0.3);
+}
+
+.btn-check:checked + .btn-light:focus, .btn-check:active + .btn-light:focus,
+.btn-light:active:focus, .btn-light.active:focus,
+.show > .btn-light.dropdown-toggle:focus {
+    box-shadow: 0 0 0 0.25rem rgba(211, 212, 213, 0.2);
+}
+
+.btn-light:disabled, .btn-light.disabled {
+    color: $color-txt-lit-lit;
+    background-color: rgba(211, 212, 213, 0.3);
+    background-color: rgba(211, 212, 213, 0.3);
+}
+
+
+.btn-dark {
+    color: #fff;
+    background-color: #212529;
+    border-color: #212529;
+
+    &:hover {
+        color: #fff;
+        background-color: #1c1f23;
+        border-color: #1a1e21;
+    }
+}
+
+.btn-check:focus + .btn-dark, .btn-dark:focus {
+    color: #fff;
+    background-color: #1c1f23;
+    border-color: #1a1e21;
+    box-shadow: 0 0 0 0.25rem rgba(66, 70, 73, 0.5);
+}
+
+.btn-check:checked + .btn-dark, .btn-check:active + .btn-dark,
+.btn-dark:active, .btn-dark.active, .show > .btn-dark.dropdown-toggle {
+    color: #fff;
+    background-color: #1a1e21;
+    border-color: #191c1f;
+}
+
+.btn-check:checked + .btn-dark:focus, .btn-check:active + .btn-dark:focus,
+.btn-dark:active:focus, .btn-dark.active:focus,
+.show > .btn-dark.dropdown-toggle:focus {
+    box-shadow: 0 0 0 0.25rem rgba(66, 70, 73, 0.5);
+}
+
+.btn-dark:disabled, .btn-dark.disabled {
+    color: #fff;
+    background-color: #212529;
+    border-color: #212529;
+}
+
+
+
+
+.theme-light,
+.theme-dark {
+    
+    .btn-outline-primary {
+        color: var(--color-primary-dft);
+        border-color: var(--color-primary-dft);
+
+        &:hover {
+            color: #fff;
+            background-color: var(--color-primary-dft);
+            border-color: var(--color-primary-dft);
+        }
+    }
+
+    .btn-check:focus + .btn-outline-primary, .btn-outline-primary:focus {
+        box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+    }
+
+    .btn-check:checked + .btn-outline-primary, .btn-check:active + .btn-outline-primary,
+    .btn-outline-primary:active, .btn-outline-primary.active,
+    .btn-outline-primary.dropdown-toggle.show {
+        color: #fff;
+        background-color: var(--color-primary-dft);
+        border-color: var(--color-primary-dft);
+    }
+
+    .btn-check:checked + .btn-outline-primary:focus, .btn-check:active + .btn-outline-primary:focus,
+    .btn-outline-primary:active:focus, .btn-outline-primary.active:focus,
+    .btn-outline-primary.dropdown-toggle.show:focus {
+        box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+    }
+
+    .btn-outline-primary:disabled, .btn-outline-primary.disabled {
+        color: var(--color-primary-lit);
+        background-color: transparent;
+    }
+
+
+    .btn-outline-success {
+        color: $color-success-dft;
+        border-color: $color-success-dft;
+
+        &:hover {
+            color: #fff;
+            background-color: $color-success-dft;
+            border-color: $color-success-dft;
+        }
+    }
+
+    .btn-check:focus + .btn-outline-success, .btn-outline-success:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-success-dft, 0.4);
+    }
+
+    .btn-check:checked + .btn-outline-success, .btn-check:active + .btn-outline-success,
+    .btn-outline-success:active, .btn-outline-success.active, .btn-outline-success.dropdown-toggle.show {
+        color: #fff;
+        background-color: $color-success-dft;
+        border-color: $color-success-dft;
+    }
+
+    .btn-check:checked + .btn-outline-success:focus, .btn-check:active + .btn-outline-success:focus,
+    .btn-outline-success:active:focus, .btn-outline-success.active:focus,
+    .btn-outline-success.dropdown-toggle.show:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-success-dft, 0.4);
+    }
+
+    .btn-outline-success:disabled, .btn-outline-success.disabled {
+        color: $color-success-lit;;
+        background-color: transparent;
+    }
+
+
+
+
+
+    .btn-outline-info {
+        color: $color-info-dft;
+        border-color: $color-info-dft;
+
+        &:hover {
+            color: #FFFFFF;
+            background-color: $color-info-dft;
+            border-color: $color-info-dft;
+        }
+
+    }
+
+    .btn-check:focus + .btn-outline-info, .btn-outline-info:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-info-dft, 0.5);
+    }
+
+    .btn-check:checked + .btn-outline-info, .btn-check:active + .btn-outline-info,
+    .btn-outline-info:active, .btn-outline-info.active, .btn-outline-info.dropdown-toggle.show {
+        color: #FFFFFF;
+        background-color: $color-info-dft;
+        border-color: $color-info-dft;
+    }
+
+    .btn-check:checked + .btn-outline-info:focus, .btn-check:active + .btn-outline-info:focus,
+    .btn-outline-info:active:focus, .btn-outline-info.active:focus, .btn-outline-info.dropdown-toggle.show:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-info-dft, 0.5);
+    }
+
+    .btn-outline-info:disabled, .btn-outline-info.disabled {
+        color: $color-info-dft;
+        background-color: transparent;
+    }
+
+
+
+    .btn-outline-warning {
+        color: $color-warning-dft;
+        border-color: $color-warning-dft;
+
+        &:hover {
+            color: $color-txt-lit-dft;
+            background-color:$color-warning-dft;
+            border-color: $color-warning-dft;
+        }
+
+    }
+
+    .btn-check:focus + .btn-outline-warning, .btn-outline-warning:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-warning-dft, 0.5);
+    }
+
+    .btn-check:checked + .btn-outline-warning, .btn-check:active + .btn-outline-warning,
+    .btn-outline-warning:active, .btn-outline-warning.active, .btn-outline-warning.dropdown-toggle.show {
+        color: $color-txt-lit-dft;
+        background-color: $color-warning-dft;
+        border-color: $color-warning-dft;
+    }
+
+    .btn-check:checked + .btn-outline-warning:focus, .btn-check:active + .btn-outline-warning:focus,
+    .btn-outline-warning:active:focus, .btn-outline-warning.active:focus, .btn-outline-warning.dropdown-toggle.show:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-warning-dft, 0.5);
+    }
+
+    .btn-outline-warning:disabled, .btn-outline-warning.disabled {
+        color: $color-warning-dft;
+        background-color: transparent;
+    }
+
+
+
+    .btn-outline-danger {
+        color: $color-danger-dft;
+        border-color: $color-danger-dft;
+
+        &:hover {
+            color: #fff;
+            background-color: $color-danger-dft;
+            border-color: $color-danger-dft;
+        }
+
+    }
+
+    .btn-check:focus + .btn-outline-danger, .btn-outline-danger:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-danger-dft, 0.5);
+    }
+
+    .btn-check:checked + .btn-outline-danger, .btn-check:active + .btn-outline-danger,
+    .btn-outline-danger:active, .btn-outline-danger.active, .btn-outline-danger.dropdown-toggle.show {
+        color: #fff;
+        background-color: $color-danger-dft;
+        border-color: $color-danger-dft;
+    }
+
+    .btn-check:checked + .btn-outline-danger:focus, .btn-check:active + .btn-outline-danger:focus,
+    .btn-outline-danger:active:focus, .btn-outline-danger.active:focus, .btn-outline-danger.dropdown-toggle.show:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-danger-dft, 0.5);
+    }
+
+    .btn-outline-danger:disabled, .btn-outline-danger.disabled {
+        color: $color-danger-dft;
+        background-color: transparent;
+    }
+    
+}
+
+
+.btn-outline-light {
+    color: #f8f9fa;
+    border-color: #f8f9fa;
+}
+
+.btn-outline-light:hover {
+    color: #000;
+    background-color: #f8f9fa;
+    border-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.btn-check:focus + .btn-outline-light, .btn-outline-light:focus {
+    box-shadow: 0 0 0 0.25rem rgba(248, 249, 250, 0.5);
+}
+
+.btn-check:checked + .btn-outline-light, .btn-check:active + .btn-outline-light,
+.btn-outline-light:active, .btn-outline-light.active, .btn-outline-light.dropdown-toggle.show {
+    color: #000;
+    background-color: #f8f9fa;
+    border-color: #f8f9fa;
+}
+
+.btn-check:checked + .btn-outline-light:focus, .btn-check:active + .btn-outline-light:focus,
+.btn-outline-light:active:focus, .btn-outline-light.active:focus, .btn-outline-light.dropdown-toggle.show:focus {
+    box-shadow: 0 0 0 0.25rem rgba(248, 249, 250, 0.5);
+}
+
+.btn-outline-light:disabled, .btn-outline-light.disabled {
+    color: #f8f9fa;
+    background-color: transparent;
+}
+
+
+.btn-outline-dark {
+    color: #212529;
+    border-color: #212529;
+}
+.btn-outline-dark:hover {
+    color: #fff;
+    background-color: #212529;
+    border-color: #212529;
+    font-weight: 600;
+}
+.btn-check:focus + .btn-outline-dark, .btn-outline-dark:focus {
+    box-shadow: 0 0 0 0.25rem rgba(33, 37, 41, 0.5);
+}
+.btn-check:checked + .btn-outline-dark, .btn-check:active + .btn-outline-dark,
+.btn-outline-dark:active, .btn-outline-dark.active, .btn-outline-dark.dropdown-toggle.show {
+    color: #fff;
+    background-color: #212529;
+    border-color: #212529;
+}
+.btn-check:checked + .btn-outline-dark:focus, .btn-check:active + .btn-outline-dark:focus,
+.btn-outline-dark:active:focus, .btn-outline-dark.active:focus, .btn-outline-dark.dropdown-toggle.show:focus {
+    box-shadow: 0 0 0 0.25rem rgba(33, 37, 41, 0.5);
+}
+.btn-outline-dark:disabled, .btn-outline-dark.disabled {
+    color: #212529;
+    background-color: transparent;
+}
+
+
+
+.theme-light {
+    
+    .btn-secondary {
+        color: $color-txt-lit-drk;
+        background-color: $color-border-dft;
+        border-color: $color-border-dft;
+        font-weight: 500;
+
+        &:hover {
+            color: $color-txt-lit-drk;
+            background-color: $color-border-drk;
+            border-color:$color-border-drk;
+        }
+    }
+
+    .btn-check:focus + .btn-secondary,
+    .btn-secondary:focus {
+        color: $color-txt-lit-drk;
+        background-color: $color-border-drk;
+        border-color: $color-border-drk;
+        box-shadow: 0 0 0 0.25rem rgba($color-border-drk, 0.3);
+        font-weight: 500;
+    }
+
+    .btn-check:checked + .btn-secondary,
+    .btn-check:active + .btn-secondary,
+    .btn-secondary:active,
+    .btn-secondary.active,
+    .show > .btn-secondary.dropdown-toggle {
+        color: $color-txt-lit-drk;
+        background-color: $color-border-dft;
+        border-color: $color-border-drk;
+    }
+
+    .btn-check:checked + .btn-secondary:focus,
+    .btn-check:active + .btn-secondary:focus,
+    .btn-secondary:active:focus,
+    .btn-secondary.active:focus,
+    .show > .btn-secondary.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-border-drk, 0.3);
+    }
+
+    .btn-secondary:disabled, .btn-secondary.disabled {
+        color: $color-txt-lit-drk;
+        background-color: $color-border-lit;
+        border-color: $color-border-lit;
+    }
+    
+    
+    .btn-outline-secondary {
+        color: $color-txt-lit-drk;
+        border-color:$color-border-dft;
+
+        &:hover {
+            color: $color-txt-lit-drk;
+            background-color: $color-border-dft;
+            border-color: $color-border-dft;
+        }
+    }
+
+    .btn-check:focus + .btn-outline-secondary, .btn-outline-secondary:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-border-dft, 0.4);
+    }
+
+    .btn-check:checked + .btn-outline-secondary, .btn-check:active + .btn-outline-secondary,
+    .btn-outline-secondary:active, .btn-outline-secondary.active,
+    .btn-outline-secondary.dropdown-toggle.show {
+        color: $color-txt-lit-drk;
+        background-color: $color-border-dft;
+        border-color: $color-border-dft;
+    }
+
+    .btn-check:checked + .btn-outline-secondary:focus, .btn-check:active + .btn-outline-secondary:focus,
+    .btn-outline-secondary:active:focus, .btn-outline-secondary.active:focus,
+    .btn-outline-secondary.dropdown-toggle.show:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-border-dft, 0.4);
+    }
+
+    .btn-outline-secondary:disabled, .btn-outline-secondary.disabled {
+        color: $color-border-dft;;
+        background-color: transparent;
+    }
+    
+    
+}
+
+
+.theme-dark {
+    
+    .btn-secondary {
+        color: $color-txt-lit-drk;
+        background-color: rgba(255, 255, 255, 0.8); //$color-border-dft;
+        border-color:  rgba(255, 255, 255, 0.8); //$color-border-dft;
+        font-weight: 500;
+
+        &:hover {
+            color: $color-txt-lit-drk;
+            background-color:  rgba(255, 255, 255, 0.9); //$color-border-drk;
+            border-color: rgba(255, 255, 255, 0.9); //$color-border-drk;
+            font-weight: 500;
+        }
+    }
+
+    .btn-check:focus + .btn-secondary,
+    .btn-secondary:focus {
+        color: $color-txt-lit-drk;
+        background-color: rgba(255, 255, 255, 0.8); //$color-border-dft;
+        border-color:  rgba(255, 255, 255, 0.8); //$color-border-dft;
+        box-shadow: 0 0 0 0.25rem rgba($color-border-drk, 0.3);
+    }
+
+    .btn-check:checked + .btn-secondary,
+    .btn-check:active + .btn-secondary,
+    .btn-secondary:active,
+    .btn-secondary.active,
+    .show > .btn-secondary.dropdown-toggle {
+        color: $color-txt-lit-drk;
+        background-color: rgba(255, 255, 255, 0.8); //$color-border-dft;
+        border-color:  rgba(255, 255, 255, 0.8); //$color-border-dft;
+    }
+
+    .btn-check:checked + .btn-secondary:focus,
+    .btn-check:active + .btn-secondary:focus,
+    .btn-secondary:active:focus,
+    .btn-secondary.active:focus,
+    .show > .btn-secondary.dropdown-toggle:focus {
+        box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.3); //rgba($color-border-drk, 0.3);
+    }
+
+    .btn-secondary:disabled, .btn-secondary.disabled {
+        color: $color-txt-lit-drk;
+        background-color: rgba(255, 255, 255, 0.4); //$color-border-dft;
+        border-color:  rgba(255, 255, 255, 0.4); //$color-border-dft;
+    }
+    
+    
+    .btn-outline-secondary {
+        color: rgba(#FFFFFF, 0.8);
+        border-color:rgba(#FFFFFF, 0.2);
+
+        &:hover {
+            color: #FFFFFF;
+            background-color: rgba(#FFFFFF, 0.2);
+            border-color: rgba(#FFFFFF, 0.2);
+        }
+    }
+
+    .btn-check:focus + .btn-outline-secondary, .btn-outline-secondary:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-border-dft, 0.4);
+    }
+
+    .btn-check:checked + .btn-outline-secondary, .btn-check:active + .btn-outline-secondary,
+    .btn-outline-secondary:active, .btn-outline-secondary.active,
+    .btn-outline-secondary.dropdown-toggle.show {
+        color: #fff;
+        background-color: $color-border-dft;
+        border-color: $color-border-dft;
+    }
+
+    .btn-check:checked + .btn-outline-secondary:focus, .btn-check:active + .btn-outline-secondary:focus,
+    .btn-outline-secondary:active:focus, .btn-outline-secondary.active:focus,
+    .btn-outline-secondary.dropdown-toggle.show:focus {
+        box-shadow: 0 0 0 0.25rem rgba($color-border-dft, 0.4);
+    }
+
+    .btn-outline-secondary:disabled, .btn-outline-secondary.disabled {
+        color: $color-border-dft;;
+        background-color: transparent;
+    }
+    
+    
+}

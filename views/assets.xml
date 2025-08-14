@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="emp_assets_common" name="hr_xploria_ccommon_assets" inherit_id="web.assets_common">
+            <!-- <xpath expr="//script[@src='/web/static/lib/select2/select2.js']" position="replace"></xpath> -->
+            <!-- <xpath expr="//script[@src='/web/static/src/js/libs/fullcalendar.js']" position="replace"></xpath> -->
+            <!-- <xpath expr="//link[@href='/web/static/lib/select2/select2.css']" position="replace"></xpath> -->
+            <!-- <xpath expr="//link[@href='/web/static/lib/select2-bootstrap-css/select2-bootstrap.css']" position="replace"></xpath> -->
+        </template>
+        <template id="assets_frontend_js" name="hr_xploria_js_frontend_assets" inherit_id="web.assets_frontend">
+        </template>
+        <template id="assets_common_js" name="hr_xploria_js_common_assets" inherit_id="web.assets_common">
+            <xpath expr="//script[last()]" position="after">
+               <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/plugins.javascript.js"></script>
+               <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/select2.min.js"></script>
+            </xpath>
+        </template>
+        <template id="assets_backend" name="Backend Assets" inherit_id="web.assets_backend">
+            <xpath expr="//script[last()]" position="after">
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/aes.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/md5.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/sweetalert.min.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/ckeditor/ckeditor.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/ckeditor/adapters/jquery.js"></script>
+                <link rel="stylesheet" href="/hr_xploria/static/src/css/sweetalert.css"/>
+                
+                <t t-call="web.pdf_js_lib"></t>
+                
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/pivot_lib.js"></script>
+                <link rel="stylesheet" href="/hr_xploria/static/src/css/pivot.css"/>
+                
+                <!--Mobile Number Code-->
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/intlTelInput.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/intlTelInput.min.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/utils.js"></script>
+                <link rel="stylesheet" href="/hr_xploria/static/src/css/intlTelInput.css"/>
+                      <script type="text/javascript" src="/hr_xploria/static/src/js/res_clients.js"></script>
+
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/field_html.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/common_web.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/employee_profile.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/dashboard.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/leave_management.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/res_clients.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/exit_management.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/impersonate_user.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/user_notification.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/payslip_view.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/form16_view.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/increment_letter_view.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/res_company.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/res_contacts.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/candidate_profile.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/asset_management.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/employee_reimbursement.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/employee_attendance.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/important_contact.js"></script>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/js/payslip_reports.js"></script>
+
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/jquery.transfer.js"></script>
+                <link rel="stylesheet" href="/hr_xploria/static/src/css/icon_font.css"/>
+                <link rel="stylesheet" href="/hr_xploria/static/src/css/jquery.transfer.css"/>
+
+                <link rel="stylesheet" href="/hr_xploria/static/src/lib/fullcalendar/main.css"/>
+                <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/fullcalendar/main.js"></script>
+                <!-- <script type="text/javascript" language="javascript" src="/hr_xploria/static/src/lib/ical.js"></script> -->
+            </xpath>
+        </template>
+        <template id="assets_test" name="Tests Assets" inherit_id="web.tests_assets">
+            <xpath expr="//script[@src='/web/static/lib/Chart/Chart.js']" position="replace"></xpath>
+            
+            <xpath expr="//script[@src='/web/static/lib/fullcalendar/list/main.js']" position="replace"></xpath>
+            <xpath expr="//script[@src='/web/static/lib/fullcalendar/timegrid/main.js']" position="replace"></xpath>
+            <xpath expr="//script[@src='/web/static/lib/fullcalendar/daygrid/main.js']" position="replace"></xpath>
+            <xpath expr="//script[@src='/web/static/lib/fullcalendar/interaction/main.js']" position="replace"></xpath>
+            <xpath expr="//script[@src='/web/static/lib/fullcalendar/moment/main.js']" position="replace"></xpath>
+            <xpath expr="//script[@src='/web/static/lib/fullcalendar/core/main.js']" position="replace"></xpath>
+            <xpath expr="//link[@href='/web/static/lib/fullcalendar/core/main.css']" position="replace"></xpath>
+            <xpath expr="//link[@href='/web/static/lib/fullcalendar/daygrid/main.css']" position="replace"></xpath>
+            <xpath expr="//link[@href='/web/static/lib/fullcalendar/timegrid/main.css']" position="replace"></xpath>
+            <xpath expr="//link[@href='/web/static/lib/fullcalendar/list/main.css']" position="replace"></xpath>
+        </template>
+        <template id="assets" inherit_id="web._assets_bootstrap" name="Light and Dark Theme - Web Client">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_lib/_font_ev_icons.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_lib/_lib_jquery_toast.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_lib/_lib_jquery_steps.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/css/style.font.css"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_general.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_alerts.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_buttons.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_cards.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_forms.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_modal.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_tables.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_bs/_bs_others.scss"/>
+            
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_lib/_lib_datepicker.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_lib/_lib_daterangepicker.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_lib/_lib_select2.scss"/>
+            
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/style.lib.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/style.global.scss"/>
+            
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_site/_site_lists.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_site/_site_login.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_site/_site_header.scss"/>
+                    
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_site/_header_attributes.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_site/_site_content.scss"/>
+            
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_site/_header/_list_notification.scss"/>
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/_site/_header/_search.scss"/>
+            
+            <link rel="stylesheet" href="/hr_xploria/static/src/css/customized_changes.css"/>
+            
+            <link rel="stylesheet" href="/hr_xploria/static/src/css/atlassian_fonts.css"/>
+            
+            <link rel="stylesheet" href="/hr_xploria/static/src/scss/dashboard.scss"/>
+        </xpath>
+    </template>
+    
+    <template id="_assets_primary_variables" name="Colors" inherit_id="web._assets_primary_variables" priority="15">
+        <xpath expr="//link[last()]" position="after">
+            <link rel="stylesheet" type="text/scss" href="/hr_xploria/static/src/scss/_constructor.scss"/>
+            <link rel="stylesheet" type="text/scss" href="/hr_xploria/static/src/scss/navbar.scss"/>
+        </xpath>
+    </template>
+
+
+<!--<template id="client_assets_backend" inherit_id="web.assets_backend" name="hr_xploria_client_assets">-->
+<!--    <xpath expr="." position="inside">-->
+<!--      &lt;!&ndash; Your JavaScript file &ndash;&gt;-->
+<!--      <script type="text/javascript" src="/hr_xploria/static/src/js/res_clients.js"></script>-->
+
+<!--&lt;!&ndash;      &lt;!&ndash; Your QWeb XML templates &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;      <template src="/hr_xploria/static/src/xml/res_clients.xml"/>&ndash;&gt;-->
+<!--    </xpath>-->
+<!--  </template>-->
+
+
+    
+    
+    <!-- Uncomment it for reports -->
+    <!-- <template id="assets_report_layout_inherit" name="common_web_report_layout_common" inherit_id="web.report_assets_common">
+            <xpath expr="//link[@href='/web/static/src/scss/asset_styles_company_report.scss']" position="after">
+                <link rel="stylesheet" href="/hr_xploria/static/src/css/style.lib.css" type="text/css"/>
+                <link rel="stylesheet" href="/hr_xploria/static/src/css/style.global.css" type="text/css"/>
+            </xpath>
+            <xpath expr="//t[@t-call='web._assets_bootstrap']" position="replace">
+                <link rel="stylesheet" type="text/scss" href="/web/static/src/scss/import_bootstrap.scss"/>
+                <link rel="stylesheet" type="text/scss" href="/web/static/src/scss/bootstrap_review.scss"/>
+            </xpath>
+            <xpath expr="//link[@href='/web/static/src/scss/asset_styles_company_report.scss']" position="replace">
+                <link rel="stylesheet" href="/hr_xploria/static/src/scss/asset_styles_company_report_new.scss" type="text/scss"/>
+            </xpath>
+    </template> -->
+    
+    </data>
+</odoo>

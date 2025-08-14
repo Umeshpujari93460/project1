@@ -1,0 +1,192 @@
+
+
+
+
+
+
+
+/*------------------------------------------------------------------------------
+Alerts styles                                                                 */
+
+.alert {
+    border: 1px solid transparent;
+    border-radius: var(--br-sm);
+}
+
+
+.alert-primary {
+    color: var(--color-primary-dft);
+    background-color: rgba(var(--color-primary-dft), 0.1);
+    border-color: rgba(var(--color-primary-dft), 0.1);
+    
+    .alert-link { color: var(--color-primary-drk) }
+}
+
+.alert-secondary {
+    color: $color-secondary-dft;
+    background-color: rgba($color-secondary-dft, 0.1);
+    border-color: rgba($color-secondary-dft, 0.1);
+    
+    .alert-link { color: $color-secondary-drk; }
+}
+
+.alert-success {
+    color: $color-success-dft;
+    background-color: rgba($color-success-dft, 0.1);
+    border-color: rgba($color-success-dft, 0.1);
+    
+    .alert-link { color: $color-success-drk; }
+}
+
+.alert-info {
+    color: $color-info-dft;
+    background-color: rgba($color-info-dft, 0.1);
+    border-color: rgba($color-info-dft, 0.1);
+    
+    .alert-link { color: $color-info-drk; }
+}
+
+.alert-warning {
+    color: $color-warning-dft;
+    background-color: rgba($color-warning-dft, 0.1);
+    border-color: rgba($color-warning-dft, 0.1);
+    
+    .alert-link { color: $color-warning-drk; }
+}
+
+.alert-danger {
+    color: $color-danger-dft;
+    background-color: rgba($color-danger-dft, 0.1);
+    border-color: rgba($color-danger-dft, 0.1);
+    
+    .alert-link { color: $color-danger-drk; }
+}
+
+.alert-light {
+    color: #636464;
+    background-color: #fefefe;
+    border-color: #fdfdfe;
+    
+    .alert-link { color: #4f5050; }
+}
+
+.alert-dark {
+    color: #141619;
+    background-color: #d3d3d4;
+    border-color: #bcbebf;
+    
+    .alert-link { color: #101214 }
+}
+
+
+
+
+
+/*------------------------------------------------------------------------------
+Tosts styles                                                                  */
+
+.toast {
+    background-color: rgba(255,255,255,.85);
+    border: 1px solid rgba(0,0,0,.1);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+    border-radius: $px-xs;
+    
+}
+
+.toast-header {
+    color: #6c757d;
+    background-color: rgba(255,255,255,.85);
+    border-bottom: 1px solid rgba(0,0,0,.05);
+    border-top-left-radius: $px-xs;
+    border-top-right-radius: $px-xs;
+    
+    > img {
+        width: 20px;
+        height: 20px;
+    }
+        
+}
+
+
+
+
+
+/*------------------------------------------------------------------------------
+Toastify js 1.11.1 styles                                                     */
+
+.toastify {
+    padding: 12px 16px;
+    padding-top: 11px;
+    padding-right: 28px;
+    display: inline-block;
+    position: fixed;
+    opacity: 0;
+    border-radius: $px-xs;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    max-width: calc(50% - 20px);
+    z-index: 2147483647;
+    box-shadow: 0 3px 6px -1px rgba(0, 0, 0, 0.12), 0 10px 36px -4px rgba(77, 96, 232, 0.3);
+    transition: all 0.4s cubic-bezier(0.215, 0.61, 0.355, 1);
+
+    &.on { opacity: 1; }
+}
+
+.toast-close {
+    padding: 4px 2px;
+    top: 8px;
+    right: 8px;
+    position: absolute;
+    
+    &::before {
+        font-family: $font-icon;
+        content: "\f136";
+        background-image: none;
+        transition: transform 0.2s ease-in-out;
+    }
+    
+}
+
+.toastify-right { right: 15px; }
+.toastify-left { left: 15px; }
+.toastify-top { top: -150px; }
+.toastify-bottom { bottom: -150px; }
+.toastify-rounded { border-radius: 25px; }
+
+.toastify-avatar {
+    width: 1.5em;
+    height: 1.5em;
+    margin: -7px 5px;
+    border-radius: 2px;
+}
+
+.toastify-center {
+    margin-left: auto;
+    margin-right: auto;
+    left: 0;
+    right: 0;
+    max-width: fit-content;
+    max-width: -moz-fit-content;
+}
+
+@media only screen and (max-width: 360px) {
+    .toastify-right, .toastify-left {
+        margin-left: auto;
+        margin-right: auto;
+        left: 0;
+        right: 0;
+        max-width: fit-content;
+    }
+}
+
+.theme-light {
+    
+    .toastify {
+        color: #ffffff;
+        background-color: $color-txt-lit-dft;
+        
+        .toast-close { color: #FFFFFF; }
+    }
+    
+}

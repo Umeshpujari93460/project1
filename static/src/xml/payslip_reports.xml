@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="EmployeesPayslipReportHeader">
+    <script>
+        $(".payslip_report_home_nav").bind("click", (function() {
+            $(".o_menu_brand").click();
+        }));
+    </script>
+    <style>
+        .payslip_report_home_nav a:hover{color: var(--color-primary-dft) !important;}
+    </style>
+        <div class="page-title">
+            <div class="container-outer">
+                <h2>Employees Payslip Report</h2>
+                <ol class="breadcrumb mb-0">
+                   <li class="breadcrumb-item active payslip_report_home_nav">
+                      <a href="javascript:;">Home</a>
+                   </li>
+                   <li class="breadcrumb-item">Payslip Reports</li>
+                </ol>
+                <!--<ul class="list-links right" t-if="session.is_admin == true">
+                    <li>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-primary payslip_reports_header">Reports</button>
+                            <a href="javascript:;" class="btn btn-outline-primary employee_actions_button_header dropdown-toggle" data-bs-toggle="dropdown">Actions</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item export_all_modal_employees_header employee_all_action" href="javascript:;">Export Salary Details</a></li>
+                                <li><a class="dropdown-item export_tds_modal_employees_header employee_tds_action" href="javascript:;">Export TDS Details</a></li>
+                                <li><a class="dropdown-item export_selected_employees_header" href="javascript:;" style="display:none;">Export Selected</a></li>
+                                <li><a class="dropdown-item deactivate_selected_employees_header employee_selected_action" href="javascript:;" style="display:none;">Deactivate</a></li>
+                                <li><a class="dropdown-item approve_selected_employees_header employee_selected_action" href="javascript:;" style="display:none;">Approve</a></li>
+                            </ul>
+                            <button class="btn btn-outline-primary import_export_payslips_header">Import/Export</button>
+                            <button class="btn btn-outline-primary download_payslips_header" disabled="true">Download</button>
+                            <button class="btn btn-outline-primary view_payslips_header" disabled="true">View Payslips</button>
+                            <button class="btn btn-outline-primary approve_payslips_header" disabled="true">Approve</button>
+                            <button class="btn btn-outline-primary delete_payslips_header" disabled="true">Delete</button>
+                        </div>
+                    </li>
+                </ul>-->
+            </div>
+        </div>
+    </t>
+
+    <t t-name="EmployeesPayslipReports">
+        <div class="site-content">
+	         <div class="container-outer" style="padding-right: 4% !important;padding-left: 4% !important;">
+	            <div class="inner-content" style="border-radius:0px !important; border: 0px !important;">
+	                <div class="row">
+                        <div class="col-md-12">
+                            <div class="card mb-3">
+	                             <div class="card-body">
+                                     <div class="row">
+                                         <div class="col-md-4">
+                                             <div class="form-floating">
+                                                <select class="form-select select-search source_payslip_fiscal_period_class" id="source_payslip_fiscal_period_id"/>
+                                                <label for="source_payslip_fiscal_period_id">Source Payslip Period</label>
+                                            </div>
+                                         </div>
+                                         <div class="col-md-4">
+                                             <div class="form-floating">
+                                                <select class="form-select select-search report_compare_with_class" id="report_compare_with_id">
+                                                    <option value="" selected="selected">Select</option>
+                                                    <option value="Payslip Component">Payslip Component</option>
+                                                    <option value="Payslips">Other Payslips</option>
+                                                </select>
+                                                <label for="report_compare_with_id">Compare With</label>
+                                            </div>
+                                         </div>
+                                         <div class="col-md-4 compare_payslip_fiscal_period_div">
+                                             <div class="form-floating d-none">
+                                                <select class="form-select select-search compare_payslip_fiscal_period_class" id="compare_payslip_fiscal_period_id" multiple="multiple"/>
+                                                <label for="compare_payslip_fiscal_period_id">Payslip Periods</label>
+                                            </div>
+                                         </div>
+                                         <div class="col-md-4 mt-2">
+                                             <span class="badge badge-success" style="border-radius: 100px;"><![CDATA[&nbsp;]]></span> - Indicates a decrease in the numbers.
+                                             <br/><span class="badge badge-danger" style="border-radius: 100px;"><![CDATA[&nbsp;]]></span> - Indicates an increase in the numbers.
+                                             <br/><span class="badge badge-primary" style="border-radius: 100px;background-color: #0052CC!important;"><![CDATA[&nbsp;]]></span> - Indicates that the numbers remain unchanged.
+                                         </div>
+                                         <div class="col-md-4 mt-2"/>
+                                         <div class="col-md-4 mt-2" style="text-align: right !important;">
+                                             <button type="button" class="btn btn-primary generate_payslip_report">Generate</button>
+                                         </div>
+                                     </div>
+                                     <div class="row mt-2">
+                                         <div class="col-md-12 PayslipReportTableContent">
+
+                                         </div>
+                                     </div>
+                                     <div class="row mt-2">
+                                         <div class="col-md-12 PayslipReportTableModalContent">
+                                            <div class="modal fade" id="PayslipReportTableModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+                                                <div class="modal-dialog modal-dialog-centered modal-lg">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="PayslipReportTableModalLabel">Payslips Comparison</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
+                                                        </div>
+                                                        <div class="modal-body" style="height:500px;text-align:center;"/>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </div>
+    </t>
+
+    <t t-name="PayslipReportPayslipCompareComponentsTableContent">
+        <table class="table table-bordered table-striped tableProfiles">
+            <thead>
+                <tr>
+                    <th>Components</th>
+                    <th rowspan="2"><t t-esc="result['period_name']"/></th>
+                    <th rowspan="2">
+                        Payslip Components
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="index" t-value="0"/>
+                <t t-foreach="result['payslip_data']" t-as="res">
+                    <tr t-att-class="result['payslip_components'][res[0]] and res[1] != result['payslip_components'][res[0]][1] ? 'bg-warning' : ''">
+                        <td><t t-esc="res[0]"/></td>
+                        <td><t t-esc="res[1]"/></td>
+                        <td>
+                            <t t-if="result['payslip_components'] and result['payslip_components'][res[0]]">
+                                <t t-esc="result['payslip_components'][res[0]][0]"/> (<t t-esc="result['payslip_components'][res[0]][1]"/>)
+                            </t>
+                            <t t-else="">NA</t>
+                        </td>
+                    </tr>
+                    <t t-set="index" t-value="index + 1"/>
+                </t>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="PayslipReportPayslipCompareTableContent">
+        <table class="table table-bordered table-striped tableProfiles">
+            <thead>
+                <tr>
+                    <th>Components</th>
+                    <th rowspan="2"><t t-esc="result['source_data'][0][2]"/></th>
+                    <th rowspan="2">
+                        <t t-if="result['target_data'] and result['target_data'][0]">
+                            <t t-esc="result['target_data'][0][2]"/>
+                        </t>
+                        <t t-else="">NA</t>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="index" t-value="0"/>
+                <t t-foreach="result['source_data']" t-as="res">
+                    <tr t-att-class="result['target_data'][index] and res[1] != result['target_data'][index][1] ? 'bg-warning' : ''">
+                        <td><t t-esc="res[0]"/></td>
+                        <td><t t-esc="res[1]"/></td>
+                        <td>
+                            <t t-if="result['target_data'] and result['target_data'].length and result['target_data'][index] and result['target_data'][index].length">
+                                <t t-esc="result['target_data'][index][1]"/>
+                            </t>
+                            <t t-else="">NA</t>
+                        </td>
+                    </tr>
+                    <t t-set="index" t-value="index + 1"/>
+                </t>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="PayslipComponentReportTableContent">
+        <script>
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+                var popoverList = popoverTriggerList.map(function(popoverTriggerEl) {
+                return new bootstrap.Popover(popoverTriggerEl)
+            });
+            $(document).ready(function() {
+                $('.modal').on('shown.bs.modal', function () {
+                    $('input:text:visible:first').focus();
+                });
+            })
+        </script>
+        <style>
+            .compare_components_data {cursor: pointer;}
+        </style>
+        <table class="table table-bordered table-striped tableProfiles">
+            <thead>
+                <tr>
+                    <th>Employees</th>
+                    <th rowspan="2">Payslip Component Comments</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-set="index" t-value="0"/>
+                <t t-foreach="result" t-as="res">
+                    <tr t-att-class="res['data_changed'] ? 'bg-warning' : ''">
+                        <td>
+                            <t t-esc="res['employee_name']"/>
+                        </td>
+                        <td class="compare_components_data" t-att-payslip_id="res['payslip_id']" t-att-employee_id="res['employee_id']">
+                            <t t-if="res['data_changed']">
+                                <t t-esc="res['components_changes']"/> Component(s) values Changed
+                            </t>
+                            <t t-else="">No Changes</t>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="PayslipReportTableContent">
+        <script>
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+            var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+                var popoverList = popoverTriggerList.map(function(popoverTriggerEl) {
+                return new bootstrap.Popover(popoverTriggerEl)
+            });
+            $(document).ready(function() {
+                $('.modal').on('shown.bs.modal', function () {
+                    $('input:text:visible:first').focus();
+                });
+            })
+        </script>
+        <style>
+            .compare_payslip {cursor: pointer;}
+        </style>
+        <table class="table table-bordered table-striped tableProfiles">
+            <t t-if="header and header.length">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Employee</th>
+                        <t t-foreach="header" t-as="res">
+                            <th><t t-esc="res"/></th>
+                        </t>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="result" t-as="res">
+                        <t t-set="index" t-value="0"/>
+                        <tr>
+                            <t t-foreach="res" t-as="ress">
+
+                                <t t-if="ress and ress.length == 1">
+                                    <td><t t-esc="ress"/></td>
+                                </t>
+                                <t t-elif="ress and ress[1]">
+                                    <t t-if="res[1] and res[1][1]" t-set="sal_diff" t-value="res[1][1] - ress[1]"/>
+                                    <t t-else="" t-set="sal_diff" t-value="'-'"/>
+                                    <t t-if="res[1] and res[1][0]" t-set="source_payslip_id" t-value="res[1][0]"/>
+                                    <t t-else="" t-set="source_payslip_id" t-value=""/>
+                                    <td t-att-payslip_id="ress[0]" t-att-source_payslip_id="source_payslip_id" t-att-class="index > 1 ? 'compare_payslip' : undefined">
+                                        <t t-esc="ress[2]"/>
+                                            <t t-if="index >1">
+                                            <t t-if="sal_diff &gt; 0">
+<!--                                                <a class="form-icon text-danger" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="left" t-att-title="'Difference: '+ sal_diff"><i class="evi-info-circle"/></a>-->
+                                                <span class="text-danger"><t t-esc="' ('+sal_diff+')'"/></span>
+                                            </t>
+                                            <t t-elif="sal_diff &lt; 0">
+<!--                                                <a class="form-icon text-success" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="left" t-att-title="'Difference: '+ sal_diff"><i class="evi-info-circle"/></a>-->
+                                                <span class="text-success"><t t-esc="' ('+sal_diff+')'"/></span>
+                                            </t>
+                                            <t t-else="">
+<!--                                                <a class="form-icon" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="left" t-att-title="'Difference: '+ sal_diff"><i class="evi-info-circle"/></a>-->
+                                                <span class="" style="color: #0052CC !important;"><t t-esc="' ('+sal_diff+')'"/></span>
+                                            </t>
+                                        </t>
+                                    </td>
+                                </t>
+                                <t t-else="">
+                                    <t t-if="res[1] and res[1][1]" t-set="sal_diff" t-value="res[1][1]"/>
+                                    <t t-else="" t-set="sal_diff" t-value="'-'"/>
+                                    <t t-if="res[1] and res[1][0]" t-set="source_payslip_id" t-value="res[1][0]"/>
+                                    <t t-else="" t-set="source_payslip_id" t-value=""/>
+                                    <td t-att-source_payslip_id="source_payslip_id" t-att-class="index > 1 ? 'compare_payslip' : undefined">
+                                        NA
+<!--                                        <a class="form-icon text-warning" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="left" t-att-title="'Difference: '+ sal_diff"><i class="evi-info-circle"/></a>-->
+                                        <span class="text-danger"><t t-esc="' ('+sal_diff+')'"/></span>
+                                    </td>
+                                </t>
+                                <t t-set="index" t-value="index + 1"/>
+                            </t>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </table>
+    </t>
+
+</templates>

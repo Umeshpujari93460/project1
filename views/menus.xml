@@ -1,0 +1,740 @@
+<odoo>
+
+    <!-- Menus and Actions -->
+
+    <!-- Employee Biometric Mapper -->
+    <record id="action_employee_biometric_mapper_tree" model="ir.ui.view">
+        <field name="name">Employee Biometric Mapper List</field>
+        <field name="model">employee.biometric.mapper</field>
+        <field name="arch" type="xml">
+            <tree string="Employee Biometric Mapper">
+                <field name="employee_id"/>
+                <field name="candidate_id"/>
+                <field name="employee_code"/>
+                <field name="workmode_id"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- HR Industry Tree View -->
+    <record id="action_hr_industry_tree" model="ir.ui.view">
+        <field name="name">Industries</field>
+        <field name="model">hr.industry</field>
+        <field name="arch" type="xml">
+            <tree string="Industries" editable="bottom">
+                <field name="name"/>
+                <field name="is_active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_employee_biometric_mapper_form" model="ir.ui.view">
+        <field name="name">Employee Biometric Mapper</field>
+        <field name="model">employee.biometric.mapper</field>
+        <field name="arch" type="xml">
+            <form string="Employee Biometric Mapper">
+                <group col="4">
+                 	<field name="employee_id"/>
+                 	<field name="candidate_id"/>
+                	<field name="employee_code"/>
+                </group>
+                <group col="6">
+                	<field name="workmode_id"/>
+                	<field name="active"/>
+                 </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_employee_biometric_mapper" model="ir.actions.act_window">
+        <field name="name">Employee Biometric Mapper</field>
+        <field name="res_model">employee.biometric.mapper</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Employee Work Mode Menu -->
+    <record id="action_employee_work_mode" model="ir.actions.act_window">
+        <field name="name">Employee Work Mode</field>
+        <field name="res_model">employee.work.mode</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- HR Industry Mode Menu -->
+    <record id="action_hr_industry" model="ir.actions.act_window">
+        <field name="name">Industries</field>
+        <field name="res_model">hr.industry</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Employee Attendance Menu -->
+    <record id="action_attendance_details_tree" model="ir.ui.view">
+        <field name="name">attendance.details.header.tree</field>
+        <field name="model">res.company.employee.attendance.header</field>
+        <field name="arch" type="xml">
+            <tree string="Attendance Details">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="description"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_attendance_details_form" model="ir.ui.view">
+        <field name="name">attendance.details.header.form</field>
+        <field name="model">res.company.employee.attendance.header</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Details">
+                <group col="4">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="start_datetime"/>
+                    <field name="end_datetime"/>
+                    <field name="description"/>
+                    <field name="active"/>
+                </group>
+                <group>
+                    <field name="company_attendance_details_ids">
+                        <tree editable="bottom">
+                        	<field name="employee_id"/>
+                        	<field name="candidate_id"/>
+                        	<field name="employee_code"/>
+                        	<field name="punch_time"/>
+                            <field name="punch_state" />
+                        </tree>
+                    </field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_attendance_details">
+        <field name="name">Attendance Details</field>
+        <field name="res_model">res.company.employee.attendance.header</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!--API Configuration-->
+    <record id="action_api_configuration_view" model="ir.actions.act_window">
+        <field name="name">API Configuration</field>
+        <field name="res_model">res.company.api.configuration.details</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Office Location Action -->
+    <record id="action_office_location" model="ir.actions.act_window">
+        <field name="name">Office Location</field>
+        <field name="res_model">office.location</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!--Quotes Action -->
+    <record id="action_quotes_details" model="ir.actions.act_window">
+        <field name="name">Quotes</field>
+        <field name="res_model">quotes.details</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Document Type Action-->
+    <record id="action_document_type" model="ir.actions.act_window">
+        <field name="name">Document Type</field>
+        <field name="res_model">document.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!--Increment Letter Components Action-->
+    <record id="action_increment_letter_components" model="ir.actions.act_window">
+        <field name="name">Increment Letter Components</field>
+        <field name="res_model">increment.letter.components</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!--Company Holiday List Tree Action-->
+    <record id="action_company_holiday_tree_view" model="ir.actions.client">
+        <field name="name">Company Holiday List</field>
+        <field name="tag">hr.xploria.company.holiday.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!--Attendance List Tree Action-->
+    <record id="action_hrms_employee_attendance" model="ir.actions.client">
+        <field name="name">Employee Attendance List</field>
+        <field name="tag">hrms.employees.attendance.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!--Client List Tree Action-->
+    <record id="action_hrms_res_clients" model="ir.actions.client">
+        <field name="name">Clients</field>
+        <field name="tag">hrms.res.clients.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!--Employee Asset List Tree Action-->
+    <record id="action_employee_asset_tree_view" model="ir.actions.client">
+        <field name="name">Employee Asset List</field>
+        <field name="tag">hrms.employees.assets.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!--Employee Asset Details Form Action-->
+    <record id="action_employee_asset_form_view" model="ir.actions.client">
+        <field name="name">Employee Asset Form</field>
+        <field name="tag">hrms.employees.assets.form.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!--Company Announcements Action-->
+    <record id="action_company_announcements" model="ir.actions.act_window">
+        <field name="name">Company Announcements</field>
+        <field name="res_model">company.announcement.messages</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="action_asset_equipments" model="ir.actions.act_window">
+        <field name="name">Assets Equipments</field>
+        <field name="res_model">asset.equipments</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--Company Documents Action--> action_company_documents
+    <record id="action_company_documents_form" model="ir.ui.view">
+        <field name="name">company.documents.form</field>
+        <field name="model">company.documents</field>
+        <field name="arch" type="xml">
+            <form string="Company Documents">
+                <group col="4">
+                    <field name="name"/>
+                    <field name="document_file" filename="document_file_name" widget="binary"/>
+                    <field name="company_id"/>
+                    <field name="active"/>
+                    <field name="sequence"/>
+                </group>
+                <group>
+                    <field name="document_file_name" invisible="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- DB Backup Config -->
+    <record id="action_auto_backup" model="ir.actions.act_window">
+        <field name="name">Configure back-ups</field>
+        <field name="res_model">db.backup</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_backup_config_tree"/>
+    </record>
+
+    <record id="action_company_documents" model="ir.actions.act_window">
+        <field name="name">Company Documents</field>
+        <field name="res_model">company.documents</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!--Company Important Contacts Action-->
+    <record id="action_company_important_contacts_form" model="ir.ui.view">
+        <field name="name">company.important.contacts.form</field>
+        <field name="model">company.important.contacts</field>
+        <field name="arch" type="xml">
+            <form string="Important Contacts">
+                <group col="4">
+                    <field name="name"/>
+                    <field name="document_file" filename="document_file_name" widget="binary"/>
+                    <field name="active"/>
+                    <field name="sequence"/>
+                </group>
+                <group>
+                    <field name="document_file_name" invisible="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_company_important_contacts" model="ir.actions.act_window">
+        <field name="name">Company Important Contacts</field>
+        <field name="res_model">company.important.contacts</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!--Employee Overview Dashboard Action -->
+    <record id="action_hrms_employee_overview_dashboard" model="ir.actions.client">
+        <field name="name">Employee Overview Dashboard</field>
+        <field name="tag">hr.xploria.hrms.employee.overview.dashboard</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!--Employee Type Action -->
+    <record id="action_employee_type" model="ir.actions.act_window">
+        <field name="name">Employee Type</field>
+        <field name="res_model">employee.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!--Employee Doc Signature Action -->
+    <record id="action_employee_document_signature" model="ir.actions.act_window">
+        <field name="name">Employee Document Signature</field>
+        <field name="res_model">employee.document.signature</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--Company Action -->
+    <record id="action_hrms_company_tree_view" model="ir.actions.client">
+        <field name="name">Company Tree View</field>
+        <field name="tag">hr.xploria.company.profile.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_hrms_contacts_tree_view" model="ir.actions.client">
+        <field name="name">Contacts Tree View</field>
+        <field name="tag">hr.xploria.contacts.profile.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Fiscal year Action -->
+    <record id="action_account_fiscalyear" model="ir.actions.act_window">
+        <field name="name">Fiscal Years</field>
+        <field name="res_model">account.fiscalyear</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Payslip Components Action -->
+    <record id="action_payslip_components" model="ir.actions.act_window">
+        <field name="name">Payslip Components</field>
+        <field name="res_model">payslip.components</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Employee Tax Declaration Components Action -->
+    <record id="action_employee_tax_declaration_components" model="ir.actions.act_window">
+        <field name="name">Employee Tax Declaration Components</field>
+        <field name="res_model">employee.tax.declarations.components</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!--Leave Management Dashboard Action -->
+    <record id="action_xploria_leave_dashboard" model="ir.actions.client">
+        <field name="name">Leave Management Dashboard</field>
+        <field name="tag">hr.xploria.leave.management.dashboard</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Employee Dashboard Action -->
+    <record id="action_xploria_hrms_employee_dashboard" model="ir.actions.client">
+        <field name="name">Employee Dashboard</field>
+        <field name="tag">hr.xploria.hrms.employee.dashboard</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Nationality menu's Action -->
+    <record model="ir.actions.act_window" id="action_res_nationality">
+        <field name="name">Nationality</field>
+        <field name="res_model">res.nationality</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Leave Type menu's Action -->
+    <record model="ir.actions.act_window" id="action_hrms_leave_type">
+        <field name="name">Leave Type</field>
+        <field name="res_model">leave.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Exit Type menu's Action -->
+    <record model="ir.actions.act_window" id="action_hrms_exit_type">
+        <field name="name">Employee Exit Type</field>
+        <field name="res_model">employee.exit.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Employee My Profile menu's Action -->
+    <record id="action_employee_profile_tree_view_employee" model="ir.actions.client">
+        <field name="name">Employees</field>
+        <field name="tag">hr.xploria.candidate.profile.form.view</field>
+        <field name="context">{"is_employee": "true"}</field>
+    </record>
+
+    <!-- Employee Profile menu's Action -->
+    <record id="action_employee_profile_tree_view" model="ir.actions.client">
+        <field name="name">Employees</field>
+        <field name="tag">hr.xploria.candidate.profile.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_employee_profile_form_view" model="ir.actions.client">
+        <field name="name">Employees</field>
+        <field name="tag">hr.xploria.candidate.profile.form.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Employee Leave menu's Action -->
+    <record id="action_employee_leave_tree_view" model="ir.actions.client">
+        <field name="name">Employee Leave Management</field>
+        <field name="tag">hr.xploria.employee.leave.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Employee Exit menu's Action -->
+    <record id="action_employee_exit_management_tree_view" model="ir.actions.client">
+        <field name="name">Employee Exit Management</field>
+        <field name="tag">hr.xploria.employee.exit.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_employee_profile_leave_form_view" model="ir.actions.client">
+        <field name="name">Employee Leave Management</field>
+        <field name="tag">hr.xploria.employee.leave.form.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_employee_profile_exit_form_view" model="ir.actions.client">
+        <field name="name">Employee Exit Management</field>
+        <field name="tag">hr.xploria.employee.exit.form.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Payslips Data menu's Action -->
+    <record model="ir.actions.client" id="action_hrms_employee_payslip">
+        <field name="name">Employees Payslip</field>
+        <field name="tag">hrms.employees.payslip.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Payslips Report menu's Action -->
+    <record model="ir.actions.client" id="action_hrms_employee_payslip_report">
+        <field name="name">Employees Payslip Report</field>
+        <field name="tag">hrms.employees.payslip.reports.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Form16 Data menu's Action -->
+    <record model="ir.actions.client" id="action_hrms_employee_form16">
+        <field name="name">Employees Form16</field>
+        <field name="tag">hrms.employees.form16.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Increment Letter Data menu's Action -->
+    <record model="ir.actions.client" id="action_hrms_employee_increment_letter">
+        <field name="name">Employees Increment Letter</field>
+        <field name="tag">hrms.employees.increment.letter.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <!-- Employee Profile Admin menu's Action -->
+    <record model="ir.actions.act_window" id="admin_employee_profile_menu_action">
+        <field name="name">Employee Profile</field>
+        <field name="res_model">employee.profile</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"active_test":False, "show_raw_date": True}</field>
+    </record>
+
+    <!-- Employee Leave Admin menu's Action -->
+    <record model="ir.actions.act_window" id="admin_employee_leave_menu_action">
+        <field name="name">Employee Leave Management</field>
+        <field name="res_model">hr.employee.leave</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{"active_test":False}</field>
+    </record>
+
+    <!--Event And Gallery Action-->
+    <record id="action_event_header_tree" model="ir.ui.view">
+        <field name="name">event.header.tree</field>
+        <field name="model">event.header</field>
+        <field name="arch" type="xml">
+            <tree string="Event and Gallery">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="location"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_event_header_form" model="ir.ui.view">
+        <field name="name">event.header.form</field>
+        <field name="model">event.header</field>
+        <field name="arch" type="xml">
+            <form string="Event and Gallery">
+                <group col="4">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="date"/>
+                    <field name="is_active"/>
+                    <field name="location"/>
+                    <field name="description"/>
+                    <field name="sequence"/>
+                </group>
+                <group>
+                    <field name="event_detail_ids">
+                        <tree editable="bottom">
+                            <!--<field name="event_image" widget="image" class="oe_avatar"/>-->
+                            <field name="image_1920" widget="image" class="oe_avatar"/>
+                            <field name="is_active"/>
+                        </tree>
+                    </field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_event_header">
+        <field name="name">Events and Gallery</field>
+        <field name="res_model">event.header</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Degree Configuration Views-->
+    <record id="action_education_degree_config_tree" model="ir.ui.view">
+        <field name="name">res.degree.header.tree</field>
+        <field name="model">res.degree.header</field>
+        <field name="arch" type="xml">
+            <tree string="Education Degree Configuration">
+                <field name="course_full_name"/>
+                <field name="course_short_name"/>
+                <field name="degree_type"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_education_degree_config_form" model="ir.ui.view">
+        <field name="name">res.degree.header.form</field>
+        <field name="model">res.degree.header</field>
+        <field name="arch" type="xml">
+            <form string="Education Degree Configuration">
+                <group col="4">
+                    <field name="sequence"/>
+                    <field name="course_full_name"/>
+                    <field name="course_short_name"/>
+                    <field name="degree_type"/>
+                    <field name="active"/>
+                </group>
+                <group>
+                    <field name="specialization_ids">
+                        <tree editable="bottom">
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="active"/>
+                        </tree>
+                    </field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_education_degree_config">
+        <field name="name">Education Degree Configuration</field>
+        <field name="res_model">res.degree.header</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <!-- Holiday List Views-->
+    <record id="action_holiday_list_tree" model="ir.ui.view">
+        <field name="name">holiday.list.header.tree</field>
+        <field name="model">holiday.list.header</field>
+        <field name="arch" type="xml">
+            <tree string="Holiday List">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="description"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_holiday_list_form" model="ir.ui.view">
+        <field name="name">holiday.list.header.form</field>
+        <field name="model">holiday.list.header</field>
+        <field name="arch" type="xml">
+            <form string="Holiday List">
+                <group col="4">
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="start_date"/>
+                    <field name="end_date"/>
+                    <field name="location"/>
+                    <field name="description"/>
+                    <field name="active"/>
+                    <field name="is_template"/>
+                </group>
+                <group>
+                    <field name="holiday_list_ids">
+                        <tree editable="bottom">
+                            <field name="date"/>
+                            <field name="description"/>
+                            <field name="active"/>
+                        </tree>
+                    </field>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_holiday_list">
+        <field name="name">Holiday List</field>
+        <field name="res_model">holiday.list.header</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+
+    <!--Employee Directory Menu-->
+    <menuitem name="Employees" id="main_menu_employee_profile" groups="group_hr_xploria_admin,group_hr_xploria_employee" sequence="1"/>
+    <menuitem name="Dashboard" id="main_menu_employee_overview_dashboard" groups="group_hr_xploria_employee"
+              sequence="1" parent="main_menu_employee_profile" action="action_hrms_employee_overview_dashboard"/>
+    <menuitem name="My Profile" id="main_menu_dashboard_employee" groups="group_hr_xploria_employee"
+              sequence="2" parent="main_menu_employee_profile" action="action_employee_profile_tree_view_employee"/>
+    <menuitem name="Dashboard" id="main_menu_dashboard" groups="group_hr_xploria_admin"
+              sequence="1" parent="main_menu_employee_profile" action="action_xploria_hrms_employee_dashboard"/>
+    <menuitem name="Employees Directory" id="main_menu_employee_directory" groups="group_hr_xploria_admin"
+              sequence="2" parent="main_menu_employee_profile" action="action_employee_profile_tree_view"/>
+    <menuitem name="Employees" id="menu_admin_tools" groups="base.group_system,group_hr_xploria_admin"
+              sequence="3" parent="main_menu_employee_profile"/>
+    <!-- <menuitem name="Import / Export Payslip" id="menu_employee_payslip_data_action" groups="group_hr_xploria_admin"
+    sequence="4" parent="main_menu_employee_profile" action="employee_payslip_data_action"/> -->
+    <menuitem name="Import / Export Employee Tax Declaration" id="menu_employee_tax_declaration_action" groups="group_hr_xploria_admin"
+              sequence="5" parent="main_menu_employee_profile" action="employee_tax_declarations_template_data_action"/>
+    <menuitem name="Employees Payslip" id="menu_view_employees_payslip_data" groups="group_hr_xploria_admin"
+              sequence="3" parent="main_menu_employee_profile" action="action_hrms_employee_payslip"/>
+    <menuitem name="Employees Form16" id="menu_view_employees_form16_data" groups="group_hr_xploria_admin"
+              sequence="8" parent="main_menu_employee_profile" action="action_hrms_employee_form16"/>
+    <menuitem name="Employees Increment Letter" id="menu_view_employees_increment_letter_data" groups="group_hr_xploria_admin"
+              sequence="7" parent="main_menu_employee_profile" action="action_hrms_employee_increment_letter"/>
+    <!-- <menuitem name="Leaves" id="employee_leave_management_menu_employee" groups="group_hr_xploria_employee"
+   sequence="3" parent="main_menu_employee_profile" action="action_employee_leave_tree_view"/> -->
+
+    <!--Employee Leave Menu-->
+    <menuitem name="Leaves" id="main_menu_leaves" groups="group_hr_xploria_employee" sequence="2"/>
+    <menuitem name="Leaves" id="employee_leave_management_menu_employee" groups="group_hr_xploria_employee"
+              sequence="1" parent="main_menu_leaves" action="action_employee_leave_tree_view"/>
+
+    <!--Employee Attendances Menu-->
+    <menuitem name="Attendance Management" id="menu_attendance_management" groups="base.group_system,group_hr_xploria_admin" sequence="3"/>
+    <menuitem name="Attendance Management" id="sub_menu_attendance_management" parent="menu_attendance_management"
+              groups="base.group_system,group_hr_xploria_admin" sequence="1" action="action_hrms_employee_attendance"/>
+
+    <!--Project Menu-->
+    <menuitem name="Project Management" id="menu_project_management" groups="base.group_system,group_hr_xploria_admin" sequence="3"/>
+    <menuitem name="Clients" id="sub_menu_project_management_clients" parent="menu_project_management"
+              groups="base.group_system,group_hr_xploria_admin" sequence="1" action="action_hrms_res_clients"/>
+
+    <!--Holiday List Menu-->
+    <menuitem name="Company Holiday List" id="main_menu_company_holidays_list" groups="group_hr_xploria_employee" sequence="5"/>
+    <menuitem name="Company Holiday List" id="company_holidays_list_menu" groups="group_hr_xploria_employee"
+              sequence="1" parent="main_menu_company_holidays_list" action="action_company_holiday_tree_view"/>
+
+    <!--Leave Management Menu-->
+    <menuitem name="Leave Management" id="main_menu_emp_leave_management" groups="group_hr_xploria_admin" sequence="2"/>
+    <menuitem name="Dashboard" id="leave_management_dashboard" groups="group_hr_xploria_admin"
+              sequence="1" parent="main_menu_emp_leave_management" action="action_xploria_leave_dashboard"/>
+    <menuitem name="Leaves" id="employee_leave_management_menu" groups="group_hr_xploria_admin,group_hr_xploria_employee"
+              sequence="2" parent="main_menu_emp_leave_management" action="action_employee_leave_tree_view"/>
+
+    <menuitem name="Exit Management" id="main_menu_exit_management" groups="group_hr_xploria_admin,group_hr_xploria_employee" sequence="3"/>
+    <menuitem name="Exit Management" id="menu_view_employee_exit_management_data" groups="group_hr_xploria_admin,group_hr_xploria_employee"
+              sequence="1" parent="main_menu_exit_management" action="action_employee_exit_management_tree_view"/>
+
+    <menuitem name="Assets Management" id="main_menu_assets_management" groups="group_hr_xploria_admin" sequence="3"/>
+    <menuitem name="Assets" action="action_employee_asset_tree_view" id="hr_employee_assets_menu" groups="group_hr_xploria_admin"
+              parent="main_menu_assets_management" sequence="1"/>
+    <menuitem name="Equipment Category" action="hr_equipments_category_action" id="hr_equipment_category_menu" groups="group_hr_xploria_admin"
+              parent="main_menu_assets_management" sequence="4"/>
+
+    <!--Admin Tools Menu-->
+    <menuitem name="Admin Tools" id="menu_admin_tools" groups="base.group_system,group_hr_xploria_admin"
+              sequence="4"/>
+    <menuitem name="Nationality" action="action_res_nationality" id="menu_res_nationality" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="1"/>
+    <menuitem id="admin_ir_config_menu" name="System Parameters" parent="menu_admin_tools" action="base.ir_config_list_action"
+              sequence="2" groups="group_hr_xploria_admin"/>
+    <menuitem name="Country and States" id="country_and_states_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="3" action="base.action_country"/>
+    <menuitem name="Template Category" id="email_template_category_menu_admin" groups="group_hr_xploria_admin" parent="menu_admin_tools"
+              sequence="4" action="email_template_category_menu_action"/>
+    <menuitem name="Email Template" id="email_template_menu" groups="group_hr_xploria_admin" parent="menu_admin_tools"
+              sequence="5" action="email_template_menu_action"/>
+    <menuitem name="Employee Profile" id="employee_profile_menu" groups="group_hr_xploria_admin" parent="menu_admin_tools"
+              sequence="6" action="admin_employee_profile_menu_action"/>
+    <menuitem name="Leave Type" id="hrms_leave_type" groups="group_hr_xploria_admin" parent="menu_admin_tools"
+              sequence="7" action="action_hrms_leave_type"/>
+    <menuitem name="Employee Exit Type" id="hrms_emp_exit_type" groups="group_hr_xploria_admin" parent="menu_admin_tools"
+              sequence="8" action="action_hrms_exit_type"/>
+    <menuitem name="Education Degree Configuration" action="action_education_degree_config" id="hrms_education_degree_config" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="8"/>
+    <menuitem name="Fiscal Periods" action="action_account_fiscalyear" id="hrms_admin_fiscalyear_action_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="10"/>
+    <menuitem name="Payslip Components" action="action_payslip_components" id="hrms_admin_payslip_components_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="11"/>
+    <menuitem name="Employee Tax Declaration Components" action="action_employee_tax_declaration_components" id="hrms_employee_tax_declaration_components_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="12"/>
+    <menuitem name="Company" action="action_hrms_company_tree_view" id="hrms_company_configuration_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="13"/>
+    <menuitem name="Employee Type" action="action_employee_type" id="hrms_employee_type" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="14"/>
+    <menuitem name="Holiday List" action="action_holiday_list" id="hrms_holiday_list" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="15"/>
+    <menuitem name="Company Announcements" action="action_company_announcements" id="hrms_company_announcements" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="16"/>
+    <menuitem name="Document Signature" action="action_employee_document_signature" id="menu_employee_document_signature" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="17"/>
+    <menuitem name="Increment Letter Components" action="action_increment_letter_components" id="menu_increment_letter_components" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="18"/>
+    <menuitem name="Document Type" action="action_document_type" id="menu_document_type" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="19"/>
+    <menuitem name="Scheduled Actions" id="menu_ir_cron_act" action="base.ir_cron_act" parent="menu_admin_tools"
+              groups="group_hr_xploria_admin" sequence="20"/>
+    <menuitem name="Important Contacts" action="action_company_important_contacts" id="hrms_company_important_contacts_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="21"/>
+    <menuitem name="Company Documents" action="action_company_documents" id="hrms_company_documents_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="22"/>
+    <menuitem name="Quotes" action="action_quotes_details" id="hrms_quotes_details_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="23"/>
+    <menuitem id="hrms_contacts_tree_view_menu" name="Contacts" action="action_hrms_contacts_tree_view" groups="group_hr_xploria_admin" parent="menu_admin_tools" sequence="24"/>
+    <menuitem name="Events and Gallery" action="action_event_header" id="hrms_event_header_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="25"/>
+    <menuitem name="Industries" action="action_hr_industry" id="hrms_hr_industry_tree_menu" groups="group_hr_xploria_admin"
+              parent="menu_admin_tools" sequence="26"/>
+    <menuitem parent="menu_admin_tools" action="action_auto_backup" id="auto_backup_conf_menu" sequence="26"/>
+
+    <menuitem name="Office Location" action="action_office_location" id="action_office_location_menu" groups="group_hr_xploria_admin" parent="menu_admin_tools" sequence="29"/>
+
+    <menuitem name="API Configuration" action="action_api_configuration_view" id="action_api_configuration_menu" groups="group_hr_xploria_admin" parent="menu_admin_tools" sequence="30"/>
+    <menuitem name="Attendance Details" action="action_attendance_details" id="hrms_attendance_details_menu" groups="group_hr_xploria_admin" parent="menu_admin_tools" sequence="31"/>
+    <menuitem name="Employee Work Mode" action="action_employee_work_mode" id="hrms_employee_work_mode" groups="group_hr_xploria_admin" parent="menu_admin_tools" sequence="32"/>
+    <menuitem name="Employee Biometric Mapper" action="action_employee_biometric_mapper" id="hrms_employee_biometric_mapper" groups="group_hr_xploria_admin" parent="menu_admin_tools" sequence="33"/>
+
+    <menuitem name="Attendance Management" id="menu_attendance_management" groups="base.group_system,group_hr_xploria_admin" sequence="3"/>
+    <menuitem name="Attendance Management" id="sub_menu_attendance_management" parent="menu_attendance_management" groups="base.group_system,group_hr_xploria_admin" sequence="3" action="action_hrms_employee_attendance"/>
+
+    <!--Reimbursement Tree View Action -->
+    <record id="action_reimbursement_tree_view" model="ir.actions.client">
+        <field name="name">Employee Reimbursement</field>
+        <field name="tag">hr.xploria.employee.reimbursement.tree.view</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem name="Employees Reimbursement" id="menu_reimbursement_tree_view" groups="group_hr_xploria_admin" sequence="9" parent="main_menu_employee_profile" action="action_reimbursement_tree_view"/>
+
+</odoo>

@@ -1,0 +1,204 @@
+$font-sans: 'Assistant', system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+$font-serif: 'Roboto Slab', serif;
+$font-monospace: SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+$font-icon: 'EV Icons' !important;
+
+
+
+$color-txt-lit-dft: #27303F;
+$color-txt-lit-drk: #344563;  //#42526E; //#1F2632;
+$color-txt-lit-lit: #525965;
+$color-txt-lit-xlt: #7D838C;
+
+$color-txt-drk-dft: #ABABAB;
+$color-txt-drk-drk: #FFFFFF;
+$color-txt-drk-lit: #717171;
+$color-txt-drk-xlt: #999999;
+
+
+/*$color-primary-dft: #455AF7;
+$color-primary-drk: #3748C6;
+$color-primary-lit: #6A7BF9;
+$color-primary-xlt: #8F9CFA;*/
+
+
+$color-secondary-dft: #718096;
+$color-secondary-drk: #5A6678;
+$color-secondary-lit: #8D99AB;
+$color-secondary-xlt: #AAB3C0;
+
+
+$color-success-dft: #00DC59;
+$color-success-drk: #00B047;
+$color-success-lit: #80EDAC;
+$color-success-xlt: #CCF8DE;
+
+
+$color-info-dft: #37CDFA;
+$color-info-drk: #32B9E1;
+$color-info-lit: #5FD7FB;
+$color-info-xlt: #87E1FC;
+
+
+$color-warning-dft: #FFAE00;
+$color-warning-drk: #E59C00;
+$color-warning-lit: #FFBE33;
+$color-warning-xlt: #FFCE66;
+
+
+$color-danger-dft: #E60014;
+$color-danger-drk: #CF0012;
+$color-danger-lit: #EB3343;
+$color-danger-xlt: #F06672;
+
+
+$color-inverse-dft: #333333;
+$color-inverse-drk: #2E2E2E;
+$color-inverse-lit: #717171;
+$color-inverse-xlt: #999999;
+
+
+$color-border-dft: rgba(9, 30, 66, 0.08); //#CED4DA;
+$color-border-drk: rgba(9, 30, 66, 0.13); //#B4BBC1;
+$color-border-lit: #E1E8EC;
+
+$border-radious-xs: 2px;
+$border-radious-sm: 3px;
+$border-radious-md: 6px;
+$border-radious-lg: 8px;
+
+
+$px-xxs:    2px;
+$px-xs:     4px;
+$px-sm:     8px;
+$px-md:     16px;
+$px-lg:     32px;
+$px-xl:     64px;
+$px-xxl:    80px;
+
+// Timeline
+
+$timeline-axis-width:      2px !default;
+$timeline-axis-color:      #e5e5e5 !default;
+$timeline-axis-color-dark: #4a4a4a !default;
+$timeline-left:            1rem !default;
+
+$timeline-step-bg: #FFFFFF !default;
+$timeline-step-width: 26px !default;
+$timeline-step-height: $timeline-step-width !default;
+$timeline-step-radius: 50% !default;
+$timeline-step-transform: translateX(-50%) !default;
+$timeline-step-line-height: 1.4 !default;
+
+$timeline-step-border-width: 2px !default;
+$timeline-step-border-color: $timeline-axis-color !default;
+
+$timeline-content-margin-left: 45px !default;
+$timeline-content-padding-top: .35rem !default;
+$timeline-content-top: -6px !default;
+
+
+:root {
+    --br-sm: 4px;
+    --br-md: 6px;
+    --color-primary-dft: #0052CC;
+	--color-primary-drk: #0747A6;
+	--color-primary-lit: #0065FF;
+	--color-primary-xlt: #748EE1;
+}
+
+
+//------------------------------------------------------------------------------
+
+@mixin transition($transition...) {
+    -webkit-transition: $transition;
+    -moz-transition: $transition;
+    -ms-transition: $transition;
+    -o-transition: $transition;
+    transition: $transition;
+}
+
+@mixin transform($transform...) {
+    -webkit-transform: $transform;
+    -moz-transform: $transform;
+    -ms-transform: $transform;
+    -o-transform: $transform;
+    transform: $transform;
+}
+
+@mixin animated {
+    -webkit-animation-duration: 1s;
+    animation-duration: 1s;
+    -webkit-animation-fill-mode: both;
+    animation-fill-mode: both;
+}
+
+@mixin box-shadow($box-shadow...) {
+    -webkit-box-shadow: $box-shadow;
+    -moz-box-shadow: $box-shadow;
+    -ms-box-shadow: $box-shadow;
+    box-shadow: $box-shadow;
+}
+
+@mixin background-blur($bg-blur...) {
+    -webkit-filter: blur($bg-blur);
+    -moz-filter: blur($bg-blur);
+    -ms-filter: blur($bg-blur);
+    filter: blur($bg-blur);
+}
+
+@mixin background-rgba($hexcolor, $opacity) {
+    background-color: $hexcolor;
+    background-color: rgba($hexcolor, $opacity); 
+}
+
+@mixin background-img-cover {
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+@mixin background-linear-gradient($left, $right){
+    background: $left;
+    background: linear-gradient(to right,  $left 0%,$right 100%);
+    background: -ms-linear-gradient(left,  $left 0%,$right 100%);
+    background: -moz-linear-gradient(left,  $left 0%, $right 100%);
+    background: -webkit-linear-gradient(left,  $left 0%,$right 100%);
+    background: -webkit-gradient(linear, left top, right bottom, color-stop(0%,$left), color-stop(100%,$right));
+}
+
+
+@mixin display-flex {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+}
+
+@mixin display-valign-middle  {
+    display: -ms-flexbox;
+    display: -webkit-flex;
+    display: flex;
+    -ms-flex-align: center;
+    -webkit-align-items: center;
+    -webkit-box-align: center;
+    align-items: center;
+}
+
+@mixin flex($flex...) {
+    -webkit-box-flex: $flex;
+    -webkit-flex: $flex;
+    -ms-flex: $flex;
+    flex: $flex;
+}
+
+@mixin clearfix {
+    &::after {
+        display: block;
+        content: "";
+        clear: both;
+    }
+}

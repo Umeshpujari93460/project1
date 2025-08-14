@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="EmployeesForm16TreeHeader">
+      <script>
+         $(".leave_home_nav").bind("click", (function() {
+             $(".o_menu_brand").click();
+         }));
+          $(".download_form16_header").bind("click", (function() {
+             $(".download_employee_form16s").click();
+         }));
+         $(".approve_form16_header").bind("click", (function() {
+             $(".approve_employee_form16s").click();
+         }));
+         $(".view_form16_header").bind("click", (function() {
+             $(".view_employee_form16s").click();
+         }));
+         $(".import_form16_header").bind("click", (function(){
+            $(".import_employee_form16").click();
+         }));
+      </script>
+      <style>
+         .leave_home_nav a:hover{color: var(--color-primary-dft) !important;}
+      </style>
+      <div class="page-title">
+         <div class="container-outer">
+            <h2>Employees Form16</h2>
+            <ol class="breadcrumb mb-0">
+               <li class="breadcrumb-item active leave_home_nav">
+                  <a href="javascript:;">Home</a>
+               </li>
+               <li class="breadcrumb-item">Form16</li>
+            </ol>
+            <ul class="list-links right" t-if="session.is_admin == true">
+               <li>
+                  <div class="dropdown">
+                     <button class="btn btn-outline-primary import_form16_header">Import</button>
+                     <button class="btn btn-outline-primary download_form16_header" disabled="true">Download</button>
+                     <button class="btn btn-outline-primary view_form16_header" disabled="true">View Form16</button>
+                     <button class="btn btn-outline-primary approve_form16_header" disabled="true">Approve</button>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </t>
+   
+    <t t-name="form16ApprovalTreeView">
+        <style>
+        .download_employee_form16, .view_employee_form16, .import_employee_form16, .send_email_employee_form16{
+            cursor: pointer;
+        }
+        #employeeForm16DataLabel{
+                border: 2px dotted rgb(146, 170, 176) !important;
+                width: 100%;
+                color: #86848a;
+                top: -7px;
+                height: 50px;
+                text-align: left;
+                text-align: center;
+                position: relative;
+                vertical-align: middle;
+                padding: 10px 10px 10px 10px;
+                cursor: pointer;
+                background: #f5f1fb;
+                margin-bottom: -7px;
+            }
+            div.form16_select_filter span.select9-selection{
+            	height: 100% !important;
+    			padding-top: 5% !important;
+    			padding-bottom : 0% !important;
+            }
+            div.form16_select_filter span.select9-selection__arrow{top:25% !important;}
+        </style>
+        <div class="site-content" style="font-size: 16px; ">
+         <div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+            <div class="inner-content">
+               <div class="row">
+                  <div class="col-md-12">
+                     <div class="row">
+                        <div class="col-md-3">
+                        	<div class="btn-group mt-2 ml-3" role="group">
+								<input type="radio" class="btn-check" name="form16_status_filter" value="true" id="pending_approval_form16" autocomplete="off" checked="1"/>
+								<label class="btn btn-outline-secondary " for="pending_approval_form16" style="border-top-left-radius: 25px !important;border-bottom-left-radius: 25px !important;font-size:16px !important;">Pending Approval(s)</label>
+								<input type="radio" class="btn-check" name="form16_status_filter" value="false" id="approved_form16" autocomplete="off"/>
+								<label class="btn btn-outline-secondary " for="approved_form16" style="border-top-right-radius: 25px !important;border-bottom-right-radius: 25px !important;font-size:16px !important;">Approved</label>
+							</div>
+                        </div>
+                        <div class="col-md-6">
+                        	<t t-if="session.is_admin">
+	                            <div class="ml-2 pt-2" style="width:45%;">
+		                            <div class="form-floating form16_select_filter">
+		                                <select class="form-select select-search fiscalYearSelect" id="fiscalyear_id" style="height:35px;padding-top:3px;">
+		                                 </select>
+		                                 <label for="fiscalyear_id">Fiscal Year</label>
+		                            </div>
+	                            </div>
+                            </t>
+                        </div>
+                        <div class="col-md-3" >
+                           <div class="m-3">
+                              <div class="header-search" style="width:75%;">
+                                 <input id="employees_form16_search_filter" type="search" class="form-control "  placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;font-size:16px !important;"/>
+                                 <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                 <button class="btn btn_primary d-none" type="button"><i class="fa fa-search"></i></button>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-12">
+                     <div class="card mb-3">
+                        <div class="card-body">
+                           <button class="download_employee_form16s" style="height:0px !important;display:none !important;"></button>
+                           <button class="view_employee_form16s" style="height:0px !important;display:none !important;"></button>
+                           <button class="import_employee_form16" style="height:0px !important;display:none !important;"></button>
+                           <button class="approve_employee_form16s" style="height:0px !important;display:none !important;"></button>
+					        <table class="table table-striped table-bordered" id="employees_form16_table">
+					               <thead>
+					                     <tr>
+					                         <th scope="col"><input style="margin-left: 18px;margin-top: 4px;position: relative;" id="employee_leave_id" class="form-check-input actions_employee_submitted_input check_all" type="checkbox"/></th>
+					                         <th scope="col">Employee ID</th>
+					                         <th scope="col">Employee Name</th>
+					                         <th scope="col">Year</th>
+					                         <th scope="col">Actions</th>
+					                         <!-- <th scope="col">Actions</th> -->
+					                     </tr>
+					                 </thead>
+					               <tbody class="employees_form16_table_body">
+					                   <t t-foreach="result" t-as="res">
+					                    <tr  t-att-id="res[0]"  class="employees_form16_table_body_row">
+					                        <td><input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_employee_submitted_input chk" t-att-id="res[0]" type="checkbox"/></td>
+					                        <td><t t-esc="res[1]"/></td>
+					                        <td><t t-esc="res[2]"/></td>
+					                        <td><t t-esc="res[3]"/></td>
+					                        <td>
+					                           <span t-att-id="res[0]" class="aui-icon aui-icon-small aui-iconfont-arrow-down-circle download_employee_form16">Download</span>
+					                           <span t-att-id="res[0]" class="aui-icon aui-icon-small aui-iconfont-watch view_employee_form16">View</span>
+					                           <span t-att-id="res[0]" class="aui-icon aui-icon-small aui-iconfont-email send_email_employee_form16">Send Email</span>
+					                        </td>
+					                        <!-- <td></td> -->
+					                    </tr>
+					                   </t>
+					               </tbody>
+					          </table>
+				          </div>
+			          </div>
+		          </div>
+	          </div>
+          </div>
+         </div>
+        </div>
+        <t t-call="EmployeeFormModals"/>
+        <div class="modal fade" id="modalImportForm16" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalImportForm16Label">Upload Employees Form16</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;text-align:center;">
+                        <div class="row">
+                              <div class="col-sm-12 mb-4" >
+                                  <div class="form-floating">
+                                      <select class="form-select select-search" id="employee_form16_fiscalyear_id">
+                                      </select>
+                                      <label for="employee_form16_fiscalyear_id">Fiscal Year</label>
+                                  </div>
+                              </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-12 employeeForm16DetailsDiv">
+                                   <div>
+                                       <div class="form-group">
+                                           <label for="employeeForm16Data" id="employeeForm16DataLabel">Drag and Drop File Here <span style="position: relative;">(.zip, .rar, .7zip)</span> </label>
+                                           <p class="employeeForm16Data_warning" style="font-size:0.7rem;margin-top:3px;margin-bottom:-3px;">*File size should not exceed <t t-esc="session.max_file_upload_size ? Math.floor(session.max_file_upload_size/1000) : 300"/> KB and supported formats (.zip, .rar, .7zip)</p>
+                                           <input class="form-control employeeForm16DataClass" type="file" id="employeeForm16Data" accept=".zip,.rar,.7zip" style="display:none;"/>
+                                       </div>
+                                   </div>
+                                   <div class="employeeForm16DataDocRows" style="display:none;">
+                                       <ul class="list-attachments employeeForm16DataDocRowsUL row" style="display:flex;">
+                                       </ul>
+                                   </div>
+                               </div>
+                          </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary import_uploaded_employee_form16">Import</button>
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    
+    <t t-name="importForm16separateViewDocs">
+        <li style="cursor:pointer;margin-right: 4px !important;" class="file-control-view separateDocContent col mb-2" >
+            <div class="view_DocContent_doc DocContent_doc view_separateViewDocs" t-att-data_type="res['file_data_type']" t-att-data_id="res['id']" t-att-data="res['file']" t-att-file_name="res['file_name']"  t-att-file_size="res['file_size']">
+                
+                <t t-if="res['file_type'] == 'pdf'">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-pdf.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-elif="res['file_type'] == 'zip'">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-zip.png" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-elif="res['file_type'] != 'pdf' and res['file_type'] != 'zip'">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-jpg.svg" t-att-alt="res['file_name']"/>
+                </t>
+                
+                <span class="title">
+                    <t t-esc="res['file_name']"/>
+                </span>
+                <span class="size">
+                    <t t-esc="res['file_size']"/>
+                    KB
+                </span>
+            </div>
+            <ul class="list-actions delete_DocContent_ul">
+                <li class="delete_DocContent"><a href="javascript:;"><i class="evi-trash-can"></i></a></li>
+            </ul>
+        </li>
+    </t>
+    
+    <t t-name="employees_form16s_new_row">
+        <tr t-att-id="res[0]">
+            <td><input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_employee_submitted_input chk" t-att-id="res[0]" type="checkbox"/></td>
+            <td><t t-esc="res[1]"/></td>
+            <td><t t-esc="res[2]"/></td>
+            <td><t t-esc="res[3]"/></td>
+            <td>
+                <span t-att-id="res[0]" class="aui-icon aui-icon-small aui-iconfont-arrow-down-circle download_employee_form16">Download</span>
+                <span t-att-id="res[0]" class="aui-icon aui-icon-small aui-iconfont-watch view_employee_form16">View</span>
+                <span t-att-id="res[0]" class="aui-icon aui-icon-small aui-iconfont-email send_email_employee_form16">Send Email</span>
+             </td>
+             <!-- <td></td> -->
+        </tr>
+    </t>
+</templates>

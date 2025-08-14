@@ -1,0 +1,523 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="EmployeesAssetsTreeHeader">
+      <script>
+         $(".assets_home_nav").bind("click", (function() {
+             $(".o_menu_brand").click();
+         }));
+         $(".create_employee_asset_header").bind("click", (function() {
+             $(".create_employee_asset_form").click();
+         }));
+         $(".import_employee_asset_header").bind("click", (function(){
+            $(".import_employee_asset_form").click();
+         }));
+         $(".allocate_employee_assets_header").bind("click", (function(){
+            $(".allocate_employee_assets_form").click();
+         }));
+         $(".deallocate_employee_assets_header").bind("click", (function(){
+            $(".deallocate_employee_assets_form").click();
+         }));
+      </script>
+      <style>
+         .assets_home_nav a:hover{color: var(--color-primary-dft) !important;}
+      </style>
+      <div class="page-title">
+         <div class="container-outer">
+            <h2>Employee Assets</h2>
+            <ol class="breadcrumb mb-0">
+               <li class="breadcrumb-item active assets_home_nav">
+                  <a href="javascript:;">Home</a>
+               </li>
+               <li class="breadcrumb-item">Assets</li>
+            </ol>
+            <ul class="list-links right" t-if="session.is_admin == true">
+                <li class="employee_tree_actions"> <!-- style="display:none;" -->
+                  <div class="dropdown">
+                     <a href="javascript:;" class="btn btn-outline-primary employee_asset_actions_button_header dropdown-toggle employee_selected_action" data-bs-toggle="dropdown" style="display:none;">Actions</a>
+                     <ul class="dropdown-menu">
+                        <li><a class="dropdown-item allocate_employee_assets_header employee_selected_action" href="javascript:;">Allocate</a></li>
+                        <li><a class="dropdown-item deallocate_employee_assets_header employee_selected_action" href="javascript:;" style="display:none;">De-Allocate</a></li>
+                     </ul>
+                  </div>
+               </li>
+               <li>
+                  <div class="dropdown">
+                     <button class="btn btn-outline-primary import_employee_asset_header">Import</button>
+                     <button class="btn btn-outline-primary create_employee_asset_header">Create</button>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </t>
+   
+   <t t-name="EmployeesAssetsTreeView">
+        <style>
+        .create_employee_assets, .import_employee_assets, .employee_assets_tree{
+            cursor: pointer;
+        }
+        #modalImportEmployeeAssetsDataLabel{
+                border: 2px dotted rgb(146, 170, 176) !important;
+                width: 100%;
+                color: #86848a;
+                top: -7px;
+                height: 50px;
+                text-align: left;
+                text-align: center;
+                position: relative;
+                vertical-align: middle;
+                padding: 10px 10px 10px 10px;
+                cursor: pointer;
+                background: #f5f1fb;
+                margin-bottom: -7px;
+            }
+            div.employee_assets_select_filter span.select9-selection{
+                height: 100% !important;
+                padding-top: 5% !important;
+                padding-bottom : 0% !important;
+            }
+            div.form16_select_filter span.select9-selection__arrow{top:25% !important;}
+            .select_tree_view_filter .select9-selection.select9-selection--single.select9-selection--clearable{
+                padding-top: 5px !important;
+                height: 38px;
+            }
+            .select_tree_view_filter .select9-selection__arrow{
+                top: 7px !important;
+            }
+        </style>
+        <div class="site-content" style="font-size: 16px; ">
+         <div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+            <div class="inner-content">
+               <div class="row">
+                  <div class="col-md-12">
+                     <div class="row mb-2">
+                        <div class="col-md-9">
+                            <div class="d-flex  ml-3 mt-2">
+                                <div class="btn-group" role="group">
+                                   <input type="checkbox" class="btn-check" name="employee_assets_group_filter" value="All" id="employee_assets_all" autocomplete="off" checked="1"/>
+                                   <label class="btn btn-outline-secondary " for="employee_assets_all" style="border-top-left-radius: 25px !important;border-bottom-left-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">All</label>
+                                   <input type="checkbox" class="btn-check" name="employee_assets_group_filter" value="Allocated" id="employee_assets_allocated" autocomplete="off"/>
+                                   <label class="btn btn-outline-secondary " for="employee_assets_allocated" style="font-size:16px !important;border:1px solid #ccc;">Allocated</label>
+                                   <input type="checkbox" class="btn-check" name="employee_assets_group_filter" value="Not Allocated" id="employee_assets_notallocated" autocomplete="off"/>
+                                   <label class="btn btn-outline-secondary " for="employee_assets_notallocated" style="font-size:16px !important;border:1px solid #ccc;">Not Allocated</label>
+                                   <input type="checkbox" class="btn-check" name="employee_assets_group_filter" value="Not Working" id="employee_assets_notworking" autocomplete="off"/>
+                                   <label class="btn btn-outline-secondary " for="employee_assets_notworking" style="border-top-right-radius: 25px !important;border-bottom-right-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">Not Working</label>
+                               </div>
+                               <div class="ml-2">
+                                <div class="form-floating select_tree_view_filter"  style="display:none;">
+                                    <select class="form-select select-search employee_select" id="asset_employee_select_id">
+                                        <option value = '' selected="true">Employees</option>
+                                     </select>
+                                </div>
+                            </div>
+                            </div>
+                            
+                        </div>
+                        <div class="col-md-3" >
+                           <div class="m-3">
+                              <div class="header-search" style="width:75%;">
+                                 <input id="employees_assets_search_filter" type="search" class="form-control "  placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;font-size:16px !important;"/>
+                                 <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                 <button class="btn btn_primary d-none" type="button"><i class="fa fa-search"></i></button>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-12">
+                     <div class="card mb-3">
+                        <div class="card-body">
+                           <button class="import_employee_asset_form" style="height:0px !important;display:none !important;"></button>
+                           <button class="create_employee_asset_form" style="height:0px !important;display:none !important;"></button>
+                           <button class="deallocate_employee_assets_form" style="height:0px !important;display:none !important;"></button>
+                           <button class="allocate_employee_assets_form" style="height:0px !important;display:none !important;"></button>
+                            <table class="table table-striped table-bordered" id="employees_assets_table">
+                                   <thead>
+                                         <tr>
+                                             <th scope="col"><input style="margin-left: 18px;margin-top: 4px;position: relative;" id="employee_asset_id" class="form-check-input actions_employee_submitted_input check_all" type="checkbox"/></th>
+                                             <th scope="col" style="width:10% !important;">Asset ID</th>
+                                             <th scope="col">Equipment Name</th>
+                                             <th scope="col">Employee Name</th>
+                                             <th scope="col">Allocated Date</th>
+                                             <th scope="col">Serial Number</th>
+                                             <th scope="col">Category Name</th>
+                                             <th scope="col">Status</th>
+                                             <th scope="col">Device Status</th>
+                                             <th scope="col"  style="display:none;" class="assets_comment_header">Comments</th>
+                                         </tr>
+                                     </thead>
+                                   <tbody class="employees_assets_table_body">
+                                       <t t-foreach="result" t-as="res">
+                                        <tr  t-att-id="res[0]" class="employee_assets_tree_row">
+                                            <td><input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_employee_submitted_input chk" t-att-id="res[0]" type="checkbox"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[9]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[1]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[2]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[3]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[4]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[5]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[6]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"><t t-esc="res[7]"/></td>
+                                            <td  class="employee_assets_tree"  t-att-id="res[0]"  style="display:none;"><t t-esc="res[8]"/></td>
+                                        </tr>
+                                       </t>
+                                   </tbody>
+                              </table>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+         </div>
+         <div class="modal fade" id="modalImportEmployeeAssets" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalImportEmployeeAssetsLabel">Upload Employees Assets</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;">
+                          <div class="row">
+                            <div class="col-md-12 modalImportEmployeeAssetsDetailsDiv">
+                                   <div> 
+                                       <div class="form-group">
+                                           <label for="modalImportEmployeeAssetsData" id="modalImportEmployeeAssetsDataLabel">Drag and Drop File Here <span style="position: relative;">(.xls, .xlsx)</span> </label>
+                                           <p class="modalImportEmployeeAssetsData_warning" style="font-size:0.7rem;margin-top:3px;margin-bottom:-3px;">*File size should not exceed <t t-esc="session.max_file_upload_size ? Math.floor(session.max_file_upload_size/1000) : 300"/> KB and supported formats (.xls, .xlsx)</p>
+                                           <input class="form-control modalImportEmployeeAssetsDataClass" type="file" id="modalImportEmployeeAssetsData" accept=".xls,.xlsx" style="display:none;"/>
+                                       </div>
+                                   </div>
+                                   <div class="modalImportEmployeeAssetsDataDataDocRows" style="display:none;">
+                                       <ul class="list-attachments modalImportEmployeeAssetsDataDataDocRowsUL row" style="display:flex;">
+                                       </ul>
+                                   </div>
+                               </div>
+                          </div>
+                    </div>
+                    <div class="modal-footer">
+                    	<button class="btn btn-primary download_employee_asset_template"><i class="fa fa-download pr-2"></i>Download Template</button>
+                        <button class="btn btn-primary import_uploaded_employee_asset">Import</button>
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+   </t>
+   
+   <t t-name="employees_assets_new_row">
+        <tr  t-att-id="res[0]"  class="employees_asset_table_body_row">
+             <td><input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_employee_submitted_input chk" t-att-id="res[0]" type="checkbox"/></td>
+             <td><t t-esc="res[9]"/></td>
+             <td><t t-esc="res[1]"/></td>
+             <td><t t-esc="res[2]"/></td>
+             <td><t t-esc="res[3]"/></td>
+             <td><t t-esc="res[4]"/></td>
+             <td><t t-esc="res[5]"/></td>
+             <td><t t-esc="res[6]"/></td>
+             <td><t t-esc="res[7]"/></td>
+             <td style="display:none;"><t t-esc="res[8]"/></td>
+         </tr>
+    </t>
+    
+    <t t-name="AssetProfileFormHeader">
+        <div class="page-title">
+            <script>
+                $(".asset_breadcrumb_home").bind("click", (function() {
+                    $("#asset_form_back").click();
+                }));
+                $(".save_asset_profile_header").bind("click", (function() {
+                    $("#action_save_asset_form").click();
+                }));
+                $(".update_asset_device_header").bind("click", (function() {
+                    $("#update_asset_device_form").click();
+                }));
+                $(".delete_asset_profile_header").bind("click", (function(){
+		            $(".delete_asset_profile_form").click();
+		         }));
+            </script>
+            <style>
+                .asset_breadcrumb_home a:hover{color: var(--color-primary-dft) !important;}
+            </style>
+            <div class="container-outer">
+                <h2>
+                    <a href="javascript:;" class="btn btn-outline-primary btn-sm asset_breadcrumb_home">
+                        <i class="evi-arrow-left"></i>
+                    </a>
+                    <![CDATA[&nbsp;]]>
+                    <span class="asset_breadcrumb_data">Asset Management</span>
+                </h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item asset_breadcrumb_home">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active asset_breadcrumb_data">Asset  - <t t-esc="data['equipment_asset_id']"/></li>
+                </ol>
+                <ul class="list-links right">
+                	<li class="asset_tree_actions"> 
+	                  <div class="dropdown">
+	                     <a href="javascript:;" class="btn btn-outline-primary asset_actions_button_header dropdown-toggle" data-bs-toggle="dropdown">Actions</a>
+	                     <ul class="dropdown-menu">
+	                        <li><a class="dropdown-item update_asset_device_header" href="javascript:;">Update Device Status</a></li>
+	                     </ul>
+	                  </div>
+	               </li>
+                    <li t-if="data['status'] != 'Allocated'">
+                        <a href="javascript:;" id="delete_asset_profile" class="btn btn-outline-danger delete_asset_profile_header">Delete</a>
+                    </li>
+                    <li>
+                        <a href="javascript:;" class="btn btn-primary save_asset_profile_header">Save</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </t>
+    
+    <t t-name="AssetProfileFormView">
+        <style>
+            .evi-calender-alt-2{
+	            cursor: pointer;
+	         }
+        </style>
+        <div class="site-content">
+	         <div class="container-outer">
+	            <div class="inner-content" style="border-radius:0px !important; border: 0px !important;">
+	                <div class="row">
+	                     <div class="col-md-12">
+	                         <div class="card mb-3">
+	                             <div class="card-body">
+	                                 <div id='asset_form_div' class="container-fluid" style="overflow:hidden;"> <!--overflow:auto-->
+	                                     <div style="background-color:white;">
+	                                         <div class="panel-heading mb-0 pt-1" style="width: 100%;margin:0;">
+	                                             <div class="col-lg-12 d-flex p-0 py-2">
+	                                                 <div class="col-sm-6">
+	                                                     <button class="action_save_asset_form header_buttons" id="action_save_asset_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Save</button>
+	                                                     <button class="update_asset_device_form" id="update_asset_device_form" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+	                                                     <button class="delete_asset_profile_form" id="delete_asset_profile_form" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+	                                                     <button class="back_asset_tree_view" id="asset_form_back" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+	                                                 </div>
+	                                             </div>
+	                                         </div>
+	                                         <div class="tab-content company-right-content">
+	                                             <div class="secHeader">
+	                                                 <span class="secTitle">
+	                                                     <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='personal_details_label_id'>Asset Details</label></h4></strong>
+	                                                 </span>
+	                                             </div>
+	                                             <div class="secContent">
+	                                               <div class="row" style="margin-bottom:0.5rem !important;">
+                                                        <div class="col-sm-8 mb-4">
+                                                            <div class="form-floating">
+                                                                <input type="text" id="employee_asset_equip_name" class="form-control" placeholder="Equipment Name" autocomplete="off" t-att-value="data['name'] || '' "/>
+                                                                <label for="employee_asset_equip_name">Equipment Name</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search employee_asset_equip_provider" id="employee_asset_equip_provider">
+                                                                    <t t-if="data['partner_id']">
+                                                                        <option t-att-value="data['partner_id'][0]" selected="selected">
+                                                                            <t t-esc="data['partner_id'][1]"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="employee_asset_equip_provider">Provided By</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search employee_asset_equip_category" id="employee_asset_equip_category">
+                                                                    <t t-if="data['category_id']">
+                                                                        <option t-att-value="data['category_id'][0]" selected="selected">
+                                                                            <t t-esc="data['category_id'][1]"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="employee_asset_equip_category">Equipment Category</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search employee_asset_equip_publisher" id="employee_asset_equip_publisher">
+                                                                    <t t-if="data['publisher_id']">
+                                                                        <option t-att-value="data['publisher_id'][0]" selected="selected">
+                                                                            <t t-esc="data['publisher_id'][1]"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="employee_asset_equip_publisher">Equipment Publisher</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <input type="text" id="employee_asset_equip_warranty_date" class="form-control date-picker" placeholder="Warranty Expiration Date" autocomplete="off" t-att-value="data['warranty_date'] || '' "/>
+                                                                <label for="employee_asset_equip_warranty_date">Warranty Expiration Date</label>
+                                                                <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <input type="text" id="employee_asset_equip_model" class="form-control" placeholder="Model" autocomplete="off" t-att-value="data['model'] || '' "/>
+                                                                <label for="employee_asset_equip_model">Model</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <input type="text" id="employee_asset_equip_serial_no" class="form-control" placeholder="Serial Number / Asset ID" autocomplete="off" t-att-value="data['serial_no'] || '' "/>
+                                                                <label for="employee_asset_equip_serial_no">Serial Number / Asset ID</label>
+                                                            </div>
+                                                        </div>
+                                                        <!-- <div class="col-sm-4 mb-4"></div> -->
+                                                        <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <input type="text" id="employee_asset_equip_cost" class="form-control" placeholder="Cost" autocomplete="off" t-att-value="data['cost'] || '' " percentage_field="true" onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);" ondrop="return false;"/>
+                                                                <label for="employee_asset_equip_serial_no">Cost</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-12 mb-4">
+                                                            <label for="leave_reason_editor">Notes</label>
+                                                            <textarea class="o_field_text o_field_widget o_input" id="employee_asset_equip_notes" type="text" style="height: 70px; resize: none;" ><t t-raw="data['note'] || '' "/></textarea>
+                                                        </div>
+	                                               </div>
+	                                             </div>
+	                                        </div>
+	                                    </div>
+	                                    <div>
+	                                       <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label>Allocation Details</label></h4></strong>
+	                                       <div id="asset_allocation_div">
+	                                       </div>
+	                                   </div>
+	                                   <div>
+	                                       <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label>Audit Details</label></h4></strong>
+	                                       <div id="asset_audit_div">
+	                                       </div>
+	                                   </div>
+	                               </div>
+	                           </div>
+	                       </div>
+	                   </div>
+	               </div>
+	           </div>
+	       </div>
+	   </div>
+       <div class="modal fade" id="modalUpdateAssetStatus" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalUpdateAssetStatusLabel">Update Device Status</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;">
+                          <div class="row">
+                            <div class="col-md-12 modalUpdateAssetStatusDiv">
+                                   <div class="row">
+                                        <div class="col-md-12">
+                                        <div class="form-floating">
+                                                <select class="form-select" id="assets_device_status">
+                                                    <option value="">Select</option>
+                                                    <option value="Working">Working</option>
+                                                    <option value="Not Working">Not Working</option>
+                                                </select>
+                                                <label id="assets_device_status">Status</label>
+                                            </div>
+                                        </div>
+                                   </div>
+                                   <div class="row">
+                                    <div class="col-md-12">
+                                        <label for="asset_update_status_comments">Comments</label>
+                                        <textarea class="o_field_text o_field_widget o_input" id="asset_update_status_comments" type="text" style="height: 70px; resize: none;" ></textarea>
+                                    </div>
+                                </div>
+                               </div>
+                          </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary save_update_asset_device_form">Save</button>
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    
+    <t t-name="EmployeeAssetAllocations">
+        <table id="employee_profile_asset_allocation_table" class="table table-striped" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>Employee Name</th>
+                    <th>Allocated Date</th>
+                    <th>De-Allocated Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-if="data.length">
+                <t t-foreach="data" t-as="asset">
+                    <tr>
+                        <td>
+                            <t t-esc="asset['employee_id'][1]"/>
+                        </td>
+                        <td>
+                            <t t-esc="asset['allocate_date']"/>
+                        </td>
+                        <td>
+                            <t t-esc="asset['deallocate_date'] or ''"/>
+                        </td>
+                        <td>
+                            <t t-if="asset['is_active']==true">
+                                <span class="badge bg-success">Active</span>
+                            </t>
+                            <t t-else="">
+                                <span class="badge bg-warning">In Active</span>
+                            </t>
+                        </td>
+                    </tr>
+                </t>
+                </t>
+                <t t-else="">
+                    <tr class="odd"><td valign="top" colspan="4" class="dataTables_empty" style="text-align:center;">No Data Available</td></tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+    
+    
+    <t t-name="EmployeeAssetAudits">
+        <table id="employee_profile_asset_audit_table" class="table table-striped" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>From Value</th>
+                    <th>To Value</th>
+                    <th>Modified Date</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-if="data.length">
+                <t t-foreach="data" t-as="asset">
+                    <tr>
+                        <td>
+                            <t t-esc="asset['field_description']"/>
+                        </td>
+                        <td>
+                            <t t-esc="asset['value_from']"/>
+                        </td>
+                        <td>
+                            <t t-esc="asset['value_to']"/>
+                        </td>
+                        <td>
+                            <t t-esc="asset['last_modified_datetime']"/>
+                        </td>
+                        <td>
+                            <t t-esc="asset['remarks']"/>
+                        </td>
+                    </tr>
+                </t>
+                </t>
+                <t t-else="">
+                    <tr class="odd"><td valign="top" colspan="5" class="dataTables_empty" style="text-align:center;">No Data Available</td></tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+</templates>

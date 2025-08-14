@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="EmployeeExitTreeHeader">
+      <script>
+         $(".exit_home_nav").bind("click", (function() {
+             $(".o_menu_brand").click();
+         }));
+          $(".create_exit_record_header").bind("click", (function() {
+             $(".hrms_create_exit_record").click();
+         }));
+      </script>
+      <style>
+         .exit_home_nav a:hover{color: var(--color-primary-dft) !important;}
+      </style>
+      <div class="page-title">
+         <div class="container-outer">
+            <h2>Exit Management</h2>
+            <ol class="breadcrumb mb-0">
+               <li class="breadcrumb-item active exit_home_nav">
+                  <a href="javascript:;">Home</a>
+               </li>
+               <li class="breadcrumb-item">Exit Management</li>
+            </ol>
+            <ul class="list-links right" t-if="session.is_admin != true and show_create_button == true"> <!---->
+               <li>
+                  <div class="dropdown">
+                     <a href="javascript:;" class="btn btn-outline-primary create_exit_record_header" >Initiate Exit Process</a>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </t>
+   
+   <t t-name="EmployeeProfileExitTreeView">
+      <style>
+         .employee_profile_tree{cursor: pointer;}
+         .select_tree_view_filter .select9-selection.select9-selection--single{
+         height: 34px !important;
+         padding-top: 3px !important;
+         border:1px solid #ccc !important;
+         }
+         .select_tree_view_filter .select9-selection__arrow{
+         top: 5px !important;
+         }
+         .cand_profile_btn .icon_with_text_btn, .req_btn_items .icon_with_text_btn {
+         padding: 1px 3px !important;
+         }
+         .employee_ftr_search_btn{
+         height: 38px;
+         padding-top: 0px;
+         margin-top: 0px;
+         background: var(--color-primary-drk) !important;
+         border-color: var(--color-primary-drk) !important;
+         border-top-left-radius: 0 !important;
+         border-bottom-left-radius: 0 !important;
+         line-height: 0px;
+         }
+         .employee_ftr_clear_btn{
+         height: 38px;
+         padding-top: 0px;
+         margin-top: 0px;
+         background: var(--color-primary-drk) !important;
+         border-color: var(--color-primary-drk) !important;
+         border-top-left-radius: 0 !important;
+         border-bottom-left-radius: 0 !important;
+         line-height: 0px;
+         }
+         .table tr td:nth-child(8){padding-left:35px;}
+         span.tooltip_horizonatal_line{
+         display: inline-block !important;
+         width: 100% !important;
+         border-top: 0.2px solid rgba(125, 125, 125, 0.20);
+         margin-top : 7px !important;
+         padding-top : 5px !important;
+         padding-bottom : 5px !important;
+         }
+      </style>
+      <div class="site-content" style="font-size: 16px; ">
+         <div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+            <div class="inner-content">
+               <div class="row">
+                  <div class="col-md-12">
+                     <div class="row mb-5">
+                        <div class="col-md-9">
+                            <div class="d-flex  ml-3 mt-2">
+                                <div class="btn-group" role="group">
+                                    <input type="checkbox" class="btn-check" name="employee_exit_status_group_filter" value="All" id="employee_ftr_all" autocomplete="off"/>
+                                    <label class="btn btn-outline-secondary " for="employee_ftr_all" style="border-top-left-radius: 25px !important;border-bottom-left-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">All</label>
+                                    <input type="checkbox" class="btn-check" name="employee_exit_status_group_filter" value="Initiated" id="employee_ftr_initiated" autocomplete="off"/>
+                                    <label class="btn btn-outline-secondary " for="employee_ftr_initiated" style="font-size:16px !important;border:1px solid #ccc;">Initiated</label>
+                                    <input type="checkbox" class="btn-check" name="employee_exit_status_group_filter" value="Submitted" id="employee_ftr_submitted" autocomplete="off" checked="1"/>
+                                    <label class="btn btn-outline-secondary " for="employee_ftr_submitted" style="font-size:16px !important;border:1px solid #ccc;">Submitted</label>
+                                    <input type="checkbox" class="btn-check" name="employee_exit_status_group_filter" value="Approved" id="employee_ftr_approved" autocomplete="off"/>
+                                    <label class="btn btn-outline-secondary " for="employee_ftr_approved" style="font-size:16px !important;border:1px solid #ccc;">Approved</label>
+                                    <input type="checkbox" class="btn-check" name="employee_exit_status_group_filter" value="Rejected" id="employee_ftr_rejected" autocomplete="off"/>
+                                    <label class="btn btn-outline-secondary " for="employee_ftr_rejected" style="font-size:16px !important;border:1px solid #ccc;">Rejected</label>
+                                    <input type="checkbox" class="btn-check" name="employee_exit_status_group_filter" value="Revoked" id="employee_ftr_revoked" autocomplete="off"/>
+                                    <label class="btn btn-outline-secondary " for="employee_ftr_revoked" style="border-top-right-radius: 25px !important;border-bottom-right-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">Revoked</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3" >
+                           <div class="m-3">
+                              <div class="header-search" style="width:75%;">
+                                 <input id="employee_exit_search_filter" type="search" class="form-control "  placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;font-size:16px !important;"/>
+                                 <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                 <button class="btn btn_primary d-none" type="button"><i class="fa fa-search"></i></button>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-12">
+                     <div class="card mb-3">
+                        <div class="card-body">
+                           <button class="hrms_create_exit_record" style="height:0px !important;display:none !important;"></button>
+                           <table id="employee_profile_exit_tree_view_table" class="table tableProfiles" style="position:relative;top:-35px;width:100%;">
+                              <thead>
+                                 <th scope="col"> Employee ID </th>
+                                 <th scope="col"> Name </th>
+                                 <th scope="col"> Applied Date</th>
+                                 <th scope="col"> Relieving Date</th>
+                                 <th scope="col"> Resignation Type</th>
+                                 <th scope="col" t-if="session.is_admin"> Comments</th>
+                                 <th scope="col"> Status</th>
+                              </thead>
+                              <tbody>
+                                 <t t-foreach="result" t-as="res">
+                                    <tr t-att-id="res[0]" class="employee_profile_tree">
+                                       <td style="width: 12% !important;">
+                                          <t t-esc="res[1]"/>
+                                       </td>
+                                       <td style="text-transform:capitalize;width: 16% !important;">
+                                          <t t-esc="res[2]"/>
+                                       </td>
+                                       <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+                                          <t t-esc="res[3]"/>
+                                       </td>
+                                       <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+                                          <t t-esc="res[4]"/>
+                                       </td>
+                                       <td style="width: 12% !important;">
+                                          <t t-esc="res[5]"/>
+                                       </td>
+                                       <td style="width: 12% !important;" t-if="session.is_admin">
+                                          <t t-esc="res[7]"/>
+                                       </td>
+                                       <td style="width: 12% !important;">
+                                          <span  t-if="res[6] == 'Approved'"  class="badge bg-success"><t t-esc="res[6]"/></span>
+                                          <span  t-if="res[6] == 'Revoked'"  class="badge bg-success"><t t-esc="res[6]"/></span>
+                                          <span  t-if="res[6] == 'Rejected'"  class="badge bg-danger"><t t-esc="res[6]"/></span>
+                                          <span  t-if="res[6] != 'Rejected' and res[6] != 'Approved' and res[6] != 'Revoked'"  class="badge bg-info"><t t-esc="res[6]"/></span>
+                                       </td>
+                                    </tr>
+                                 </t>
+                              </tbody>
+                           </table>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </t>
+   
+   <t t-name='employee_profile_exit_new_row'>
+      <tr t-att-cand_id="res[0]" >
+         <td style="text-transform:capitalize;width: 16% !important;">
+            <t t-esc="res[1]"/>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[2]"/>
+         </td>
+         <td style="width: 12% !important;">
+            <t t-esc="res[3]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[4]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[5]"/>
+         </td>
+         <td style="width: 12% !important;" t-if="session.is_admin">
+            <t t-esc="res[7]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <span  t-if="res[6] == 'Approved'"  class="badge bg-success"><t t-esc="res[6]"/></span>
+            <span  t-if="res[6] == 'Revoked'"  class="badge bg-success"><t t-esc="res[6]"/></span>
+            <span  t-if="res[6] == 'Rejected'"  class="badge bg-danger"><t t-esc="res[6]"/></span>
+            <span  t-if="res[6] != 'Rejected' and res[6] != 'Approved' and res[6] != 'Revoked'"  class="badge bg-info"><t t-esc="res[6]"/></span>
+         </td>
+      </tr>
+   </t>
+   
+   <t t-name="EmployeeExitFormHeader">
+        <div class="page-title">
+            <script>
+                $(".exit_breadcrumb_home").bind("click", (function() {
+                    $("#exit_form_back").click();
+                }));
+                $(".save_exit_profile_header").bind("click", (function() {
+                    $("#action_save_exit_form").click();
+                }));
+                $(".submit_exit_profile_header").bind("click", (function() {
+                    $("#action_submit_exit_form").click();
+                }));
+                $(".delete_exit_profile_header").bind("click",(function(){
+                    $("#delete_employee_exit_form").click();
+                }));
+                $(".revoke_exit_profile_header").bind("click",(function(){
+                    $("#revoke_employee_exit_form").click();
+                }));
+                
+            </script>
+            <style>
+                .exit_breadcrumb_home a:hover{color: var(--color-primary-dft) !important;}
+            </style>
+            <div class="container-outer">
+                <h2>
+                    <a href="javascript:;" class="btn btn-outline-primary btn-sm exit_breadcrumb_home">
+                        <i class="evi-arrow-left"></i>
+                    </a>
+                    <![CDATA[&nbsp;]]>
+                    <span class="exit_breadcrumb_data">Exit Management</span>
+                </h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item exit_breadcrumb_home">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item active exit_breadcrumb_data">Exit Management</li>
+                </ol>
+                <ul class="list-links right">
+                    <li t-if="recordId and (data[3] == 'Approved')">
+                        <a href="javascript:;" id="delete_exit_profile" class="btn btn-primary revoke_exit_profile_header">Revoke</a>
+                    </li>
+                    <li t-if="recordId and (data[3] == 'Initiated' || data[3] == '' || data[3] == undefined)">
+                        <a href="javascript:;" id="delete_exit_profile" class="btn btn-outline-danger delete_exit_profile_header">Delete</a>
+                    </li>
+                    <li t-if="data[3] == 'Initiated' || data[3] == '' || data[3] == undefined ">
+                        <a href="javascript:;" class="btn btn-primary submit_exit_profile_header">Submit</a>
+                    </li>
+                    <li t-if="data[3] == 'Initiated' || data[3] == '' || data[3] == undefined ">
+                        <a href="javascript:;" class="btn btn-primary save_exit_profile_header">Save</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </t>
+    
+    <t t-name="EmployeeExitFormView">
+    <script>
+         var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+         var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+           return new bootstrap.Tooltip(tooltipTriggerEl)
+         });
+         
+         var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+         var popoverList = popoverTriggerList.map(function(popoverTriggerEl) {
+             return new bootstrap.Popover(popoverTriggerEl)
+         });
+         $(document).ready(function() {
+             $('.modal').on('shown.bs.modal', function () {
+                 $('input:text:visible:first').focus();
+             });
+             $('#modalRevokeEmployeesExitData').on('hidden.bs.modal', function () {
+	            CKEDITOR.on("instanceReady", function(event){
+	            	if(CKEDITOR.instances['exit_revoke_comments_editor'] != undefined)
+                		CKEDITOR.instances['exit_revoke_comments_editor'].destroy();
+	            });
+	        });
+         })
+      </script>
+      <style>
+         .evi-calender-alt-2{
+            cursor: pointer;
+         }
+         .modal label{
+            z-index:1056;
+         }
+         .site-content .aside-div .nav-item{
+            width: 20%;
+         }
+         .nav-item a{
+            cursor: pointer;
+         }
+         [data-tip] {
+            position:relative;
+         }
+         [data-tip]:before {
+	         content:'';
+	         /* hides the tooltip when not hovered */
+	         display:none;
+	         content:'';
+	         border-left: 5px solid transparent;
+	         border-right: 5px solid transparent;
+	         border-bottom: 5px solid #1a1a1a;   
+	         position:absolute;
+	         top:30px;
+	         left:35px;
+	         z-index:8;
+	         font-size:0;
+	         line-height:0;
+	         width:0;
+	         height:0;
+         }
+         [data-tip]:after {
+	         display:none;
+	         content:attr(data-tip);
+	         position:absolute;
+	         top:35px;
+	         left:0px;
+	         padding:5px 8px;
+	         background:#1a1a1a;
+	         color:#fff;
+	         z-index:9;
+	         font-size: 0.75em;
+	         height:18px;
+	         line-height:18px;
+	         -webkit-border-radius: 3px;
+	         -moz-border-radius: 3px;
+	         border-radius: 3px;
+	         white-space:nowrap;
+	         word-wrap:normal;
+         }
+         [data-tip]:hover:before,
+         [data-tip]:hover:after {
+            display:block;
+         }
+         #tab_header > ul > li{
+            cursor:pointer !important;
+         }
+         #tab_header {
+            background: #eee;
+         }
+         #tab_header li.nav-item .nav-link {
+	         background: #eee !important;
+	         color: #2d2d2d !important;
+         }
+         #tab_header ul.nav-pills li a.nav-link.active {
+	         background: var(--color-primary-drk) !important;
+	         color: #ffffff !important;
+	         border-radius: 0;
+         }
+         .secTitle{
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            padding-left: 0px;
+            margin-bottom: 0px;
+         }
+      </style>
+      <div class="site-content">
+         <div class="container-outer">
+            <div class="inner-content" style="border-radius:0px !important; border: 0px !important;">
+                <div class="row">
+                     <div class="col-md-12">
+                         <div class="card mb-3">
+                             <div class="card-body">
+                                 <div id='exit_form_div' class="container-fluid" style="overflow:hidden;"> <!--overflow:auto-->
+                                     <div style="background-color:white;">
+                                         <div class="panel-heading mb-0 pt-1" style="width: 100%;margin:0;">
+                                             <div class="col-lg-12 d-flex p-0 py-2">
+                                                 <div class="col-sm-6">
+                                                     <button class="action_save_exit_form header_buttons" id="action_save_exit_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Save</button>
+                                                     <button class="action_submit_exit_form header_buttons" id="action_submit_exit_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Submit</button>
+                                                     <button class="delete_company_profile_button header_buttons" id="delete_employee_exit_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Delete</button>
+                                                     <button class="delete_company_profile_button header_buttons" id="revoke_employee_exit_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Revoke</button>
+                                                     <button class="back_company_tree" id="exit_form_back" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+                                                 </div>
+                                             </div>
+                                         </div>
+                                         <div class="tab-content company-right-content">
+                                             <div class="secHeader">
+                                                 <span class="secTitle">
+                                                     <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='personal_details_label_id'>Exit Details</label></h4></strong>
+                                                 </span>
+                                             </div>
+                                             <div class="secContent">
+                                                 <div class="row secBasicInfo" style="margin-bottom:0.5rem !important;">
+                                                       <div class="col-sm-4 mb-4">
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search" id="employee_exit_type">
+                                                                    <t t-if="data[2]">
+                                                                        <option t-att-value="data[5]" selected="selected">
+                                                                            <t t-esc="data[2]"/>
+                                                                        </option>
+                                                                    </t>
+                                                                    <t t-else="">
+                                                                        <option value="" selected="selected">
+                                                                            Select
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="exit_type">Resignation Type</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-12 mb-4">
+                                                            <label for="exit_reason_editor">Resignation Reason</label>
+                                                            <textarea class="o_field_text o_field_widget o_input" id="exit_reason_editor" name="exit_reason_editor" type="text" style="height: 70px; resize: none;" ><t t-raw="data[6] || '' "/></textarea>
+                                                            <script>
+                                                                CKEDITOR.replace('exit_reason_editor');
+                                                            </script>
+                                                        </div>
+                                                        <div t-if="data[3] == 'Initiated' || data[3] == '' || data[3] == undefined ">
+                                                            <div class="col-sm-4"></div>
+                                                            <div class="col-sm-8 mb-4">
+                                                                <ul class="list-links left">
+                                                                    <li>
+                                                                        <a href="javascript:;" class="btn btn-primary action_submit_exit_form">Submit</a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="javascript:;" class="btn btn-primary action_save_exit_form">Save</a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                 </div>
+                                                 <div class="row secBasicInfo" style="margin-bottom:0.5rem !important;" t-if="employee_worflow_comments and employee_worflow_comments.length and session.is_admin">
+                                                    <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='personal_details_label_id'>Workflow Comments</label></h4></strong>
+                                                    <table id="employee_worflow_comments_table" class="table table-striped" style="width:100% !important;">
+											            <thead>
+											                <tr>
+											                    <th style="width:10% !important;">User</th>
+											                    <th style="width:10% !important;">Commented Date</th>
+											                    <th style="width:10% !important;">Comments</th>
+											                    <th style="width:10% !important;">Status</th>
+											                </tr>
+											            </thead>
+											            <tbody>
+											                <t t-foreach="employee_worflow_comments" t-as="result">
+											                    <tr>
+											                        <td style="width:10% !important;">
+											                            <t t-esc="result['user_id'][1]"/>
+											                        </td>
+											                        <td>
+											                            <t t-esc="result['create_date']"/>
+											                        </td>
+											                        <td>
+                                                                        <t t-esc="result['comments']"/>
+                                                                    </td>
+											                        <td>
+                                                                        <t t-esc="result['status']"/>
+                                                                    </td>
+											                    </tr>
+											                </t>
+											            </tbody>
+											        </table>
+                                                 </div>
+                                             </div>
+                                         </div>
+                                     </div>
+                                 </div>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalRevokeEmployeesExitData" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="apiDataModalLabel">Exit Revoke Comments</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height: 500px;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label for="exit_revoke_comments_editor">Revoke Comments</label>
+                                   <textarea class="o_field_text o_field_widget o_input" id="exit_revoke_comments_editor" name="exit_revoke_comments_editor" type="text" style="height: 50px; resize: none;" ></textarea>
+                                   <script>
+                                       CKEDITOR.replace('exit_revoke_comments_editor');
+                                   </script>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="d-flex" style="float:right;">
+                            <button class="btn btn-primary mr-2 revoke_save_employee_exit_form">Save</button>
+                            <button class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   </t>
+</templates>

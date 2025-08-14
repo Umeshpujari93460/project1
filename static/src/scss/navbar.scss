@@ -1,0 +1,67 @@
+
+.o_main_navbar {
+    .o_app {
+            border-bottom: 1px solid var(--color-primary-dft);
+    }
+
+    > .o_menu_brand {
+            border-bottom: 1px solid var(--color-primary-dft);
+    }
+}
+
+body.o_is_superuser .o_menu_systray {
+
+    > li {
+        > a, > label {
+            &:hover {
+                background-color: var(--color-primary-dft);
+                opacity: 0.5;
+            }
+        }
+    }
+
+    .show .dropdown-toggle {
+        background-color: var(--color-primary-dft);
+        opacity: 0.5;
+    }
+}
+.o_main_navbar {
+    border-bottom: 1px solid var(--color-primary-dft);
+    background-color: var(--color-primary-dft);
+
+    > a, > button {
+
+        &:hover, &:focus {
+            background-color: var(--color-primary-dft);
+        }
+    }
+
+    > ul {
+        > li {
+            > a, > label {
+                &:hover {
+                    background-color: var(--color-primary-dft);
+                }
+            }
+
+            &.o_extra_menu_items {
+                &.show > ul {
+                    > li {
+                        > a {
+                            background-color: var(--color-primary-dft);
+                            border-bottom: 1px solid var(--color-primary-lit);
+
+                            &.dropdown-toggle {
+                                background-color: rgba(var(--color-primary-dft), 0.15);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .show .dropdown-toggle {
+        background-color: var(--color-primary-dft);
+    }
+}

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <template id="webclient_bootstrap" inherit_id="web.webclient_bootstrap" name="Light and Dark Theme - Web Client">
+        <xpath expr="//t[@t-set='body_classname']" position="attributes">
+            <attribute name="t-value" add="' theme-light'" separator=" "/>
+        </xpath>
+    </template>
+    <template id="inherit_web_layout" inherit_id="web.layout" name="Web layout">
+        <xpath expr="//html/head/meta[last()]" position="after">
+            <meta http-equiv="Cache-control" content="No-Store"/>
+        </xpath>
+        <xpath expr="//html/head/title" position="replace">
+            <title t-esc="'WE'"/>
+        </xpath>
+        <xpath expr="//html/head/link" position="replace">
+            <link rel="shortcut icon" type="image/x-icon" href='/hr_xploria/static/src/img/WeXploriaLogo.png'/>
+        </xpath>
+        <xpath expr="//head/script[@id='web.layout.odooscript']" position="replace">
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script>
+            <script id="web.layout.odooscript" type="text/javascript">
+                var odoo = {
+                     csrf_token: "<t t-esc="request.csrf_token(None)"/>",
+                     debug: "<t t-esc="debug"/>",
+                 };
+                $(document).ready(function() {
+                    <!-- $( ".form_login" ).submit(function( event ) {
+                        if ($(this).serializeArray().length > 2){   
+                            if($(this).serializeArray()[2]['name'] == 'password'){
+                                 var new_password = btoa($(this).serializeArray()[2]['value']);
+                                 $('#password').val(new_password);
+                             }
+                         }
+                        return true;
+                    }); -->
+                     var lnkIcon = $('.linkTogglePwd');
+	                 var eyeIcon = $('.linkTogglePwd i');
+	                 var textBox = $('.textPassword');
+	                 
+	                 var loginusrname = $('#login');
+	                 var loginpsswd = $('#password');
+	                 
+	                 loginusrname.on('focusout', () => {
+	                    loginusrname.prop('required','required');
+	                 });
+	                 
+	                 loginpsswd.on('focusout', () => {
+	                    loginpsswd.prop('required','required');
+	                 });
+	                 
+	                 lnkIcon.on('click', () => {
+	                  if (textBox.attr('type') === "password") {
+	                   textBox.prop('type', 'text');
+	                   eyeIcon.toggleClass('evi-eye-alt');
+	                   eyeIcon.toggleClass('evi-eye-alt-slash');
+	                  } else {
+	                   textBox.prop('type', 'password');
+	                   eyeIcon.toggleClass('evi-eye-alt');
+	                   eyeIcon.toggleClass('evi-eye-alt-slash');
+	                  }
+	                 });
+	                 var body = $('body');
+	                 var themeSwitcher = $('.themeSwitcher');
+	                 themeSwitcher.on('click', () => {
+	                  themeText = themeSwitcher[0].innerHTML;
+	                  if (themeText === 'Dark Theme') {
+	                   themeSwitcher[0].innerHTML = 'Light Theme';
+	                   body.toggleClass('theme-dark');
+	                   body.toggleClass('theme-light');
+	                  } else {
+	                   themeSwitcher[0].innerHTML = 'Dark Theme';
+	                   body.toggleClass('theme-dark');
+	                   body.toggleClass('theme-light');
+	                  }
+	                 });
+	                });
+            </script>
+        </xpath>
+    </template>
+    <template id="inherited_login_layout" inherit_id="web.login_layout" name="Login Layout">
+        <xpath expr="t" position="replace">
+            <t t-call="web.frontend_layout">
+                <t t-set="html_data" t-value="{'style': 'height: 100%;'}"/>
+                <t t-set="body_classname" t-value="'theme-light page-login'"/>
+                <t t-set="no_header" t-value="True"/>
+                <t t-set="title" t-value="'WE'"/>
+                <t t-set="no_footer" t-value="False"/>
+                <div class="wrapper">
+                    <div class="container-lg d-flex flex-column">
+                        <div class="row align-items-center justify-content-center gx-0">
+                            <div class="row align-items-center justify-content-center gx-0">
+                                <a class="col-12 col-md-5 col-lg-4 login-logo" href="javascript:;">
+                                </a>
+                            </div>
+                            <div class="row align-items-center justify-content-center gx-0 min-vh-60 signin-content" style="width:480px;border-radius:8px;margin-top:90px;">
+                                <div class="col-12 col-md-5 col-lg-4" style="width:360px;">
+                                    <t t-raw="0"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bgRings topRight rotating d-none"></div>
+            </t>
+        </xpath>
+    </template>
+    <template id="inherit_web_login_screen" inherit_id="web.login" name="Login">
+        <xpath expr="t" position="replace">
+            <t t-call="web.login_layout">
+                <!-- <h2 class="mb-4 fw-bold">Sign in to We Portal</h2> -->
+                <form class="mb-6 form_login" role="form" t-attf-action="/web/login" method="post" onsubmit="this.action = '/web/login' + location.hash">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <div class="form-floating justify-content-center">
+	                    <div class="form-floating justify-content-center" style="display:flex;">
+	                        <img t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" alt="Logo" style="height: 70px !important;"/>
+	                    </div>
+	                    <div class="form-floating mb-1 justify-content-center" style="display:flex;">
+	                        <h2 class="mb-4 fw-bold">Sign in to We Portal</h2>
+	                    </div>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="text" name="login" id="login" class="form-control" placeholder="Email Address" autocomplete="off" autocapitalize="off" autofocus="autofocus"/> <!-- autofocus="autofocus"  -->
+                        <label>Email address</label>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control textPassword" placeholder="Password" name="password" id="password" autocomplete="off" maxlength="4096"/> <!--  t-att-autofocus="'autofocus' if login else None" -->
+                        <label>Password</label>
+                        <a class="form-icon linkTogglePwd" href="javascript:;"><i class="evi-eye-alt"></i></a>
+                    </div>
+                    <p class="alert alert-danger" t-if="values['error']" role="alert">
+                        <t t-esc="values['error']"/>
+                    </p>
+                    <div class="clearfix">
+                    <a t-attf-href="/web/reset_password?{{ keep_query() }}" style="line-height: 2.5;">Forgot password?</a>
+                    <button type="submit" class="btn btn-primary float-end login-button">Sign in</button>
+                    <div class="o_login_auth"/>
+                    </div>
+                    <input type="hidden" name="redirect" t-att-value="redirect"/>
+                </form>
+            </t>
+        </xpath>
+    </template>
+    <template id="inherited_frontend_layout" inherit_id="web.frontend_layout" name="Inherited Frontend Layout" >
+        <xpath expr="//div[@id='wrapwrap']/footer" position="replace">
+            <footer id="bottom" data-anchor="true" >
+                <div class="container-lg">
+                    <div class="row">
+                        <div class="col-sm-6">Copyright <t t-esc="values['current_year']"/> <span>Xploria</span>, All rights reserved.</div>
+                    </div>
+                </div>
+            </footer>
+            <!-- <div class="bgRings topRight"></div>
+            <div class="bgRings bottomLeft"></div>
+            <div class="imgPot"></div> -->
+        </xpath>
+    </template>
+    
+    <!-- Base code for ir module module -->
+    <record id="base_ir_module_inherit_search" model="ir.ui.view">
+        <field name="name">ir.module.module.list.select.inherit</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.view_module_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="xploria" string="Xploria" domain="[('author', 'ilike', 'xploria'),('state', 'in', ['installed', 'to upgrade', 'to remove'])]"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="base.open_module_tree" model="ir.actions.act_window">
+        <field name="context">{'search_default_xploria':1}</field>
+    </record>
+    
+    <!-- Base code for ir module module -->
+    <menuitem
+        id="mail.menu_root_discuss"
+        name="Discuss"
+        action="mail.action_discuss"
+        web_icon="mail,static/description/icon.png"
+        groups="-base.group_user,group_nobody"
+        sequence="1"/>
+        
+		<template inherit_id="auth_signup.fields" id="auth_signup_fields-inherit" name="Auth Signup/ResetPassword form field">
+            <xpath expr="//div[@class='form-group field-login']" position="replace">
+                <script>
+				    $(document).ready(function() { 
+				        $('.old_pwd').on('click', () => {
+				             if ($('input#password').attr('type') === "password") {
+				                 $('input#password').prop('type', 'text');
+				                 $('.old_pwd i').toggleClass('evi-eye-alt');
+				                 $('.old_pwd i').toggleClass('evi-eye-alt-slash');
+				             } else {
+				                 $('input#password').prop('type', 'password');
+				                 $('.old_pwd i').toggleClass('evi-eye-alt');
+				                 $('.old_pwd i').toggleClass('evi-eye-alt-slash');
+				             }
+				         });
+				         $('.new_password').on('click', () => {
+				             if ($('input#confirm_password').attr('type') === "password") {
+				                 $('input#confirm_password').prop('type', 'text');
+				                 $('.new_password i').toggleClass('evi-eye-alt');
+				                 $('.new_password i').toggleClass('evi-eye-alt-slash');
+				             } else {
+				                 $('input#confirm_password').prop('type', 'password');
+				                 $('.new_password i').toggleClass('evi-eye-alt');
+				                 $('.new_password i').toggleClass('evi-eye-alt-slash');
+				             }
+				         });
+				     });
+                </script>
+	            <div class="form-floating mb-3">
+	                <input type="text" name="login" t-att-value="login" id="login" class="form-control form-control-sm" autofocus="autofocus"
+	                    autocapitalize="off" required="required" t-att-readonly="'readonly' if only_passwords else None"/>
+	                <label for="login">Your Email</label>
+	            </div>
+	        </xpath>
+	        <xpath expr="//div[@class='form-group field-name']" position="replace">
+	            <div class="form-floating mb-3">
+	                <input type="text" name="name" t-att-value="name" id="name" class="form-control form-control-sm" placeholder="e.g. John Doe"
+	                    required="required" t-att-readonly="'readonly' if only_passwords else None"
+	                    t-att-autofocus="'autofocus' if login and not only_passwords else None" />
+	                <label for="name">Your Name</label>
+	            </div>
+	        </xpath>
+	        <xpath expr="//div[@class='form-group field-password pt-2']" position="replace">
+	            <div class="form-floating mb-3">
+	                <input type="password" name="password" id="password" class="form-control form-control-sm"
+	                    required="required" t-att-autofocus="'autofocus' if only_passwords else None"/>
+	                <label for="password">Password</label>
+	                <a class="form-icon old_pwd" href="javascript:;"><i class="evi-eye-alt"></i></a>
+	            </div>
+	        </xpath>
+	        <xpath expr="//div[@class='form-group field-confirm_password']" position="replace">
+	            <div class="form-floating mb-3">
+	                <input type="password" name="confirm_password" id="confirm_password" class="form-control form-control-sm" required="required"/>
+	                <label for="confirm_password">Confirm Password</label>
+	                <a class="form-icon new_password" href="javascript:;"><i class="evi-eye-alt"></i></a>
+	            </div>
+            </xpath>
+        </template>
+</odoo>

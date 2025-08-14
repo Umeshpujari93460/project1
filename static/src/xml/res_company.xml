@@ -1,0 +1,997 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="CompanyTreeView">
+        <style>
+            .open_company_form_view {
+                cursor: pointer;
+                text-decoration-line: underline;
+            }
+            .company_ftr_search_btn{
+            	height: 38px;
+			    padding-top: 0px;
+			    margin-top: 0px;
+			    background: var(--color-primary-drk) !important;
+			    border-top-left-radius: 0 !important;
+    			border-bottom-left-radius: 0 !important;
+    			line-height: 0px;
+            }
+            .company_ftr_clear_btn{
+            	height: 38px;
+			    padding-top: 0px;
+			    margin-top: 0px;
+			    background: var(--color-primary-drk) !important;
+			    border-top-left-radius: 0 !important;
+    			border-bottom-left-radius: 0 !important;
+    			line-height: 0px;
+            }
+            #company_tree_view_table tr td:nth-child(1){text-transform:capitalize;}
+            #company_tree_view_table tr td:nth-child(3){text-transform:capitalize;}
+        </style>
+        <div class="site-content" style="padding-top: 66px;font-size: 16px; "> <!--  ;font-size: 14px; -->
+            <button type="button" class="create_company_profile" style="float:right;display:none;height:0px !important" />
+            <div class="container-outer">
+                <div class="inner-content">
+                    <div class="row">
+                	<div class="col-md-12 mb-5" style="display:block;">
+                    		<div class="row mb-3">
+                        		<div class="col-md-9">
+								</div>
+								<div class="col-md-3" >
+						         	    <div class="header-search" style="width:75%;">
+                                                <input id="company_search_filter" type="search" class="form-control" placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;"/>
+                                                <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                                <button class="btn btn_primary  d-none" type="button"><i class="fa fa-search"></i></button>
+                                            </div>
+							            <!-- <label class="sr-only">Search...</label>
+							            <div class="input-group" >
+							               <input type="text" id="company_search_filter" class="form-control" placeholder="Search..."/>
+							               <div class="input-group-btn  position-relative">
+							                  <button type="button" class="btn btn-primary company_ftr_search_btn" aria-controls="company_tree_view_table"><i class="fa fa-search"></i></button>
+							                  <button type="button" class="btn btn-primary company_ftr_clear_btn" style="display:none;"><i class="fa fa-times"></i></button>
+							               </div>
+							            </div> -->
+						         </div>
+    						</div>
+                    	</div>
+                        <div class="col-md-12">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <table id="company_tree_view_table" class="table tableProfiles" style="position:relative;top:-35px;">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col"> Name </th>
+                                                <th scope="col"> Alias Name </th>
+                                                <!--<th scope="col"> Primary Contact</th>
+                                                <th scope="col"> Mobile </th>
+                                                <th scope="col"> Email</th>-->
+                                                <th scope="col"> Website </th>
+                                                <!-- <th ></th> -->
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="result" t-as="res">
+                                                <tr t-att-id="res[3]" class='company_profile_tree'>
+                                                    <td class="open_company_form_view">
+                                                        <t t-esc="res[0]" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="res[1]" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="res[2]" />
+                                                    </td>
+                                                    <!-- <td>
+                                                        <t t-esc="res[3]" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="res[4]" />
+                                                    </td>
+                                                    <td>
+                                                        <t t-esc="res[5]" />
+                                                    </td>
+                                                    <td><t t-esc="res[5]"/></td> -->
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name='company_profile_new_row'>
+        <tr t-att-cand_id="res[3]">
+            <td>
+                <t t-esc="res[0]" />
+            </td>
+            <td>
+                <t t-esc="res[1]" />
+            </td>
+            <td>
+                <t t-esc="res[2]" />
+            </td>
+             <!--<td>
+                <t t-esc="res[3]" />
+            </td>
+            <td>
+                <t t-esc="res[4]" />
+            </td>
+            <td>
+                <t t-esc="res[5]" />
+            </td>
+            <td t-att-cand_id="res[6]" style="color:#666699;cursor: pointer;text-align:center;" class="create_form"><img height="24" width="24" class="create_form_link" style="cursor:pointer;" title='Create Form' src="/employee_verification/static/src/img/add.png" /></td> -->
+        </tr>
+    </t>
+    <t t-name="CompanyProfileForm">
+    	<script>
+    		$(document).ready(function() {
+			    $('.emp_verification_steps_multiple').select2();
+			});
+			var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+               var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                 return new bootstrap.Tooltip(tooltipTriggerEl)
+               });
+    	</script>
+        <style>
+        	.step_number{
+			    font-weight: 300;
+			    box-sizing: border-box;
+			    transform: translateY(-50%);
+			    position: absolute;
+			    top: 50%;
+			    left: 20px;
+			    text-align: center;
+			    background: #e0e0e0;
+			    border-radius: 50%;
+			    width: 30px;
+			    height: 30px;
+			    font-size: 24px;
+			    line-height: 30px;
+			    color: #3f51b5;
+			    background-color: #fff;
+			  }
+            .ext_panel_left {
+                background: #fff;
+                border-radius: 6px 0 0 6px;
+            }
+
+            .save_candidate,
+            .new_candidate_btn,
+            .back_candidate_btn {
+                display: block;
+                font-size: 14px;
+                color: #4e445a !important;
+                cursor: pointer;
+            }
+
+            #company_form_div #tab_header ul li.nav-item {
+                padding: 0 !important;
+            }
+            
+            #company_form_div #tab_header ul.nav-pills li a.nav-link {
+                padding: 15px;
+            }
+
+            #company_form_div #tab_header ul.nav-pills li a.nav-link.active {
+               background: var(--color-primary-drk) !important;
+               color: #ffffff !important;
+               border-radius: 0;
+            }
+
+            #tab_header {
+                background: #eee;
+            }
+
+            #tab_header li.nav-item .nav-link {
+                background: #eee !important;
+                color: #2d2d2d !important;
+            }
+            
+            #tab_header > ul > li{
+            	cursor:pointer !important;
+            }
+            #company_employer_table tr td:nth-child(1){text-transform:capitalize;}
+            #company_employer_table tr td:nth-child(2){text-transform:capitalize;}
+            
+            .res_company_logo{
+				position: absolute;
+			    top: 49px;
+			    right: 5px;
+			    width: 200px;
+			    height: 200px;
+			    padding: 0px;
+			    <!--background-color: skyblue;-->
+			}
+
+            .res_company_report_header_logo{
+				position: absolute;
+			    top: 49px;
+			    right: 5px;
+			    width: 200px;
+			    height: 200px;
+			    padding: 0px;
+			    <!--background-color: skyblue;-->
+			}
+
+            .company-right-content{
+				position: relative;
+			    width: calc( 100% - -27px);
+			    z-index: 10;
+			}
+			.iti__selected-flag{
+            	padding: 0px 6px 0px 8px !important;
+            }
+            .iti--allow-dropdown .iti__flag-container:hover .iti__selected-flag {
+			     background-color: inherit !important;
+			}
+			.iti__country-list{  <!--Dropdown Margin Width-->
+				margin-left:11px !important;
+			}
+			.secTitle{
+	           	display: block;
+			    font-size: 18px;
+			    font-weight: 600;
+			    padding-left: 0px;
+			    margin-bottom: 0px;
+			    opacity:0.65 !important;
+           }
+           #res_company_favicon > div > img{
+            	max-width: 100% !important;
+            	height: 90px !important;
+            }
+        </style>
+        <div class="site-content" style="padding-top: 60px;">
+            <button type="button" class="create_company_profile" style="float:right;display:none;height:0px !important" />
+            <div class="container-outer">
+                <div class="inner-content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <div id='company_form_div' class="container-fluid" style="overflow:hidden;"> <!--overflow:auto-->
+                                        <div style="background-color:white;">
+                                            <div class="panel-heading mb-0 pt-1" style="width: 100%;margin:0;">
+                                                <div class="col-lg-12 d-flex p-0 py-2">
+                                                    <div class="col-sm-6 req_btn">
+                                                        <button class="save_profile_button" id="action_save_company_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Save</button>
+                                                        <button type="button" class="duplicate_admin_data_company_profile_form" style="float:right;display:none;height:0px !important" />
+                                                        <!-- <button class="delete_company_profile_button" id="delete_company_profile_form" style="padding:6px 17px !important ;float:right;color:white;display:none;height:0px !important;">Delete</button> -->
+                                                        <button class="back_company_tree" id="company_form_back" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="tab-content company-right-content">
+					                            <div class="secHeader">
+					                                <span class="secTitle">
+					                                    <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='personal_details_label_id'>Organization Details</label></h4></strong>
+					                                </span>
+					                            </div>
+					                        	<div class="secContent">
+		                                			<div class="row secBasicInfo" style="margin-bottom:0.5rem !important;">
+					                                    <div class="res_company_logo">
+															<img class="img-responsive company_demo_logo" border="1" alt="Company Logo" name="Company Logo Image" style="max-width: 100% !important;max-height: 200px !important;" src="hr_xploria/static/src/img/company_placeholder.png"/>
+															<input class="form-control mt-2 fil-pp company_img_file" id="company_logo" type="file" accept="image/*" t-att-value="data['image_name'] || '' " style="top: 200px !important;position: absolute;display: none;"/>
+															<label id="nonemptyCompanyImageDataLabel" class="custom-file-label image-file-label" for="company_logo" style="cursor:pointer;text-overflow: ellipsis;overflow: hidden;padding: 7px 80px 0px 8px;margin-top: 206px;width: 200px !important;height:40px !important;position: absolute !important;margin-left: auto !important;margin-right: auto !important;left: auto !important;right: 0px !important;">No File Chosen</label>
+															<span class="upload_company_logo_warning" style="font-size:0.7rem;top: 250px !important;position: absolute;margin-left: auto !important;margin-right: auto !important;left: auto !important;right: 12%;left:0px !important;">*File size should not exceed <t t-esc="Math.floor(session.max_file_upload_size/1000)"/> KB</span>
+															<span class="upload_company_filetype_warning" style="font-size:0.7rem;top: 265px !important;position: absolute;margin-left: auto !important;margin-right: auto !important;left: auto !important;right: 12%;left:0px !important;">*Supported formats (.jpg,.png,.jpeg)</span>
+														</div>
+					                                    <div class="col-sm-4 mb-4" id='res_company_div_name'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="company_name" minlength="3" class="form-control" placeholder="Name" autocomplete="off" t-att-value="data['name'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)" pattern="^[a-zA-Z ][a-zA-Z0-9-. ]*$" title="Invalid Company Name"/>
+		                                                        <label for="company_name" id='res_company_label_name'>Name</label>
+					                                        </div>
+					                                    </div>
+					                                    <div class="col-sm-4 mb-4" id='res_company_div_name'>
+					                                        <div class="form-floating">
+					                                            <input type="text" class="form-control" id="company_alias_name" minlength="3" maxlength="5" placeholder="Alias Name" autocomplete="off" t-att-value="data['alias_name'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)" pattern="^[a-zA-Z ][a-zA-Z0-9-. ]*$" title="Invalid Company Alias Name" onkeyup="return allCaps(event);"/>
+			                                                        <label for="company_alias_name" id='res_company_label_alias_name'>Alias Name</label>
+					                                        </div>
+					                                    </div>
+					                                    <!--<div class="col-sm-4 mb-4" id='res_company_div_sla_days'>
+					                                        <div class="form-floating">
+					                                            <input type="text" class="form-control" id="company_sla_days" placeholder="SLA Days" autocomplete="off" t-att-value="data['sla_days'] || '0' " onkeypress='return isNumericKey(event);'/>
+		                                                        <label for="company_sla_days" id='res_company_label_sla_days'>SLA Days</label>
+					                                        </div>
+					                                    </div>-->
+					                                    <div class="col-sm-4 mb-4" id='res_company_div_pan_number'>
+	                                                       <div class="form-floating">
+	                                                           <input type="text" class="form-control" id="company_pan" placeholder="PAN Number" autocomplete="off" t-att-value="data['pan_number'] || '' " onkeyup="return allCaps(event);" onblur="allCaps(event)" style="text-transform:uppercase;" maxlength="10" />
+	                                                           <label for="company_pan" id='res_company_label_pan_number'>PAN Number</label>
+	                                                       </div>
+	                                                   </div>
+	                                                   <div class="col-sm-4 mb-4" id='res_company_div_gst_number'>
+	                                                       <div class="form-floating">
+	                                                           <input type="text" class="form-control" id="company_gst" placeholder="GST Number" maxlength="15" autocomplete="off" t-att-value="data['gst_number'] || '' " onblur="allCaps(event)" style="text-transform:uppercase;"/>
+	                                                           <label for="company_gst" id='res_company_label_gst_number'>GST Number</label>
+	                                                       </div>
+	                                                   </div>
+	                                                   <div class="col-sm-4 mb-4" id='res_company_div_website'>
+	                                                        <div class="form-floating">
+	                                                            <input type="text" class="form-control" id="company_website" placeholder="Website" autocomplete="off" t-att-value="data['website'] || '' " />
+	                                                            <label for="company_website" id='res_company_label_website'>Website</label>
+	                                                        </div>
+	                                                    </div>
+                                                        <div class="col-sm-4 mb-4" id='res_company_div_currency_id'>
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search" id="company_currency_id">
+                                                                    <t t-if="data['currency_id']">
+                                                                        <t t-if="data['currency_id'][0]">
+                                                                            <option t-att-value="data['currency_id'][0]" selected="selected">
+                                                                                <t t-esc="data['currency_id'][1]" />
+                                                                            </option>
+                                                                        </t>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="company_invoice_pricing_details" id='res_company_label_currency_id'>Currency</label>
+                                                            </div>
+                                                        </div>
+	                                                    <div class="col-sm-4 mb-4" id='res_company_div_email'>
+                                                            <div class="form-floating">
+                                                                <input type="text" class="form-control" id="company_email" placeholder="Email" autocomplete="off" t-att-value="data['email'] || '' " />
+                                                                <label for="company_email" id='res_company_label_email'>Email</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4" id='res_company_div_phone'>
+                                                            <div class="form-floating">
+                                                                <input type="text" class="form-control" id="company_phone" placeholder="Phone" autocomplete="off" t-att-value="data['phone'] || '' " />
+                                                                <label for="company_phone" id='res_company_label_phone'>Phone</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-4 mb-4">
+                                                        </div>
+		                                			</div>
+	                                			</div>
+	                                		<div class="secHeader">
+				                                <span class="secTitle">
+				                                    <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;"><label id='personal_details_label_id'>Address Details</label></h4></strong>
+				                                </span>
+				                            </div>
+				                            <div class="secContent">
+				                                <div class="row secBasicInfo" style="margin-bottom:0.5rem !important;">
+				                                	<div class="col-sm-4 mb-4" id='address_div_street'>
+                                                        <div class="form-floating">
+                                                            <input type="text" class="form-control corrs_addr" id="company_street" placeholder="Line 1" autocomplete="off" t-att-value="data['street'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)"/>
+	                                                            <label for="company_street" id='res_company_label_street'>Line 1</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-4 mb-4" id='address_div_street2'>
+                                                        <div class="form-floating">
+                                                            <input type="text" class="form-control corrs_addr" id="company_street2" placeholder="Line 2" autocomplete="off" t-att-value="data['street2'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)"/>
+	                                                        <label for="company_street2" id='res_company_label_street2'>Line 2</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-4 mb-4" id='res_company_div_city'>
+                                                    	<div class="form-floating">
+                                                            <input type="text" class="form-control corrs_addr" maxlength="6" id="company_zip" placeholder="Zipcode" autocomplete="off" t-att-value="data['zip'] || '' " onkeypress='return isNumericKey(event);' />
+                                                            <label for="company_zip" id='res_company_label_zip'>Zipcode</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-4 mb-4" id='res_company_div_state_id'>
+                                                        <div class="form-floating">
+                                                            <input type="text" class="form-control corrs_addr" id="company_city" placeholder="Street" autocomplete="off" t-att-value="data['city'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)" onkeypress="return isCharacterNumericKey(event);"/>
+                                                            <label for="company_city" id='res_company_label_city'>City</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-4 mb-4" id='res_company_div_zip'>
+                                                        <div class="form-floating">
+                                                            <select class="form-select select-search" id="corres_addr_state">
+                                                                <t t-if="data['state_id']">
+                                                                    <t t-if="data['state_id'][0]">
+                                                                        <option t-att-value="data['state_id'][0]" selected="selected">
+                                                                            <t t-esc="data['state_id'][1]" />
+                                                                        </option>
+                                                                    </t>
+                                                                </t>
+                                                            </select>
+                                                            <label for="corres_addr_state" id='res_company_label_state_id'>State</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-4 mb-4" id='res_company_div_country_id'>
+                                                        <div class="form-floating">
+                                                            <select class="form-select select-search" id="corres_addr_country">
+                                                                <t t-if="data['country_id']">
+                                                                    <t t-if="data['country_id'][0]">
+                                                                        <option t-att-value="data['country_id'][0]" selected="selected">
+                                                                            <t t-esc="data['country_id'][1]" />
+                                                                        </option>
+                                                                    </t>
+                                                                </t>
+                                                            </select>
+                                                            <label for="corres_addr_country" id='res_company_label_country_id'>Country</label>
+                                                        </div>
+                                                    </div>
+			            						</div>
+			        						</div>
+        								</div>
+                                            <!--<div class="row">
+                                            	<div class="col-sm-10">
+	                                            	<div class="row">
+		                                                <div class="col-sm-12 mb-2" id='res_company_div_name'>
+		                                                    <div class="form-floating">
+		                                                        <input type="text" id="company_name" class="form-control" placeholder="Name" autocomplete="off" t-att-value="data['name'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)" pattern="^[a-zA-Z ][a-zA-Z0-9-. ]*$" title="Invalid Company Name"/>
+		                                                        <label for="company_name" id='res_company_label_name'>Name</label>
+		                                                    </div>
+		                                                </div>
+		                                                <div class="col-sm-12 mb-2" id='res_company_div_name'>
+		                                                    <div class="form-floating">
+		                                                        <input type="text" class="form-control" id="company_alias_name" maxlength="6" placeholder="Alias Name" autocomplete="off" t-att-value="data['alias_name'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)" pattern="^[a-zA-Z ][a-zA-Z0-9-. ]*$" title="Invalid Company Alias Name"/>
+		                                                        <label for="company_alias_name" id='res_company_label_alias_name'>Alias Name</label>
+		                                                    </div>
+		                                                </div>
+		                                            </div>
+                                            	</div>
+                                            	<div class="col-sm-2 p-0" id='res_company_logo'>
+                                            		<div class="o_field_image o_field_widget oe_avatar" aria-atomic="true" name="logo" data-bs-original-title="" title="" style="padding-left:20px;">
+                                            			<img class="img-responsive company_demo_logo" alt="company logo" src="employment_verification/static/src/img/placeholder.png" border="1" name="logo"/>
+        												<div class="o_form_image_controls">
+												             <button class="fa fa-pencil fa-lg float-left edit_company_logo" title="Edit" aria-label="Edit" style=""></button>
+												             <button class="fa fa-trash-o fa-lg float-right clear_logo_button" title="Clear" aria-label="Clear" style=""></button>
+															 <span class="o_form_binary_progress" style="display: none;">Uploading...</span>
+												    	</div>
+													</div>
+													<p class="upload_company_logo_warning" style="font-size:0.6rem;margin-bottom:0px;">*File size should not exceed 300 KB</p>
+													<p class="upload_company_filetype_warning text-danger" style="display:none;font-size:0.6rem;">*Upload valid File (.jpg,.pdf,.png,.jpeg) supported formats</p>
+													<input class="form-control mt-2 fil-pp company_img_file" style="display:none" id="company_logo" type="file" accept="image/*" value=""/>
+                                            	</div>
+                                            </div>-->
+                                            <!--<div class="row">
+                                                <div class="form-group col-md-6" id='address_div_id'>
+                                                    <div class="col-lg-12 py-1" style="padding-bottom: 7px !important;padding-left:0px !important;">
+                                                        <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;">
+                                                            <label id='address_label_id'>Address</label>
+                                                        </h4></strong>
+                                                    </div>
+                                                    <div class="row">
+	                                                    <div class="col-sm-12 mb-2" id='res_company_div_street'>
+	                                                        <div class="form-floating">
+	                                                            <input type="text" class="form-control corrs_addr" id="company_street" placeholder="Line 1" autocomplete="off" t-att-value="data['street'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)"/>
+	                                                            <label for="company_street" id='res_company_label_street'>Line 1</label>
+	                                                        </div>
+	                                                    </div>
+                                                    </div>
+                                                    <div class="row">
+	                                                    <div class="col-sm-12 mb-2" id='res_company_div_street2'>
+	                                                        <div class="form-floating">
+	                                                            <input type="text" class="form-control corrs_addr" id="company_street2" placeholder="Line 2" autocomplete="off" t-att-value="data['street2'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)"/>
+	                                                            <label for="company_street2" id='res_company_label_street2'>Line 2</label>
+	                                                        </div>
+	                                                    </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-6 mb-2" id='res_company_div_city'>
+                                                        	<div class="form-floating">
+                                                                <input type="text" class="form-control corrs_addr" maxlength="6" id="company_zip" placeholder="Zipcode" autocomplete="off" t-att-value="data['zip'] || '' " onkeypress='return isNumericKey(event);' />
+                                                                <label for="company_zip" id='res_company_label_zip'>Zipcode</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6 mb-2" id='res_company_div_state_id'>
+                                                            <div class="form-floating">
+                                                                <input type="text" class="form-control corrs_addr" id="company_city" placeholder="Street" autocomplete="off" t-att-value="data['city'] || '' " style="text-transform:capitalize;" onblur="capitalizeFunction(event)" onkeypress="return isCharacterNumericKey(event);"/>
+                                                                <label for="company_city" id='res_company_label_city'>City</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-sm-6 mb-4" id='res_company_div_country_id'>
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search" id="corres_addr_country">
+                                                                    <t t-if="data['country_id']">
+                                                                        <t t-if="data['country_id'][0]">
+                                                                            <option t-att-value="data['country_id'][0]" selected="selected">
+                                                                                <t t-esc="data['country_id'][1]" />
+                                                                            </option>
+                                                                        </t>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="corres_addr_country" id='res_company_label_country_id'>Country</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-6 mb-4" id='res_company_div_zip'>
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search" id="corres_addr_state">
+                                                                    <t t-if="data['state_id']">
+                                                                        <t t-if="data['state_id'][0]">
+                                                                            <option t-att-value="data['state_id'][0]" selected="selected">
+                                                                                <t t-esc="data['state_id'][1]" />
+                                                                            </option>
+                                                                        </t>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="corres_addr_state" id='res_company_label_state_id'>State</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>-->
+                                                <!--<div class="form-group col-md-6">
+                                                    <div class="col-lg-12 py-1" style="padding-bottom: 7px !important;padding-left:0px !important;">
+                                                        <strong><h4 class="title_style mb-0 py-1 pt-2" style="color: #4c4c4c !important;">
+                                                            <label id='details_label_id'>Details</label>
+                                                        </h4></strong>
+                                                    </div>
+	                                                <div class="row">
+	                                                    <div class="col-sm-12 mb-2" id='res_company_div_website'>
+	                                                        <div class="form-floating">
+	                                                            <input type="text" class="form-control" id="company_website" placeholder="Website" autocomplete="off" t-att-value="data['website'] || '' " />
+	                                                            <label for="company_website" id='res_company_label_website'>Website</label>
+	                                                        </div>
+	                                                    </div>
+	                                                    <div class="col-sm-12 mb-2" id='res_company_div_sla_days'>
+	                                                        <div class="form-floating">
+	                                                            <input type="text" class="form-control" id="company_sla_days" placeholder="SLA Days" autocomplete="off" t-att-value="data['sla_days'] || '0' " onkeypress='return isNumericKey(event);'/>
+	                                                            <label for="company_sla_days" id='res_company_label_sla_days'>SLA Days</label>
+	                                                        </div>
+                                                       </div>
+                                                       <div class="col-sm-12 mb-2" id='res_company_div_pan_number'>
+                                                           <div class="form-floating">
+                                                               <input type="text" class="form-control" id="company_pan" placeholder="PAN Number" autocomplete="off" t-att-value="data['pan_number'] || '' " onkeyup="allCaps(event)" style="text-transform:uppercase;" maxlength="10" />
+                                                               <label for="company_pan" id='res_company_label_pan_number'>PAN Number</label>
+                                                           </div>
+                                                       </div>
+                                                       <div class="col-sm-12 mb-4" id='res_company_div_gst_number'>
+                                                           <div class="form-floating">
+                                                               <input type="text" class="form-control" id="company_gst" placeholder="GST Number" maxlength="15" autocomplete="off" t-att-value="data['gst_number'] || '' " onkeyup="allCaps(event)" style="text-transform:uppercase;"/>
+                                                               <label for="company_gst" id='res_company_label_gst_number'>GST Number</label>
+                                                           </div>
+                                                       </div>
+                                                    </div>
+                                                </div>
+                                            </div>-->
+                                            <!--<t t-call="tabDivCustomFields"></t>-->
+                                            <div class="panel-heading header-float-navbar row" id="tab_header">
+                                                <ul class="nav nav-pills">
+                                                	<!-- <li class="nav-item ">
+                                                        <a class="nav-link active show" id="is_active" data-target="#employer_details" data-toggle="tab">Employer Details</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" data-target="#kyc_details" data-toggle="tab">KYC Details</a>
+                                                    </li> -->
+                                                    <t t-if='company_sequence_details and company_sequence_details.length'>
+	                                                    <li class="nav-item">
+	                                                        <a class="nav-link active show active" data-target="#configuration_details" data-toggle="tab">Configuration</a>
+	                                                    </li>
+                                                    </t>
+                                                    <li class="nav-item">
+                                                        <a t-att-class="company_sequence_details and company_sequence_details.length ? 'nav-link' : 'nav-link show active'" data-target="#user_interface_details" data-toggle="tab">UI Details</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" data-target="#report_information" data-toggle="tab">Report Details</a>
+                                                    </li>
+                                                    <!--<li class="nav-item">
+                                                        <a class="nav-link" data-target="#employee_tabs_config_details" data-toggle="tab">Tabs Configuration</a>
+                                                    </li>-->
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" data-target="#bank_information" data-toggle="tab">Bank Details</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" data-target="#internal_notes" data-toggle="tab">Internal Notes</a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="row mr-0 pt-2" style="position: relative;">
+                                                <div class="container-fluid pr-0">
+                                                    <div class="tab-content">
+                                                        <div class="tab-pane header_tab_pane" id="report_information" style="min-height: 340px;">
+                                                            <div class="row">
+                                                                <div class="res_company_report_header_logo">
+                                                                    <img class="img-responsive company_report_header_logo" border="1" alt="Report Header Logo" name="Report Logo Image" style="max-width: 100% !important;max-height: 200px !important;" src="hr_xploria/static/src/img/company_placeholder.png"/>
+                                                                    <input class="form-control mt-2 fil-pp company_report_img_file" id="company_report_logo" type="file" accept="image/*" t-att-value="data['image_name'] || '' " style="top: 200px !important;position: absolute;display: none;"/>
+                                                                    <label id="nonemptyCompanyReportImageDataLabel" class="custom-file-label image-file-label" for="company_report_logo" style="cursor:pointer;text-overflow: ellipsis;overflow: hidden;padding: 7px 80px 0px 8px;margin-top: 206px;width: 200px !important;height:40px !important;position: absolute !important;margin-left: auto !important;margin-right: auto !important;left: auto !important;right: 0px !important;">No File Chosen</label>
+                                                                    <span class="upload_company_report_logo_warning" style="font-size:0.7rem;top: 250px !important;position: absolute;margin-left: auto !important;margin-right: auto !important;left: auto !important;right: 12%;left:0px !important;">*File size should not exceed <t t-esc="Math.floor(session.max_file_upload_size/1000)"/> KB</span>
+                                                                    <span class="upload_company_report_filetype_warning" style="font-size:0.7rem;top: 265px !important;position: absolute;margin-left: auto !important;margin-right: auto !important;left: auto !important;right: 12%;left:0px !important;">*Supported formats (.jpg,.png,.jpeg)</span>
+                                                                </div>
+                                                                <div class="col-sm-6 mb-4" id='res_company_div_report_header_color'>
+                                                                    <div class="form-floating">
+                                                                        <input type="color" class="form-control" id="company_report_header_color" placeholder="Report Header Color" autocomplete="off" t-att-value="data['report_header_color'] || '' " />
+                                                                        <label for="company_report_header_color" id='res_company_label_report_header_color'>Report Header Color</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="tab-pane header_tab_pane" id="bank_information">
+                                                            <div class="row">
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" maxlength="11" id="res_company_ifsc_code" placeholder="IFSC Code" t-att-value="data['ifsc_code'] || '' " onkeyup="allCaps(event)" onkeypress="return isCharacterNumericKey(event);" ondrop="return false;"/>
+                                                                        <label>IFSC Code</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_company_bank_name" placeholder="Bank Name" disabled="true" t-att-value="data['bank_name'] || '' "  />
+                                                                        <label>Bank Name</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_company_branch_name" placeholder="Branch Name" disabled="true" t-att-value="data['branch_name'] || '' "/> <!--  rel="popover" data-trigger="hover"  -->
+                                                                        <label>Branch Name</label>
+                                                                        <a class="form-icon" id="res_company_branch_name_tooltip" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="left" t-att-data-bs-title="data['branch_address'] || ' ' " t-att-title="data['branch_address'] || ' ' "><i class="evi-info-circle"></i></a>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" minlength="12" maxlength="16" id="res_company_bank_account_name" placeholder="Account Number" t-att-value="data['bank_account_number'] || '' " onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);" ondrop="return false;"/>
+                                                                        <label>Enter Account Number</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" minlength="3" id="res_company_name_as_per_bank_records" placeholder="Name (As Per Bank Records)" t-att-value="data['name_as_per_bank_records'] || '' " style="text-transform:uppercase;" bank_name="true" onblur="capitalizeFunction(event)" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);" onpaste="return isCharacterPaste(event);" ondrop="return false;"/>
+                                                                        <label>Name (as per Bank Records)</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <!--<div class="form-floating">
+                                                                        <select class="form-select bank_details_input_data" id="res_company_bank_account_type" aria-label="Floating label select example">
+                                                                            <option value = '' selected="true">Select one</option>
+                                                                            <t t-if="data['bank_account_type']=='Salary Account'">
+                                                                                <option value="Salary Account" selected="selected">Salary Account</option>
+                                                                            </t>
+                                                                            <t t-else="">
+                                                                                <option value="Salary Account">Salary Account</option>
+                                                                            </t>
+                                                                            <t t-if="data['bank_account_type']=='Current Account'">
+                                                                                <option value="Current Account" selected="selected">Current Account</option>
+                                                                            </t>
+                                                                            <t t-else="">
+                                                                                <option value="Current Account">Current Account</option>
+                                                                            </t>
+                                                                        </select>
+                                                                        <label>Account Type</label>
+                                                                    </div>-->
+                                                                </div>
+                                                                <div class="col-sm-8 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_company_bank_address" placeholder="Address" t-att-value="data['branch_address'] || '' " style="text-transform:uppercase;" />
+                                                                        <label>Address</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control bank_details_input_data" id="res_company_branch_city" placeholder="City" t-att-value="data['branch_city'] || '' " style="text-transform:uppercase;" />
+                                                                        <label>City</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4" id="res_company_bank_state_div">
+                                                                    <div class="form-floating">
+                                                                        <select class="form-select select-search bank_details_input_data" id="res_company_bank_state">
+                                                                            <t t-if="data['branch_state']">
+                                                                                <option t-att-value="data['branch_state']" selected="selected">
+                                                                                    <t t-esc="data['branch_state']"/>
+                                                                                </option>
+                                                                            </t>
+                                                                        </select>
+                                                                        <label for="res_company_bank_state" id='res_company_label_bank_state'>State</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4" id="res_company_bank_country_div">
+                                                                    <div class="form-floating">
+                                                                        <select class="form-select select-search bank_details_input_data" id="res_company_bank_country">
+                                                                            <t t-if="data['branch_country']">
+                                                                                <option t-att-value="data['branch_country']" selected="selected">
+                                                                                    <t t-esc="data['branch_country']"/>
+                                                                                </option>
+                                                                            </t>
+                                                                        </select>
+                                                                        <label for="res_company_bank_country" id='res_company_label_bank_country'>Country</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-4 mb-4">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" maxlength="6" class="form-control bank_details_input_data" id="res_company_bank_zipcode" placeholder="Zipcode" t-att-value="data['branch_zipcode'] || '' " style="text-transform:uppercase;"  onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);"/>
+                                                                        <label>Zipcode</label>
+                                                                    </div>
+                                                                </div>
+                                                             </div>
+                                                        </div>
+                                                        <div class="tab-pane header_tab_pane" id="internal_notes">
+                                                            <div class="form-group col-md-12 d-flex internal_notes_editor_div">
+                                                                <div class="pr-0 pl-0 col-md-12" id="res_company_div_internal_notes">
+                                                                    <label for="internal_notes_editor" id="res_company_label_internal_notes">Internal Notes</label>
+                                                                    <textarea class="o_field_text o_field_widget o_input" id="internal_notes_editor" type="text" style="height: 70px; resize: none;" ><t t-raw="data['internal_notes'] || '' "/></textarea>
+                                                                    <script>
+                                                                        CKEDITOR.replace('internal_notes_editor');
+                                                                    </script>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="tab-pane header_tab_pane" id="kyc_details">
+                                                            <div class="row">
+                                                                <div class="col-sm-6 mb-4" id='res_company_div_pan_number'>
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control" id="company_pan" placeholder="PAN Number" autocomplete="off" t-att-value="data['pan_number'] || '' " maxlength="10"/>
+                                                                        <label for="company_pan" id='res_company_label_pan_number'>PAN Number</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6 mb-4" id='res_company_div_gst_number'>
+                                                                    <div class="form-floating">
+                                                                        <input type="text" class="form-control" id="company_gst" maxlength="15" placeholder="GST Number" autocomplete="off" t-att-value="data['gst_number'] || '' " />
+                                                                        <label for="company_gst" id='res_company_label_gst_number'>GST Number</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div t-att-class="company_sequence_details and company_sequence_details.length ? 'tab-pane header_tab_pane':'tab-pane header_tab_pane active'" id="user_interface_details">
+                                                        	<div class="row">
+			                                                    <div class="col-sm-12 mb-4" id='res_company_div_date_format'>
+			                                                        <div class="form-floating">
+			                                                            <select class="form-select company_date_format_select" id="company_date_format">
+			                                                                <t t-foreach="company_date_formats" t-as="company_date_format">
+		                                                            			<t t-if="company_date_format.id == data['date_format']">
+		                                                            				<option t-att-value="company_date_format['id']" selected="selected"><t t-esc="company_date_format['value']"/></option>
+		                                                            			</t>
+		                                                            			<t t-else="">
+		                                                            				<option t-att-value="company_date_format['id']"><t t-esc="company_date_format['value']"/></option>
+		                                                            			</t>
+						                                            		</t>
+			                                                            </select>
+			                                                            <label for="company_date_format" id='res_company_label_date_format'>Date Format</label>
+			                                                        </div>
+			                                                    </div>
+		                                                    </div>
+		                                                    <div class="row">
+		                                                    	<div class="col-sm-6 mb-4" id='res_company_div_primary_color'>
+			                                                            <div class="form-floating">
+			                                                                <input type="color" class="form-control" id="company_primary_color" placeholder="Primary Color" autocomplete="off" t-att-value="data['primary_color'] || '' " />
+			                                                                <label for="company_primary_color" id='res_company_label_primary_color'>Primary Color</label>
+			                                                            </div>
+			                                                        </div>
+			                                                        <div class="col-sm-6 mb-4" id='res_company_div_secondary_color'>
+			                                                            <div class="form-floating">
+			                                                                <input type="color" class="form-control" id="company_secondary_color" placeholder="Secondary Color" autocomplete="off" t-att-value="data['secondary_color'] || '' " />
+			                                                                <label for="company_secondary_color" id='res_company_label_secondary_color'>Secondary Color</label>
+			                                                            </div>
+			                                                     </div>
+		                                                    </div>
+		                                                    <div class="row">
+		                                                    	<div class="col-md-12">
+		                                                    		<span class="secTitle">Favicon</span>
+						                                        </div>
+                                                        	</div>
+		                                                    <div class="row mb-5">
+		                                                    	<!--<div class="col-md-6 companyFavIconDiv pl-0">
+                                                        			<div class="row mt-2 ml-0">
+						                                                <div class="form-group">
+														                    <label for="companyFavIcon" id="companyFaviconLabel">Drag and Drop File Here <span style="position: relative;">(.pdf,.jpg,.jpeg,.png)</span> </label>
+														                    <p class="companyFavIcon_warning" style="font-size:0.7rem;margin-top:3px;margin-bottom:-3px;">*File size should not exceed <t t-esc="session.max_file_upload_size ? Math.floor(session.max_file_upload_size/1000) : 300"/> KB and supported formats (.jpg,.jpeg,.png,.pdf)</p>
+														                    <input class="form-control companyFavIconClass" type="file" id="companyFavIcon" accept="image/*,application/pdf" style="display:none;"/>
+														                </div>
+						                                            </div>
+						                                            <div class="companyFavIconDocRows ml-3" style="display:none;">
+							                                            <ul class="list-attachments companyFavIconDocRowsUl row" style="display:flex;">
+							                                            </ul>
+							                                        </div>
+							                                        <t t-if="data['favicon_file_details']">
+							                                        	<ul>
+							                                        	<t t-call="separateViewFavicon">
+								                                            <t t-set="res" t-value="data['favicon_file_details']"/>
+								                                            <t t-set="isDelVis" t-value="true"/>
+								                                        </t>
+							                                        	</ul>
+							                                        </t>
+						                                        </div>-->
+						                                        <div class="col-md-1 mb-2 p-0 ml-3" id='res_company_favicon'>
+				                                            		<div class="o_field_image o_field_widget oe_avatar" aria-atomic="true" name="logo" data-bs-original-title="" title="">
+				                                            			<img class="img-responsive company_favicon_img" alt="Binary file" src="/web/static/src/img/favicon.ico" border="1" name="logo"/>
+				        												<div class="o_form_image_controls">
+																             <button class="fa fa-pencil fa-lg float-left edit_company_favicon" title="Edit" aria-label="Edit" style=""></button>
+																             <button class="fa fa-trash-o fa-lg float-right clear_company_favicon_button" title="Clear" aria-label="Clear" style=""></button>
+																    	</div>
+																	</div>
+																	<input class="form-control mt-2 fil-pp company_img_file" style="display:none" id="company_favicon_img" type="file" accept="image/*" value=""/>
+				                                            	</div>
+				                                            	<div class="col-md-11">
+				                                            	</div>
+				                                            	<div class="col-md-12 ml-3">
+				                                            		<span class="upload_company_favicon_warning" style="font-size:0.7rem;top: 0px !important;position: absolute;margin-left: auto !important;margin-right: auto !important;left: auto !important;right: 12%;left:0px !important;">*File size should not exceed <t t-esc="Math.floor(session.max_file_upload_size/1000)"/> KB <br/>*Supported formats (.jpg,.png,.jpeg,.ico)</span>
+																</div>
+        													</div>
+                                                        </div>
+                                                        <t t-if='company_sequence_details and company_sequence_details.length'>
+                                                        <div class="tab-pane header_tab_pane active" id="configuration_details">
+                                                        	<div class="row">
+			                                                    <div class="col-sm-3 mb-4" id='res_company_div_sequence_prefix'>
+			                                                    	<div class="form-floating">
+		                                                                <input type="text" class="form-control" id="company_sequence_prefix" placeholder="Sequence Prefix" autocomplete="off" t-att-value="company_sequence_details[0]['prefix'] || '' " />
+		                                                                <label for="company_sequence_prefix" id='company_sequence_prefix_label'>Prefix</label>
+		                                                            </div>
+													            </div>
+													            <div class="col-sm-3 mb-4" id='res_company_div_sequence_number_next'>
+			                                                    	<div class="form-floating">
+		                                                                <input type="text" class="form-control" id="company_sequence_number_next" placeholder="Sequence Number Next" autocomplete="off" t-att-value="company_sequence_details[0]['number_next_actual'] || '' " onkeypress='return isNumericKey(event);'/>
+		                                                                <label for="company_sequence_number_next" id='company_sequence_number_next_label'>Number Next</label>
+		                                                            </div>
+													            </div>
+													            <div class="col-sm-3 mb-4" id='res_company_div_sequence_number_increment'>
+			                                                    	<div class="form-floating">
+		                                                                <input type="text" class="form-control" id="company_sequence_number_increment" placeholder="Sequence Number Increment" autocomplete="off" t-att-value="company_sequence_details[0]['number_increment'] || '' " onkeypress='return isNumericKey(event);'/>
+		                                                                <label for="company_sequence_number_increment" id='company_sequence_number_increment_label'>Number Increment</label>
+		                                                            </div>
+													            </div>
+													            <div class="col-sm-3 mb-4" id='res_company_div_sequence_padding'>
+			                                                    	<div class="form-floating">
+		                                                                <input type="text" class="form-control" id="company_sequence_padding" placeholder="Sequence Padding" autocomplete="off" t-att-value="company_sequence_details[0]['padding'] || '' " onkeypress='return isNumericKey(event);' />
+		                                                                <label for="company_sequence_padding" id='company_sequence_padding_label'>Padding</label>
+		                                                            </div>
+													            </div>
+													        </div>
+        												</div>
+                                                        </t>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <t t-call="companyFormModals"/>
+    </t>
+    <t t-name="res_employee_tabs_select">
+    	<div> <!--  class="form-floating" -->
+	    	<select class="form-select res_employee_tabs_select" id="res_employee_tabs_select" style="width:60%;">
+	    		<option value='0' selected="selected">Select</option>
+	            <t t-if="data">
+	                <t t-foreach ="data"  t-as="template">
+	                	<t t-if="template.id == selected_id">
+		                    <option t-att-value="template.id" t-att-data_label="template.label"
+		                     selected="selected"
+		                     t-att-data_sub_label="template.sub_label">
+		                        <t t-esc="template.name"/>
+		                    </option>
+	                    </t>
+	                    <t t-else="">
+	                    	<option t-att-value="template.id" t-att-data_label="template.label"
+		                     t-att-data_sub_label="template.sub_label">
+		                        <t t-esc="template.name"/>
+		                    </option>
+	                    </t>
+	                </t>
+	            </t>
+	    	</select>
+	    	<!-- <label for="res_employee_tabs_select">Tabs</label> -->
+        </div>
+    </t>
+    <t t-name="CompanyTreeHeader">
+        <div class="page-title">
+            <script>
+                $(".create_company_profile_header").bind("click", (function() {
+                    $(".create_company_profile").click();
+                }));
+                $(".company_home_nav").bind("click", (function() {
+                    $(".o_menu_brand").click();
+                }));
+            </script>
+            <style>
+        		.company_home_nav a:hover{color: var(--color-primary-dft) !important;}
+        	</style>
+            <div class="container-outer">
+                <h2>Company</h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item active company_home_nav">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">Company</li>
+                </ol>
+                <ul class="list-links right">
+                    <li><a href="javascript:;" class="btn btn-outline-primary create_company_profile_header">Add Company</a></li>
+                </ul>
+            </div>
+        </div>
+    </t>
+    <t t-name="CompanyFormHeader">
+        <div class="page-title">
+            <script>
+                $(".company_breadcrumb_home").bind("click", (function() {
+                    $("#company_form_back").click();
+                }));
+                $(".save_company_profile_header").bind("click", (function() {
+                    $("#action_save_company_form").click();
+                }));
+                $(".duplicate_admin_data_company_profile_header").bind("click", (function() {
+                    $(".duplicate_admin_data_company_profile_form").click();
+                }));
+                $(".delete_company_profile_header").bind("click",(function(){
+                	$("#delete_company_profile_form").click();
+                }));
+            </script>
+            <style>
+        		.company_breadcrumb_home a:hover{color: var(--color-primary-dft) !important;}
+        	</style>
+            <div class="container-outer">
+                <h2>
+                    <a href="javascript:;" class="btn btn-outline-primary btn-sm company_breadcrumb_home">
+                        <i class="evi-arrow-left"></i>
+                    </a>
+                    <![CDATA[&nbsp;]]>
+                    <span class="company_breadcrumb_data">Company</span>
+                </h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item company_breadcrumb_home">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item ">Company</li>
+                </ol>
+                <ul class="list-links right">
+                    <!-- <li>
+                    	<a href="javascript:;" id="delete_company_profile" class="btn btn-outline-danger delete_company_profile_header" style="display:none;">Delete</a>
+                    </li> -->
+                    <li t-if="data['is_data_duplicated'] != true"><a href="javascript:;" class="btn btn-outline-primary duplicate_admin_data_company_profile_header">Duplicate Admin Data</a></li>
+                    <li>
+                    	<a href="javascript:;" class="btn btn-primary save_company_profile_header">Save</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </t>
+    
+    <t t-name="companyFormModals">
+    	<script>
+            $(document).ready(function() {
+                $('#modalViewDoc').on('shown.bs.modal', function() {
+                    const element = document.getElementById('panzoom')
+                    const panzoom = Panzoom(element, {
+                          // options here
+                    });
+                    const embedPDFElement = document.getElementById('embedPDF')
+                    console.log('embedPDFElement =',embedPDFElement)
+                    // enable mouse wheel
+                    const parent = element.parentElement
+                    parent.addEventListener('wheel', panzoom.zoomWithWheel);
+                });
+                $('#modalViewDoc').on('hidden.bs.modal', function() {
+                    const element = document.getElementById('panzoom')
+                    const panzoom = Panzoom(element, {
+                          // options here
+                    });
+                    panzoom.destroy();
+                });
+            });
+        </script>
+    	<div class="modal fade" id="modalViewDoc" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Uploaded Document</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:500px;text-align:center;">
+                        <embed class="embed_data_exp_doc"
+                            type="application/pdf"
+                            frameBorder="0"
+                            height="100%" width="100%" 
+                            ></embed>
+                            <div id="panzoom">
+                              <img class="embed_data_exp_img" style="max-height:100%; max-width:100%;"></img>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="CompanyDuplicateAdminTemplate">
+        <style>
+            .transfer-demo {
+                width: 640px;
+                height: 400px;
+                margin: 0 auto;
+            }
+        </style>
+        <div>
+            <div id="transfer1" class="transfer-demo"></div>
+            <div class="float-right mb-2">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary btn-sm save_duplicate_company_data">Save</button>
+            </div>
+        </div>
+    </t>
+
+</templates>

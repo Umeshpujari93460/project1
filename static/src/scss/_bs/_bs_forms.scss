@@ -1,0 +1,332 @@
+
+
+
+.form-floating {
+    
+    > .form-control,
+    > .form-select {
+        height: calc(3rem + 2px);
+        line-height: 1.25
+    }
+    
+    > .form-select[disabled] {
+        background-color: #eee;
+        cursor: default;
+    }
+    
+    > .form-control:focus~label,
+    > .form-control:not(:placeholder-shown)~label,
+    > .form-select~label {
+        font-weight: 600;
+        transform: scale(.85) translateY(-.8rem) translateX(.15rem)
+    }
+    
+    > .form-select {
+        padding-top: 1.4rem;
+        padding-bottom: .4rem
+    }
+    
+    > label { padding: 0.8rem .75rem; }
+    
+    .form-icon {
+        position: absolute;
+        top: 8px;
+        right: 4px;
+        padding: 4px 8px;
+        font-size: 20px;
+    }
+    
+    textarea.form-control {
+        min-height: auto;
+    }
+    
+}
+
+
+.theme-light {
+    .form-group-static {
+        position: relative;
+    
+        > .form-group-label {
+            display: block;
+            font-weight: 400;
+            margin-bottom: 2px;
+            font-size: 90%;
+            opacity: 0.7;
+        }
+    
+        > .form-group-value {
+            display: block;
+            font-weight: 500;        
+    
+            > a {
+                position: relative;
+                @include transition(all 0.2s ease-in-out);
+                
+                &.link::after {
+                    content: '\f1a3';
+                    display: inline-block;
+                    font: normal normal normal 14px/1 $font-icon;
+                    font-size: inherit;
+                    text-rendering: auto;
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
+                    margin-left: 4px;
+                    @include transition(all 0.2s ease-in-out);
+                }
+    
+                &:hover {
+    
+                    &::after {
+    
+                    }
+    
+                }
+    
+            }
+    
+            > img {
+                height: 12px;
+                width: auto;
+            }
+        }
+        
+        &.grey { background-color: rgba(0, 0, 0, 0.04); }
+    
+    }
+    
+    .form-control {
+        background-color: #fff;
+        border-color: $color-border-dft;
+        color: #212529;
+        border-radius: $border-radious-xs;
+        
+        &:focus {
+            color: $color-txt-lit-dft;
+            background-color: #FFFFFF;
+            border-color: var(--color-primary-dft);
+            box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+        }
+        
+        &:invalid,
+        &.is-invalid {
+            border-color: $color-danger-dft;
+            
+            &:focus {
+                border-color: $color-danger-dft;
+                box-shadow: 0 0 0 0.25rem rgba($color-danger-dft, 0.2);
+            }
+            
+        }
+        
+        
+        &.is-valid {
+            border-color: $color-success-dft;
+            
+            &:focus {
+                border-color: $color-success-dft;
+                box-shadow: 0 0 0 0.25rem rgba($color-success-dft, 0.2);
+            }
+            
+        }
+        
+        &:disabled,
+        &[readonly] {
+            background-color: #E9ECEF;
+            opacity: 1;
+        }
+        
+    }
+    
+    .form-select {
+        border-color: $color-border-dft;
+        background-color: #fff;
+        color: #212529;
+        border-radius: $border-radious-xs;
+        
+        &:focus {
+            color: $color-txt-lit-dft;
+            background-color: #FFFFFF;
+            border-color: var(--color-primary-dft);
+            box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+        }
+
+    }
+    
+    .form-check-input {
+        
+        &:checked {
+            background-color: var(--color-primary-dft);
+            border-color: var(--color-primary-dft);
+        }
+        
+        &[type=checkbox]:indeterminate {
+            background-color: var(--color-primary-dft);
+            border-color: var(--color-primary-dft);
+        }
+        
+        &:focus {
+            border-color: var(--color-primary-dft);
+            outline: 0;
+            box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+        }
+        
+    }
+    
+    .form-floating {
+
+        .form-icon { color: $color-txt-lit-dft; }
+
+    }
+    
+}
+
+
+.theme-dark {
+    
+    .form-group-static {
+        position: relative;
+    
+        > .form-group-label {
+            color:rgba(255, 255, 255, 0.8);
+            display: block;
+            font-weight: 400;
+            margin-bottom: 2px;
+            font-size: 90%;
+            opacity: 0.7;
+        }
+    
+        > .form-group-value {
+            color:rgba(255, 255, 255, 0.8);
+            display: block;
+            font-weight: 500;        
+    
+            > a {
+                position: relative;
+                @include transition(all 0.2s ease-in-out);
+                
+                &.link::after {
+                    content: '\f1a3';
+                    display: inline-block;
+                    font: normal normal normal 14px/1 $font-icon;
+                    font-size: inherit;
+                    text-rendering: auto;
+                    -webkit-font-smoothing: antialiased;
+                    -moz-osx-font-smoothing: grayscale;
+                    margin-left: 4px;
+                    @include transition(all 0.2s ease-in-out);
+                }
+    
+                &:hover {
+    
+                    &::after {
+    
+                    }
+    
+                }
+    
+            }
+    
+            > img {
+                height: 12px;
+                width: auto;
+            }
+        }
+        
+        &.grey { background-color: rgba(0, 0, 0, 0.04); }
+    
+    }
+    
+    .form-control {
+        color: rgba(#FFFFFF, 0.8);
+        background-color: #23272D;
+        border-color: #4f5052;
+        border-radius: $border-radious-xs;
+        
+        &:focus {
+            color: rgba(#FFFFFF, 0.8);
+            background-color: #23272D;
+            border-color: var(--color-primary-dft);
+            box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+        }
+        
+        &:invalid,
+        &.is-invalid {
+            border-color: $color-danger-dft;
+            
+            &:focus {
+                border-color: $color-danger-dft;
+                box-shadow: 0 0 0 0.25rem rgba($color-danger-dft, 0.2);
+            }
+            
+        }
+        
+        
+        &.is-valid {
+            border-color: $color-success-dft;
+            
+            &:focus {
+                border-color: $color-success-dft;
+                box-shadow: 0 0 0 0.25rem rgba($color-success-dft, 0.2);
+            }
+            
+        }
+        
+        &:disabled,
+        &[readonly] {
+            background-color: #393D42;
+            opacity: 1;
+        }
+        
+    }
+    
+    .form-select {
+        color: rgba(#FFFFFF, 0.8);
+        background-color: #23272D;
+        border-color: #4f5052;
+        border-radius: $border-radious-xs;
+        
+        &:focus {
+            color: rgba(#FFFFFF, 0.8);
+            background-color: #23272D;
+            border-color: var(--color-primary-dft);
+            box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+        }
+
+    }
+    
+    .form-check-input {
+        
+        &:checked {
+            background-color: var(--color-primary-dft);
+            border-color: var(--color-primary-dft);
+        }
+        
+        &[type=checkbox]:indeterminate {
+            background-color: var(--color-primary-dft);
+            border-color: var(--color-primary-dft);
+        }
+        
+        &:focus {
+            border-color: var(--color-primary-dft);
+            outline: 0;
+            box-shadow: 0 0 0 0.25rem rgba(var(--color-primary-dft), 0.2);
+        }
+        
+    }
+    
+    .form-floating {
+
+        .form-icon { color: $color-txt-drk-dft; }
+
+    }
+    
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+	<record model="ir.cron" id="ir_cron_fetch_employee_biometrics">
+	    <field name="name">Fetch Biometric Details</field>
+	    <field name="model_id" ref="model_res_company_employee_attendance_header"/>
+	    <field name="state">code</field>
+	    <field name="code">model.fetch_attendance_details()</field>
+	    <field name="interval_number">1</field>
+	    <field name="interval_type">days</field>
+	    <field name="numbercall">-1</field>
+	    <field name="doall" eval="False" />
+	</record>
+
+    <record model="ir.cron" id="ir_cron_deactivate_relieved_employees">
+	    <field name="name">Deactivate Relieved Employees</field>
+	    <field name="model_id" ref="model_employee_profile" />
+	    <field name="state">code</field>
+	    <field name="code">model.deactivate_relieved_employees()</field>
+	    <field name="interval_number">1</field>
+	    <field name="interval_type">days</field>
+	    <field name="numbercall">-1</field>
+	    <field name="doall" eval="False" />
+	</record>
+	
+	<record model="ir.cron" id="ir_cron_employees_birthday_wish">
+	    <field name="name">Employees Birthday Wish</field>
+	    <field name="model_id" ref="model_employee_profile" />
+	    <field name="state">code</field>
+	    <field name="code">model.send_employees_birthday_wish()</field>
+	    <field name="interval_number">1</field>
+	    <field name="interval_type">days</field>
+	    <field name="numbercall">-1</field>
+	    <field name="doall" eval="False" />
+	</record>
+
+	<record model="ir.cron" id="ir_cron_employees_work_anniversary_wish">
+	    <field name="name">Employees Work Anniversary Wish</field>
+	    <field name="model_id" ref="model_employee_profile" />
+	    <field name="state">code</field>
+	    <field name="code">model.send_employees_work_anniversary_wish()</field>
+	    <field name="interval_number">1</field>
+	    <field name="interval_type">days</field>
+	    <field name="numbercall">-1</field>
+	    <field name="doall" eval="False" />
+	</record>
+
+	<record model="ir.cron" id="ir_cron_update_employees_increment_letter">
+	    <field name="name">Update Employee Salary Structure</field>
+	    <field name="model_id" ref="model_employee_increment_letter_data" />
+	    <field name="state">code</field>
+	    <field name="code">model.update_employees_increment_letter_cron()</field>
+	    <field name="interval_number">1</field>
+	    <field name="interval_type">days</field>
+	    <field name="numbercall">-1</field>
+	    <field name="doall" eval="False" />
+	</record>
+
+	<record model="ir.cron" id="ir_cron_auto_create_fiscal_year">
+	    <field name="name">Auto Create Fiscal Year Scheduler</field>
+	    <field name="model_id" ref="model_account_fiscalyear" />
+	    <field name="state">code</field>
+	    <field name="code">model.create_newFiscalYear()</field>
+	    <field name="interval_number">1</field>
+	    <field name="interval_type">months</field>
+	    <field name="numbercall">-1</field>
+	    <field name="doall" eval="False" />
+	</record>
+
+	<record model="ir.cron" id="ir_cron_backup_scheduler">
+        <field name="interval_type">days</field>
+        <field name="name">Backup scheduler</field>
+        <field name="numbercall">-1</field>
+        <field name="priority">5</field>
+        <field name="doall">False</field>
+        <field name="active">True</field>
+        <field name="interval_number">7</field>
+        <field name="model_id" ref="model_db_backup"/>
+        <field name="state">code</field>
+        <field name="code">model.schedule_backup()</field>
+    </record>
+
+	<record model="ir.cron" id="ir_cron_send_relieving_employees">
+	    <field name="name">Send Relieving Letter to Employees</field>
+	    <field name="model_id" ref="model_employee_profile" />
+	    <field name="state">code</field>
+	    <field name="code">model.send_relieving_letter_employees()</field>
+	    <field name="interval_number">1</field>
+	    <field name="interval_type">days</field>
+	    <field name="numbercall">-1</field>
+		<field name="doall" eval="False" />
+	    <field name="active" eval="False" />
+	</record>
+</odoo>

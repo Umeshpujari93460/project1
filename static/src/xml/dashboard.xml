@@ -1,0 +1,1489 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+	<t t-name="XploriaLeaveAdminDashboard">
+		<style>
+			.dashboard_card{
+				cursor : pointer !important;
+			}
+			.leave_card_header{ 
+				background-color : var(--color-primary-dft) !important;
+			 	color : white !important;
+			 	}
+			.list-group-item.active {
+				color: #000000;
+    			background-color: beige !important;
+			}
+			.aui-icon-small{
+				    --aui-icon-size: 35px !important; 
+    				margin-top: 15px !important;
+			}
+		</style>
+		<div class="row px-2">
+			<div class="col-lg-12 px-2">
+				<div class="card leave_management_card dashboard_action mt-1"> <!--style="border-radius:12px;"-->
+	                <div height="150" style='min-height:290px;' class='admin_dashboard_action'>
+	                    <div class="actions_body p-3">
+	                        <div class="row">
+								<div class="col-md-12">
+									<h3 class="card-title py-1 mb-0">Dashboard</h3>
+								</div>
+							</div>
+	                    </div>
+	                <div class="row px-2">
+					    <div class="col-xl-4 mb-3">  <!--t-if="who_am_i == 'admin'" -->
+					        <div class="card dashboard_card pending_leave_count" data-heading="Pending for Approval">
+					            <div class="card-header p-3 pt-2">
+					                <div class="icon icon-lg icon-shape text-center border-radius-xl mt-n0 position-absolute">
+					                    <span class="aui-icon aui-icon-small aui-iconfont-queued-build"></span>
+					                </div>
+					                <div class="text-end pt-1">
+					                    <p class="text-sm mb-0 text-capitalize">Pending for Approval</p>
+					                    <h4 class="mb-0 pending_approval_count_val">0</h4>
+					                </div>
+					            </div>
+					        </div>
+					    </div>
+					    <div class="col-xl-4 mb-3">  <!--t-if="who_am_i == 'admin'" -->
+					        <div class="card dashboard_card approved_leave_count" data-heading="Leave(s) Approved">
+					            <div class="card-header p-3 pt-2">
+					                <div class="icon icon-lg icon-shape text-center border-radius-xl mt-n0 position-absolute">
+					                    <span class="aui-icon aui-icon-small aui-iconfont-like text-success"></span>
+					                </div>
+					                <div class="text-end pt-1">
+					                    <p class="text-sm mb-0 text-capitalize">Leave(s) Approved</p>
+					                    <h4 class="mb-0 approved_leave_count_val">0</h4>
+					                </div>
+					            </div>
+					        </div>
+					    </div>
+					    <div class="col-xl-4 mb-3">  <!--t-if="who_am_i == 'admin'" -->
+					        <div class="card dashboard_card rejected_leave_count" data-heading="Leave(s) Rejected">
+					            <div class="card-header p-3 pt-2">
+					                <div class="icon icon-lg icon-shape text-center border-radius-xl mt-n0 position-absolute" style="transform: rotate(180deg);">
+					                    <span class="aui-icon aui-icon-small aui-iconfont-like text-danger"></span>
+					                </div>
+					                <div class="text-end pt-1">
+					                    <p class="text-sm mb-0 text-capitalize">Leave(s) Rejected</p>
+					                    <h4 class="mb-0 rejected_leave_count_val">0</h4>
+					                </div>
+					            </div>
+					        </div>
+					    </div>
+					</div>
+	                <div class="row px-2">
+						<div class="col-lg-12 px-2 dashboard-right-card" style="border-radius:12px;">
+							<div class="card dashboard-card-table position-relative mt-1" style="min-height:290px !important;"> <!--border-radius: 12px;-->
+				                <div class="card-header leave_card_header px-0">
+				                    <div class="row">
+				                        <div class="col-md-9">
+				                            <h4 class="card-title pl-2 pr-2 m-0"><span style="font-weight:600;line-height: 30px;" id="render_topic"></span></h4>
+				                        </div>
+				                        <div class="col-md-3">
+				                            <button class="btn btn-primary assign_agent_nw mr-3" id="assign_agent" style="display:none" type="button">Approve</button>
+				                            <!--<h4 class="mr-3" style="float:right;"><button type="button" class="close dashboard-table-close">×</button></h4>-->
+				                        </div>
+				                    </div>
+				                </div>
+				                <div class="card-content">
+				                	<div id="render_div" class="table-responsive" style="overflow-x: hidden;">
+				                        <div class="actions_section">
+				                        </div>
+				                    </div>
+				                </div>
+				            </div>
+						</div>
+					</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</t>
+	
+	<t t-name="XploriaHRMSEmployeeDashboard">
+		<style>
+			.dashboard_card{
+				cursor : pointer !important;
+			}
+			#calendar {
+				max-width: 1100px;
+				margin: 0 auto;
+			}
+			.card-animate {
+<!--				background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);-->
+<!--				background: linear-gradient(-45deg, #f1cc81 , #057cbc, #5db899, #cfc4b2);-->
+				background: linear-gradient(-45deg, #6200ee , #3700b3, #02dac5);
+				background-size: 400% 400%;
+				animation: gradient 5s ease infinite;
+			}
+
+			@keyframes gradient {
+				0% {
+					background-position: 0% 50%;
+				}
+				50% {
+					background-position: 100% 50%;
+				}
+				100% {
+					background-position: 0% 50%;
+				}
+			}
+			.reimbursement_counter_i {
+				border-radius: 50px;
+			}
+		</style>
+		<script>
+			$(document).ready(function() {
+				$('#modalApproveEmployeesExitData').on('hidden.bs.modal', function () {
+				    CKEDITOR.on("instanceReady", function(event){
+						if (CKEDITOR.instances.exit_admin_comments_editor){
+							CKEDITOR.instances['exit_admin_comments_editor'].destroy();
+						}
+						if (CKEDITOR.instances.exit_approval_email_editor){
+							CKEDITOR.instances['exit_approval_email_editor'].destroy();
+						}
+		            });
+				});
+			});
+		</script>
+	   <!-- <div class="row px-2 container-fluid workspace_container" style="background-color: white;">
+	           <div id='calendar'></div>
+	    </div> -->
+	    <div class="col-lg-12 px-2">
+                <div class="card leave_management_card dashboard_action mt-1"> <!--style="border-radius:12px;"-->
+                    <div height="150" style='min-height:290px;' class='admin_dashboard_action'>
+                        <div class="actions_body p-3">
+                            <div class="row">
+								<div class="col-md-6">
+									<h3 class="card-title py-1 mb-0">Dashboard</h3>
+								</div>
+							</div>
+                        </div>
+                    <div class="row px-2">
+                        <div class="col mb-3">
+                            <div class="card dashboard_card no_of_employees" data-heading="No. of Employees">
+                                <div class="card-header pb-3 pt-2">
+                                    <div class="icon icon-lg pt-2 icon-shape text-center border-radius-xl mt-n0 position-absolute">
+                                        <span class="aui-icon aui-icon-small aui-iconfont-people-group"></span>
+                                    </div>
+                                    <div class="text-end pt-1">
+                                        <p class="text-sm mb-0 text-capitalize">No. of Employees</p>
+                                        <h4 class="mb-0 no_of_employees_val">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col mb-3">
+                            <div class="card dashboard_card employee_leaves_submitted" data-heading="Leaves Submitted">
+                                <div class="card-header pb-3 pt-2">
+                                    <div class="icon icon-lg pt-2 icon-shape text-center border-radius-xl mt-n0 position-absolute">
+                                        <span class="aui-icon aui-icon-small aui-iconfont-subtask"></span>
+                                    </div>
+                                    <div class="text-end pt-1">
+                                        <p class="text-sm mb-0 text-capitalize">Leaves Submitted</p>
+                                        <h4 class="mb-0 employee_leaves_submitted_val">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col mb-3">
+                            <div class="card dashboard_card employee_exitss_submitted" data-heading="Exit Submitted">
+                                <div class="card-header pb-3 pt-2">
+                                    <div class="icon icon-lg pt-2 icon-shape border-radius-xl mt-n0 position-absolute">
+                                        <span class="aui-icon aui-icon-small aui-iconfont-sign-out"></span>
+                                    </div>
+                                    <div class="text-end pt-1">
+                                        <p class="text-sm mb-0 text-capitalize">Exit Submitted for Approval</p>
+                                        <h4 class="mb-0 employee_exit_submitted_val">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col mb-3">
+                            <div class="card dashboard_card employee_and_leaves" data-heading="Employees/Leaves">
+                                <div class="card-header pb-3 pt-2">
+                                    <div class="icon icon-lg icon-shape pt-2 text-center border-radius-xl mt-n0 position-absolute">
+                                        <span class="aui-icon aui-icon-small aui-iconfont-person-circle"></span>
+                                    </div>
+                                    <div class="text-end pt-1">
+                                        <p class="text-sm mb-0 text-capitalize">Employees/Leaves</p>
+                                        <h4 class="mb-0 employee_and_leaves_val"><![CDATA[&nbsp;]]></h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+						<div class="col mb-3">
+                            <div class="card dashboard_card employee_reimbursement" data-heading="Employee Reimbursement">
+                                <div class="card-header pb-3 pt-2">
+                                    <div class="icon icon-lg icon-shape pl-2 pt-2 border-radius-xl mt-n0 position-absolute">
+                                        <span class="evi-money-protection"></span>
+                                    </div>
+                                    <div class="text-end pt-1">
+                                        <p class="text-sm mb-0 text-capitalize">Pending Reimbursements</p>
+                                        <h4 class="mb-0 employee_reimbursement_val">0</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row px-2">
+                        <div class="col-lg-12 px-2 dashboard-right-card" style="border-radius:12px;">
+                            <div class="card dashboard-card-table position-relative mt-1" style="min-height:290px !important;"> <!--border-radius: 12px;-->
+                                <div class="card-header leave_card_header px-0">
+                                    <div class="row">
+                                        <div class="col-md-9">
+                                            <h4 class="card-title pl-2 pr-2 m-0"><span style="font-weight:600;line-height: 30px;" id="render_topic"></span></h4>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button class="btn btn-primary assign_agent_nw mr-3" id="assign_agent" style="display:none" type="button">Approve</button>
+                                            <!--<h4 class="mr-3" style="float:right;"><button type="button" class="close dashboard-table-close">×</button></h4>-->
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <div id="render_div" class="table-responsive" style="overflow-x: hidden;">
+                                        <div class="actions_section">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalViewEmployeesLeaveData" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="apiDataModalLabel">Employees / Leave Data</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height: 500px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalApproveEmployeesExitData" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="apiDataModalLabel">Employees Exit Comments</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height: 500px;">
+                        <div class="row">
+                            <div class="col-md-12 employee_relieving_date_div">
+                                <div class="form-floating"> 
+                                     <input type="text" id="employee_relieving_date" class="form-control date-picker" placeholder="Relieving Date" autocomplete="off" onkeydown="return allow_tab_key(event);" />
+                                     <label for="employee_relieving_date">Relieving Date</label>
+                                     <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                                 </div>
+                            </div>
+                            <div class="col-md-12 exit_admin_comments_editor_div">
+                                <label for="exit_admin_comments_editor">Comments</label>
+								<textarea class="o_field_text o_field_widget o_input" id="exit_admin_comments_editor" type="text" style="height: 50px; resize: none;" ></textarea>
+                            </div>
+							<div class="col-md-12 exit_approval_email_editor_div">
+                                <label for="exit_approval_email_editor">Email Body</label>
+								<textarea class="o_field_text o_field_widget o_input" id="exit_approval_email_editor" type="text" style="height: 50px; resize: none;" ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="d-flex" style="float:right;">
+                            <button class="btn btn-primary mr-2 save_exit_process_data">Save</button>
+                            <button class="btn btn-outline-primary" data-bs-dismiss="modal">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+	</t>
+	
+	<t t-name="XploriaHRMSEmployeeOverviewDashboard">
+		<style>
+			.o_action{
+			     overflow: hidden !important;
+			}
+			.card-shadow{
+				min-height:<!--408px--> 385px !important;
+			}
+			.employee_profile_image{
+				<!--position: absolute;-->
+			    <!--top: 40%;-->
+			    width: 125px;
+			    height: 150px;
+			    padding: 0px;
+			}
+			.right_section_card{
+				min-height : <!--195px--> 184px !important;
+				max-height : <!--195px--> 184px !important;
+				overflow-y: auto;
+				overflow-x: hidden;
+			}
+			.right_corner_section_card{
+				min-height : <!--280px--> 260px !important;
+				overflow-y: auto;
+				overflow-x: hidden;
+				z-index: 1;
+				transition: all 0.2s ease-in-out;
+			}
+			.right_corner_section_card_down{
+				min-height : <!--280px--> 35px !important;
+				max-height : <!--280px--> 35px !important;
+				overflow-y: hidden;
+				overflow-x: hidden;
+				z-index: 1;
+				transition: all 0.2s ease-in-out;
+			}
+			.card-header{
+				background-color: white !important;
+			}
+			.card_title{
+				 font-size: 16px;
+				 color: black !important;
+			}
+			.card_links{
+				text-decoration : underline !important;
+				cursor : pointer !important;
+				font-size: 14px !important;
+				font-weight : normal !important;
+			}
+			.disabled_card_links{
+				text-decoration : underline !important;
+				cursor : no-drop !important;
+				font-size: 14px !important;
+				font-weight : normal !important;
+				opacity : 0.50 !important;	
+			}
+			.additional_link{
+				font-size: 14px !important;
+				font-weight : normal !important;
+			}
+			.bottom_section_card {
+			    min-height : <!--195px--> 184px !important;
+				max-height : <!--195px--> 184px !important;
+			}
+			pittyChart > label.dashboardLeaveChartPercentage{
+				position: absolute;
+			    width: 100%;
+			    text-align: center;
+			    font-weight: bold;
+			    line-height: 64px;
+			    left : 3px;
+			}
+			.footer_row_cards{
+				position: absolute;
+			    top: 475px;
+			}
+			.footer_row_cols{
+				width : 38% !important;
+			}
+			.badge_count{
+				position: inherit !important;
+			    <!--top: -17px;-->
+			    margin: 0 -0.8em;
+			    border-radius: 15px;
+			    color : #000;
+			}
+			
+			table.table_dashboard tbody tr{
+				font-size : 12px !important;
+			}
+			
+			table.table_dashboard tbody tr span{
+				text-overflow: ellipsis !important;
+    			/* max-width: 8px !important; */
+			    white-space: nowrap;
+			    font-size: 12px !important;
+			    font-weight: normal;
+			    overflow: hidden;
+			    width: 52px;
+			}
+			
+			/* common */
+			.ribbon {
+			  width: 150px;
+			  height: 150px;
+			  overflow: hidden;
+			  position: absolute;
+			}
+			.ribbon::before,
+			.ribbon::after {
+			  position: absolute;
+			  z-index: -1;
+			  content: '';
+			  display: block;
+			  border: 5px solid red<!--#2980b9-->;
+			}
+			.ribbon span {
+			  position: absolute;
+			  display: block;
+			  width: 225px;
+			  padding: 15px 0;
+			  background-color: red <!--#3498db-->;
+			  box-shadow: 0 5px 10px rgba(0,0,0,.1);
+			  color: #fff;
+			  font: 700 18px/1 'Lato', sans-serif;
+			  text-shadow: 0 1px 1px rgba(0,0,0,.2);
+			  text-transform: uppercase;
+			  text-align: center;
+			}
+
+			/* top left*/
+			.ribbon-top-left {
+			  top: -10px;
+			  left: -10px;
+			}
+			.ribbon-top-left::before,
+			.ribbon-top-left::after {
+			  border-top-color: transparent;
+			  border-left-color: transparent;
+			}
+			.ribbon-top-left::before {
+			  top: 0;
+			  right: 0;
+			}
+			.ribbon-top-left::after {
+			  bottom: 0;
+			  left: 0;
+			}
+			.ribbon-top-left span {
+			  right: -25px;
+			  top: 30px;
+			  transform: rotate(-45deg);
+			}
+			.birthday_profile_ribbon{font-size : 13px !important;}
+			.wish_other_employee_birthday_div{
+				<!--background-color: aliceblue !important;-->
+    			padding: 7px;
+			}
+			.wish_other_employee_birthday_div span{
+				font-size : 12px;
+				font-weight : normal;
+			}
+			
+			@keyframes fade-in {
+		    0% {
+		        opacity: 0;
+		    }
+		    100% {
+		        opacity: 1;
+		    }
+		}
+		
+		.container {
+		  <!--border-bottom: 1px solid black-->
+		}
+		
+		.brand-wheel {
+		    flex-direction: row;
+		    align-items: center;
+		    display: flex;
+		    overflow: hidden;
+		    position: relative;
+		    height: 100px;
+		
+		    --animationspeed: 10s;
+		    --animationdelay: calc( var(--animationspeed) / 5 );
+		}
+		
+		.brand-wheel::before {
+		    position: absolute;
+		    background-image: linear-gradient(to right,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%);
+		    content: '';
+		    height: 100%;
+		    width: 5%;
+		    z-index: 2;
+		    pointer-events: none;
+		}
+		.brand-wheel::after{
+		    position: absolute;
+		    background-image: linear-gradient(to left,rgba(255,255,255,1) 0%,rgba(255,255,255,0) 100%);
+		    content: '';
+		    height: 100%;
+		    width: 5%;
+		    z-index: 2;
+		    pointer-events: none;
+		    right: 0;
+		}
+		
+		.brand-slide {
+		    flex-shrink: 0;
+		    position: absolute;
+		    animation-name: slidelogo;
+		    animation-duration: var(--animationspeed);
+		    animation-timing-function: linear;
+		    animation-iteration-count: infinite;
+		    width: 100%;
+		    display: flex;
+		    justify-content: space-around;
+		}
+		
+		.brand-slide.delay {
+		    transform: translateX(100%);
+		    animation-name: slidelogo;
+		    animation-delay: var(--animationdelay);
+		}
+		
+		.brand-wheel:hover .brand-slide {
+		    animation-play-state: paused;
+		}
+		
+		.logo-div {
+		    display: inline-flex;
+		    align-self: center;
+		    animation: fade-in 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) forwards;
+		    padding: 0 20px 0 20px;
+		}
+		
+		@keyframes slidelogo {
+		    from {
+		        transform: translateX(100%);
+		    }
+		    to {
+		        transform: translateX(-100%);
+		    }
+		}
+		
+		.overlay {
+		        background-color: rgb(255, 255, 255, 0.4);
+		        position: absolute;
+				/*title is positioned at the top of container div*/
+		        bottom: 20;
+		        color: blue;
+		        width: 100%;
+		        font-size: 10px;
+		        <!--padding: 15px 0;-->
+		        <!--text-align: center !important;-->
+		        padding-left : 45px;
+				/*title div is at the back of container and hence not visible*/
+		        z-index: 9999;
+		        <!--transition: 0.8s;-->
+		}
+
+		.flip-card {
+		  background-color: transparent;
+		  perspective: 1000px;
+		}
+		
+		.flip-card-inner {
+		  position: relative;
+		  transition: transform 0.6s;
+		  transform-style: preserve-3d;
+		  
+		}
+		
+		.flip-card:hover .flip-card-inner {
+		  transform: rotateY(180deg);
+		}
+		
+		.flip-card-front, .flip-card-back {
+		  position: absolute;
+		  width: 100%;
+		  height: 100%;
+		  -webkit-backface-visibility: hidden;
+		  backface-visibility: hidden;
+		}
+		
+		.flip-card-front {
+		  color: black;
+		}
+		
+		.flip-card-back {
+		  color: white;
+		  transform: rotateY(180deg);
+		}
+		
+		 @media only screen and (min-width: 540px) and (max-width: 1000px) {
+			.main_row{
+				display: flex !important;
+    			flex-direction: column !important;
+    			width : 200% !important;
+			}
+			<!--.employee_profile_image_div {
+				padding-top : 5% !important;
+				padding-left : 80% !important;
+			}-->
+			.coming_soon{
+				max-width: 50% !important;
+    			margin-left: 20% !important;
+			}
+			.modal-dialog{
+				min-width : 35% !important;
+			}
+			img.bday_workAnv {
+			    max-height: 200px !important;
+			}
+			.col-md-6{
+				padding-bottom : 1% !important;
+			}
+			.footer_row_cards{
+				position: absolute;
+    			top: 85% !important;
+			}
+			
+			.footer_row_cols{
+				width : 100% !important;
+				padding-bottom: 2%;
+			}
+		}
+		</style>
+		<script>
+			$(".view_full_holiday_list_span").bind("click", (function() {
+	             $(".view_full_holiday_list").click();
+	         }));
+	         $(".view_full_event_list_span").bind("click", (function() {
+	             $(".view_full_event_list").click();
+	         }));
+	         $(".view_full_contact_list_span").bind("click", (function() {
+	             $(".view_important_contact_list").click();
+	         }));
+	         $(".view_company_documents_list_span").bind("click", (function() {
+	             $(".view_company_documents_list").click();
+	         }));
+		</script>
+		<button class="view_important_contact_list" style="height:0px !important;display:none !important;"></button>
+		<div class="container-fluid workspace_container">	
+			<marquee class="marquee" onmouseover="this.stop();" onmouseout="this.start();">
+				<div>
+		    		<t t-if="companyAnnouncement and companyAnnouncement.length">
+						<t t-foreach="companyAnnouncement" t-as="companyaancmt">
+			    			<span class="announcement_span pb-0" style="font-size: 80% !important;font-weight: 500 !important;margin-right:4em;"><t t-esc="companyaancmt['description'] || ''"/>*</span>
+			    		</t>
+		    		</t>
+		    	</div>
+			</marquee>
+			<div t-att-class=" companyAnnouncement and companyAnnouncement.length ? 'main_row row pl-2' : 'main_row row pl-2 mt-2'" style="width = 100% !important;padding-right:0px !important;">
+				<div class="col-xl-3 col-md-6">
+					<div class="card card-shadow">
+						<div class="ribbon ribbon-top-left birthday_profile_ribbon_div" style="display: none;">
+							<span class="birthday_profile_ribbon">Happy Birthday</span>
+						</div>
+						<div class="ribbon ribbon-top-left anniversary_profile_ribbon_div" style="display: none;">
+							<span class="birthday_profile_ribbon">Happy Anniversary</span>
+						</div>
+						<div class="ribbon ribbon-top-left birthday_anniversary_profile_ribbon_div" style="display: none;">
+							<span class="birthday_profile_ribbon">Happy Anniversary<br/>and Birthday</span>
+						</div>
+			            <div class="card-block text-center bg-white">
+			                <div class="avatar employee_profile_image_div pt-3">
+				               <img class="employee_profile_image" src="hr_xploria/static/src/img/img-pp.svg" alt=""/>
+				            </div>
+				            <div class="profile_sec_info">
+					            <h3><t t-esc="data['first_name']"/><![CDATA[&nbsp;]]><t t-esc="data['last_name']"/></h3>
+				                <!--<h5 class="display-4"><t t-esc="data['first_name']"/><![CDATA[&nbsp;]]><t t-esc="data['last_name']"/></h5>-->
+				                <h5><t t-esc="data['designation'] || '-'"/></h5>
+				                <h6><span class="evi-envelope pr-2"></span><t t-esc="data['email'] || '-'"/></h6>
+				                <h6><span class="evi-phone pr-2"></span><t t-esc="data['mobile'] || '-'"/></h6>
+				                <ul class="list-inline pl-3 pt-3">
+				                  	<li class="list-inline-item">
+				                    	<button data-bs-toggle="tooltip" data-bs-placement="top" ttitle="" type="button" class="btn btn-outline-secondary edit_employee_profile"  data-bs-original-title="View Profile" aria-label="View Profile">View Profile</button>
+				                  	</li>
+				                </ul>
+			                </div>
+			            </div>
+		            </div>
+				</div>
+				<div class="col-xl-6 col-md-6">
+					<div class="row px-0">
+						<div class="col-md-6  flip-card" id="timesheet_card">
+							<div class="flip-card-inner">
+							<div class="card right_section_card company_announcement_card d-block flip-card-front">
+					            <div class="card-header p-2 pl-3" style="background-color: lightsteelblue;">
+					                <div class="row form-inline">
+					                    <h6 class="col-xl-10 mb-0 text-primary card_title">Time Sheet</h6>
+					                </div>
+					            </div>
+					            <div class="row px-4 mt-3 mb-2">
+                              		<h6 class="disabled_card_links leave_request_div ">Create / Modify</h6>
+        							<h6 class="disabled_card_links leave_request_div">Modify</h6>
+        							<h6 class="disabled_card_links leave_request_div">View</h6>
+					            </div>
+				        	</div>
+				        	<div class="flip-card-back">
+						      <img class="coming_soon" src="hr_xploria/static/src/img/coming-soon.png" alt="Coming Soon" style="width:90% !important;margin-left:5%;"/>
+						    </div>
+				        	</div>
+						</div>
+						<div class="col-md-6">
+							<div class="card right_section_card leave_balance_card">
+					            <div class="card-header p-2 pl-3" style="background-color: lightsteelblue;">
+					                <div class="row form-inline">
+					                    <h6 class="col-xl-10 mb-0 text-primary card_title">Absence &amp; On-Duty</h6> <!--Leave Balances-->
+					                </div>
+					            </div>
+					            <div class="row px-4 mt-3 mb-2">
+                              		<h6 class="card_links leave_request_div open_leave_form">Absence Request</h6>
+<!--                              		<h6 class="card_links leave_request_div open_leave_forms">Absence Request</h6>-->
+<!--                              		<h6 class="pf_summary_1">Absence Request</h6>-->
+        							<h6 class="card_links leave_request_div open_wfh_form">Work From Home Request</h6>
+        							<h6 class="card_links leave_request_div open_leave_form">On-Duty Request</h6>
+        							<h6 class="card_links leave_request_div navigate_leave_tree_view">Absence Balances</h6>
+        							<div class="addional_card_links" style="display:none;">
+	        							<h6 class="card_links leave_request_div navigate_leave_tree_view">Absence Status</h6>
+        							</div>
+        							<h6 class="show_additional_link additional_link text-primary" data_count="1" style="cursor:pointer;">1 More...</h6>
+					            </div>
+					        </div>
+						</div>
+					</div>
+					<div class="row mt-3">
+						<div class="col-md-6">
+							<div class="card right_section_card important_contact_list">
+								<div class="card-header p-2 pl-3" style="background-color: lightsteelblue;">
+					                <div class="row form-inline">
+					                    <h6 class="col-xl-10 mb-0 text-primary card_title">Compensation &amp; Benefits</h6>
+					                </div>
+					            </div>
+					            <div class="row px-4 mt-3 mb-2">
+                              		<h6 class="card_links create_reimbursement">Create Reimbursements</h6>
+                              		<h6 class="card_links view_reimbursement">Create / View Reimbursements</h6>
+                              		<h6 class="card_links appraisal_communication_link">Appraisal Communication</h6>
+        							<h6 class="generate_recent_payslip">Download Latest Payslip</h6>
+									<h6 class="pf_summary">PF Summary</h6>
+        							<div class="addional_card_links" style="display:none;">
+	        							<h6 class="card_links bonus_quarterly">Bonus Quarterly</h6>
+	        							<h6 class="disabled_card_links leave_request_div">Interim Appraisal</h6>
+        							</div>
+        							<h6 class="show_additional_link additional_link text-primary" data_count="2" style="cursor:pointer;">2 More...</h6>
+					            </div>
+						     </div>
+						</div>
+						<div class="col-md-6 flip-card">
+							<div class="flip-card-inner">
+							<div class="card right_section_card holiday_list flip-card-front">
+					        	<button class="view_full_holiday_list" style="height:0px !important;display:none !important;"></button>
+					            <div class="card-header p-2 pl-3" style="background-color: lightsteelblue;">
+					                <div class="row form-inline">
+					                    <h6 class="col-xl-10 mb-0 text-primary" style="font-size: 18px;color: black !important;">Travel and Expense Center</h6>
+					                </div>
+					            </div>
+					            <div class="row px-4 mt-3 mb-2">
+                              		<h6 class="disabled_card_links leave_request_div">Expense Report</h6>
+        							<h6 class="disabled_card_links leave_request_div">Domestic Travel</h6>
+        							<h6 class="disabled_card_links leave_request_div">Overseas Travel</h6>
+					            </div>
+		        			</div>
+		        			<div class="flip-card-back">
+						      <img class="coming_soon" src="hr_xploria/static/src/img/coming-soon.png" alt="Coming Soon" style="width:90% !important;margin-left:5%;"/>
+						    </div>
+		        			</div>
+						</div>
+					</div>	
+				</div>
+				
+				<div class="col-xl-3 col-md-6">
+					<div class="row px-0">
+						<div class="col-md-12">
+							<div class="card right_corner_section_card important_contact_list">
+								<button class="view_full_holiday_list" style="height:0px !important;display:none !important;"></button>
+					            <div class="card-header p-2 pl-3" style="background-color: lightsteelblue;">
+					                <div class="row form-inline">
+					                    <h6 class="col-xl-10 col-md-11 mb-0 text-primary card_title">Upcoming Holidays</h6>
+					                    <span href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" ttitle="View Full List" class="col-xl-2 col-md-1 view_full_holiday_list_span evi-list" style="font-size: 20px;font-weight:500;cursor:pointer;"></span>
+					                </div>
+					            </div>
+					            <div class="row px-4" style="font-size:12px;font-weight:bold;">
+					            	<t t-if="holidayDatas and holidayDatas.length">
+						            	<table class="table table_dashboard mb-0" style="width:100% !important;">
+											<thead>
+												<th></th>
+												<th></th>
+												<th></th>
+											</thead>
+											<tbody>
+												<tr t-foreach="holidayDatas" t-as="holidayData">
+													<tr>
+														<td>
+															<span><t t-esc="holidayData['date'] || ''"/></span>
+														</td>
+														<td>
+															<span><t t-esc="holidayData['day'] || ''"/></span>
+														</td>
+														<td>
+															<span><t t-esc="holidayData['description'] || ''"/></span>
+														</td>
+													</tr>
+												</tr>
+											</tbody>
+										</table>
+									</t>
+									<t t-else="">
+										<div class="col-xl-12">
+											<p class="lead mb-1" style="margin-top: 5px !important;">No Upcoming Holidays Data Available</p>
+										</div>
+										<div class="col-xl-12 text-center">
+											<span style='font-size:70px;'>&#128577;</span>
+										</div>
+									</t>
+					            </div>
+						     </div>
+						</div>
+					</div>
+					<div class="row mt-3">
+						<div class="col-md-12">
+							<div class="card right_corner_section_card_down important_contact_list slideToggleBdayListContainer down">
+								<div class="card-header p-2 pl-3 slideToggleBdayList" style="background-color: lightsteelblue;">
+					                <div class="row form-inline">
+					                    <h6 class="col-xl-10 mb-0 text-primary card_title">
+											Employee(s) Birthday Wishes
+										</h6>
+										<i class="fa fa-arrow-down" style="text-align:right;position:absolute;"></i>
+					                </div>
+					            </div>
+					            <div class="row px-4 mt-2 slideToggleBdayListBody" style="font-size:12px;font-weight:bold;">
+					            	<div class="card-body wish_other_employee_birthday_div mb-2" style="display:none;">
+										<p class="mb-0">
+						                    <span class="wish_other_employee_birthday"></span>
+						                    <button type="button" style="float:right;padding:4px !important;font-size:11px !important;" class="btn btn-sm btn-primary send_birthday_wish_email" >Send Wish</button>
+						                </p>
+									</div>
+									<h6 class="col-xl-10 mb-0 text-primary card_title px-0">Upcoming Birthday(s)</h6>
+					            	<t t-if="upcomingBdayDatas and upcomingBdayDatas.length">
+						            	<table class="table table_dashboard mb-0" style="width:100% !important;">
+											<thead>
+												<th></th>
+												<th></th>
+												<th></th>
+											</thead>
+											<tbody>
+												<t t-foreach="upcomingBdayDatas" t-as="upcomingBdayData">
+													<tr>
+														<td></td>
+														<td colspan="2">
+															<span>
+																<t t-esc="upcomingBdayData['name'] || ''"/>
+															</span>
+														</td>
+														<td>
+															<span><t t-esc="upcomingBdayData['bday_days_count'] || ''"/> days to go</span>
+														</td>
+													</tr>
+												</t>
+											</tbody>
+										</table>
+									</t>
+					            </div>
+						     </div>
+						</div>
+					</div>
+					<div class="row mt-3">
+						<div class="col-md-12">
+							<div class="card right_corner_section_card_down important_contact_list slideToggleWorkAnvListContainer down">
+								<div class="card-header p-2 pl-3 slideToggleWorkAnvList" style="background-color: lightsteelblue;">
+					                <div class="row form-inline">
+					                    <h6 class="col-xl-10 mb-0 text-primary card_title">Employee(s) Work Anniversary</h6>
+										<i class="fa fa-arrow-down" style="text-align:right;position:absolute;"></i>
+					                </div>
+					            </div>
+					            <div class="row px-4 mt-2 slideToggleWorkAnvListBody" style="font-size:12px;">
+					            	<div class="card-body wish_other_employee_work_year_anniversary_div mb-2" style="display:none;">
+										<p class="mb-0" id = "todayWorkAnvData">
+						                    <span class="wish_other_employee_work_year_anniversary"></span>
+						                    <button type="button" style="margin-top:0.5rem;float:right;padding:4px !important;font-size:11px !important;" class="btn btn-sm btn-primary send_anniversary_wish_email" >Send Wish</button>
+						                </p>
+									</div>
+									<div id ="upcomingWorkAnvList">
+									</div>
+					            </div>
+						    </div>
+						</div>
+					</div>
+				</div>
+				<div class="row footer_row_cards pl-2 mt-2 mb-2">
+					<div class="col-xl-4 footer_row_cols col-sm-12">
+						<div class="card bottom_section_card important_contact_list">
+							<div class="card-header p-2 pl-3" style="background-color: lightsteelblue;">
+				                <div class="row form-inline">
+				                    <h6 class="col-xl-10 mb-0 text-primary card_title">User Manuals</h6>
+				                </div>
+				            </div>
+				            <div class="row px-4 mt-2" style="font-size:12px;font-weight:bold;">
+				            	<t t-if="company_documents and company_documents.length">
+				            		<ul class="p-3">
+						        		<t t-foreach="company_documents" t-as="company_document">
+						        			<li>
+								        		<div class="row form-inline">
+								        			<h6 class="col-xl-10 mb-0 view_separateViewDocs" style="font-size:14px;opacity:0.65 !important;cursor:pointer;" t-att-file_name="company_document['document_file_name']" t-att-data_id="company_document['id']"><t t-esc="company_document['document_file_name']"/> </h6>
+						                        </div>
+								        	</li>
+						        		</t>
+						        	</ul>
+					        	</t>
+					        	<t t-else="">
+					        		<div class="col-xl-12">
+										<p class="empty_data_message" style="margin-top: 5px !important;font-size:14px;font-weight:normal;">No Data Available</p>
+									</div>
+					        	</t>
+				            </div>
+					     </div>
+					</div>
+					<div class="col-xl-4 footer_row_cols col-sm-12">
+						<button class="view_full_event_list" style="height:0px !important;display:none !important;"></button>
+						<div class="card bottom_section_card important_contact_list">
+							<div class="card-header p-2 pl-3" style="background-color: lightsteelblue;">
+				                <div class="row form-inline">
+				                    <h6 class="col-xl-9 col-md-10 mb-0 text-primary card_title">Gallery</h6>
+				                    <span class="col-xl-3 col-md-2 pl-1 view_full_event_list_span" data-bs-toggle="tooltip" data-bs-placement="top" ttitle="View All Events" style="font-size: 14px;font-weight:500;cursor:pointer;text-decoration: underline;">View All Events</span>
+				                </div>
+				            </div>
+				            <div class="row" style="font-size:12px;font-weight:bold;">
+				            	<t t-if="gallery_details and gallery_details.length">
+					            	<div class="container">
+									  	<div class="brand-wheel">
+										    <div class="brand-slide  mt-5">
+										    	<t t-foreach="gallery_details" t-as="gallery_detail">
+									    			<div class="logo-div" style="width:100% !important;">
+												        <img class="event_gallery_img" style="cursor:pointer !important;height:130px; width:180px;" t-att-data_id="gallery_detail['id']" t-att-title="gallery_detail['name']" t-att-alt="gallery_detail['name']" t-att-src="'data:image/png;base64,'+gallery_detail['event_details_data'][0]['image_256']"/>
+												        <div class="overlay">
+														    <t t-esc="gallery_detail['name']"/>
+														 </div>
+												    </div>
+									    		</t>
+									    	</div>
+								    	</div>
+									</div>
+								</t>
+								<t t-else="">
+						    		<div class="col-xl-12">
+										<p class="empty_data_message ml-3" style="margin-top: 5px !important;font-size:14px;font-weight:normal;">No Data Available</p>
+									</div>
+						    	</t>    	
+				            </div>
+					     </div>
+					</div>
+				</div>
+			</div>
+			<!--<p class="pl-2 pt-2" style="font-size:10px;">Xploria &#169; Copyright <span id="copyrights_year"></span> | All rights reserved.</p>-->
+		</div>
+		<t t-call="EmployeeOverviewModals"/>
+	</t>
+
+	<t t-name="EmployeeOverviewModals">
+		<script>
+			$('#modalViewDoc').on('shown.bs.modal', function() {
+                const element = document.getElementById('panzoom')
+                const panzoom = Panzoom(element, {
+                      // options here
+                });
+                
+                // enable mouse wheel
+                const parent = element.parentElement
+                parent.addEventListener('wheel', panzoom.zoomWithWheel);
+            });
+            $('#modalViewDoc').on('hidden.bs.modal', function() {
+                const element = document.getElementById('panzoom')
+                const panzoom = Panzoom(element, {
+                      // options here
+                });
+                panzoom.destroy();
+            });
+            //console.log('Onside = ',$('.embed_div'));
+            $('.embed_data_exp_doc html').bind('isVisible',function(){
+            	//console.log('Onside');
+            });
+        </script>
+		<style>
+			<!--.embed-cover {
+			  position: absolute;
+			  top: 0;
+			  left: 0;
+			  bottom: 0;
+			  right: 0;
+			  
+			  /* Just for demonstration, remove this part */
+			  opacity: 0.25;
+			  background-color: red;
+			  user-select:none !important;
+			}
+			
+			.wrapper {
+			  position: relative;
+			  overflow: hidden;
+			  user-select:none !important;
+			}
+			
+			.embed-cover html{user-select : none !important;}-->
+		</style>
+        <div class="modal fade" id="holidayListModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Holiday List</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:500px;text-align:center;">
+                    </div>
+                </div>
+            </div>
+        </div>
+		<div class="modal fade" id="modalViewEmployeePfSummanryData" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="apiDataModalLabel">PF Summary</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height: 500px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="eventGalleryModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Gallery</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:500px;text-align:center;overflow-x: hidden;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="ImportantContactListAndDocumentModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Important Contact List</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:500px;text-align:center;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalViewDoc" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Uploaded Document</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:500px;text-align:center;">
+                    	<embed class="embed_data_exp_doc embed-cover"
+	                            type="application/pdf"
+	                            frameBorder="0"
+	                            height="100%" width="100%" onkeyup="return restrictScreenCapture(event);"></embed>
+                        <div id="panzoom">
+                          <img class="embed_data_exp_img" style="max-height:100%; max-width:100%;"></img>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalBdayAutoSlider" tabindex="-1" aria-hidden="true">
+	        <style>
+	            #modalBdayAutoSlider {
+	              place-items: center;
+	              height: 100vh;
+	              margin: 0;
+	              font-family: 'Open Sans', sans-serif;
+	            }
+	            .bday_workAnv_card {
+	                  background: #fdfdfd;
+	                  border-radius: 4px;
+	                  height: 400px;
+	                  width: 100%;
+	                  text-align: center;
+	                  display: flex;
+	                  flex-direction: column;
+	                  justify-content: center;
+	                  align-items: center;
+	                  padding: 1em;
+	                  overflow: hidden;
+	                }
+	                
+	                @media only screen and (min-width: 1000px) {
+	                  .bday_workAnv_card {
+	                    flex-direction: row-reverse;
+	                  }
+	                  .bday_workAnv_card img.bday_workAnv {
+	                    width: 100%;
+	                    max-width: 50vw;
+	                    max-height: unset;
+	                  }
+	                }
+	                
+	                @media only screen and (max-height: 640px) {
+	                  .bday_workAnv_card {
+	                    flex-direction: row-reverse;
+	                  }
+	                  .bday_workAnv_card img.bday_workAnv {
+	                    width: 100%;
+	                    max-width: 50vw;
+	                    max-height: unset;
+	                  }
+	                }
+	                
+	                img.bday_workAnv {
+	                  max-height: 40vh;
+	                }
+	                
+	                .text {
+	                  padding: 1em;
+	                  margin-left: 15%;
+	                }
+	                
+	                .muted {
+	                  opacity: 0.8;
+	                }
+	                
+	                .space {
+	                  height: 100px;
+	                }
+	        </style>
+	        <div class="modal-dialog modal-dialog-centered modal-lg" style="min-width:1000px;">
+	            <div class="modal-content" style="max-height:400px;overflow:hidden;">
+	                <div class="modal-body" style="overflow:hidden;">
+	                    <div class="swiper onBoardingSlider">
+	                        <div class="swiper-wrapper">
+	                            <div class="swiper-slide">
+	                                <div class="container container-content">
+	                                    <div class="row sliderContant">
+	                                        <div class="col-md-12">
+	                                            <div data-swiper-parallax="-300">
+	                                                <div class="bday_workAnv_card">
+	                                                  <img src="hr_xploria/static/src/img/birthday_wish.svg" alt="bday_workAnv" class="bday_workAnv"/>
+	                                                  <div class="text">
+
+	                                                    <!-- <p class="muted">- Jonah Lawrence</p> -->
+	                                                  </div>
+	                                                  <div class="space"></div>
+	                                                </div>
+	                                            </div>
+	                                        </div>
+	                                    </div>
+	                                </div>
+	                            </div>
+	                        </div>
+	                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </t>
+    
+    <t t-name="ImportantContactsandDocuments">
+    	<table id="important_contacts_tree_view_table" class="table table-striped table-bordered" style="width:100%;">
+          	  <thead>
+                 <th scope="col" width="25% !important;">Name</th>
+                 <th scope="col" width="65% !important;">Document</th>
+                 <t t-if="is_download_allowed">
+                 <th scope="col" width="10% !important;">Actions</th>
+                 </t>
+              </thead>
+              <tbody class="important_contacts_doc_table_body">
+              	 <t t-if="data and data.length">
+              	  	   <t t-foreach="data" t-as="important_data">
+              	  	   		<tr class="employee_contacts_documents_table_body_row">
+              	  	   			<td>
+              	  	   				<label class="contactName" id="contact_name">
+			                            <t t-esc="important_data.name || '-'"/>
+			                        </label>
+			                    </td>
+			                    <td>
+			                    	<t t-call="separateViewDocs">
+                                        <t t-set="res" t-value="document_file_details"/>
+                                        <t t-set="isDelVis" t-value="false"/>
+                                    </t>
+			                    </td>
+			                    <t t-if="is_download_allowed">
+			                    <td style="position:relative;height: 50px !important;text-align:center;">
+			                    	<i class="fa fa-download download_important_contacts_document" t-att-id="important_data.id || ''" style="cursor:pointer;"></i>
+					            </td>
+					            </t>
+              	  	   		</tr>
+              	  	   </t>
+              	  </t>
+              	  <t t-else="">
+              	  	<td colspan="3">No Data Available</td>
+              	  </t>
+              </tbody>
+       </table>
+    </t>
+    
+    <t t-name="emailAttachmentsDocs">
+        <li style="cursor:pointer;margin-right: 4px !important;" class="file-control-view emailAttachmentsContent col mb-2" t-att-data_id="res['id']" t-att-data="res['file']" t-att-file_name="res['file_name']"  t-att-file_size="res['file_size']">
+            <div class="view_employee_email_attach_doc employee_email_attach_doc">
+                <t t-if="res['file_type'] == 'pdf'">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-pdf.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-else="">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-jpg.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <span class="title">
+                    <t t-esc="res['file_name']"/>
+                </span>
+                <span class="size">
+                    <t t-esc="res['file_size']"/>
+                </span>
+            </div>
+            <ul class="list-actions">
+                <li class="delete_employee_email_attachments"><a href="javascript:;"><i class="evi-trash-can"></i></a></li>
+            </ul>
+        </li>
+    </t>
+    
+    <t t-name ="send_candidate_email">
+    	<style>
+    	#EmployeeEmailAttachmentsLabel{
+	            border: 2px dotted rgb(146, 170, 176) !important;
+	            width: 100%;
+	            color: #86848a;
+	            top: -7px;
+	            height: 50px;
+	            text-align: left;
+	            text-align: center;
+	            position: relative;
+	            vertical-align: middle;
+	            padding: 10px 10px 10px 10px;
+	            cursor: pointer;
+	            background: #f5f1fb;
+	            margin-bottom: -7px;
+            }
+            .select9-selection__choice__remove{
+            	font-size: 20px !important;
+			    font-weight: bold !important;
+			    color: darkred !important;
+            }
+            .select9-selection__choice{
+            	background-color: lightgrey !important;
+			    font-size: 16px !important;
+			    font-weight: bold !important;
+			    padding-top: 3px !important;
+			    padding-bottom: 3px !important;
+			    padding-right: 13px !important;
+			    padding-left: 29px !important;
+            }
+    	</style>
+    	<ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#home">Email</a>
+            </li>
+            <!-- <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#menu1">Attachments</a>
+                </li> -->
+        </ul>
+        <!-- Tab panes -->
+        <div class="tab-content">
+            <div class="tab-pane container active email_template_div" id="home">
+                <div class="row mt-3" style="padding:0px;">
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <!--<input type="text" placeholder="Email To" class="form-control email_to" id="email_to" t-att-value="result.email_to || ''"/>-->
+                            <select id="email_to" placeholder="Email To" class="form-select email_to" name="email_to[]" multiple="multiple">
+                            </select>
+                            <label>Email To</label>
+                        </div>
+                    </div>
+                    <!--<div class="mb-2">
+                        <div class="form-floating">
+                        	<input type="text" placeholder="Email CC" class="form-control email_cc" id="email_cc" t-att-value="record_type == 'employee' ? result.admin_employer_details.email_cc.length ? result.admin_employer_details.email_cc : '' : result.sender_details.email_cc.length ? result.sender_details.email_cc : ''" />
+	                        <label for='email_cc'>Email CC</label>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <select class="form-select email_template_category" id="email_template" style="width:100% !important">
+                                <option value='0' selected="selected">Select</option>
+                                <t t-if="result">
+                                    <t t-foreach ="result.email_templates_category"  t-as="template">
+                                        <option t-att-value="template.id">
+                                            <t t-esc="template.name"/>
+                                        </option>
+                                    </t>
+                                </t>
+                            </select>
+                            <label>Template Category</label>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <select class="form-select email_template" id="email_template" style="width:100% !important">
+                                <option value='0' selected="selected">Select</option>
+                            </select>
+                            <label>Template</label>
+                        </div>
+                    </div>-->
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <input type="text" placeholder="Email Subject" class="form-control mail_subject" id="email_subject" />
+                            <label>Email Subject</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                    	<div class="form-group">
+                            <label for="email_body">Attachment</label>
+                            <label for="employeeEmailAttachments" id="EmployeeEmailAttachmentsLabel">Drag and Drop Files Here <span style="position: relative;">(.pdf,.jpg,.jpeg,.png)</span> </label>
+                            <p class="employee_email_attachment_warning" style="font-size:0.7rem;margin-top:3px;margin-bottom:-3px;">*Max of <t t-esc="result.email_attachment_file_count_limit"/> Files ,File size should not exceed <t t-esc="Math.floor(session.max_file_upload_size/1000)"/> KB and Supported formats (.pdf,.jpg,.jpeg,.png)</p>
+		            		<input class="form-control employeeEmailAttachmentsClass" type="file" id="employeeEmailAttachments" multiple="multiple" accept="image/*,application/pdf" style="display:none;"/>
+                        </div>
+                        <div class="emailAttachmentsDocRows" style="display:none;">
+                        	<ul class="list-attachments emailAttachmentsDocRowsUL row" style="display:flex;">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="email_body">Email Body</label>
+                            <textarea class="form-control" rows="5" id="email_body"></textarea>
+                        </div>
+                        <div class="row" style="float:right">
+                            <div class="action_btn_offer">
+                                <button type="button" class="btn btn-primary send_email">Send</button>
+                                <button type="button" class="btn btn-secondary cancel_email">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane container fade" id="menu1">
+                <div class="row">
+                    <div class="col-md-12" style="padding:0px;">
+                    </div>
+                    <div class="row col-md-12" style="float:right">
+                        <div class="action_btn_offer">
+                            <button type="button" class="btn btn-primary send_email">Send</button>
+                            <button type="button" class="btn btn-secondary cancel_email">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+    
+    <t t-name="NoBdayDataTemplate">
+		<p class="empty_data_message ml-3" style="margin-top: -3px !important;font-size:14px;font-weight:normal;">No One Celebrating their Birthday today</p>
+	</t>
+	<t t-name="NoWorkAnniversaryDataTemplate">
+		<h6 class="col-xl-10 mb-0 text-primary card_title px-0">Upcoming Work Anniversary(s)</h6>
+		<t t-if="upcomingWorkAnvDatas and upcomingWorkAnvDatas.length">
+			<table class="table table_dashboard mb-0" style="width:100% !important;">
+				<thead>
+					<th></th>
+					<th></th>
+					<th></th>
+				</thead>
+				<tbody>
+					<t t-foreach="upcomingWorkAnvDatas" t-as="upcomingWorkAnvData">
+						<tr>
+							<td></td>
+							<td colspan="2">
+								<span>
+									<t t-esc="upcomingWorkAnvData['name'] || ''"/>
+								</span>
+							</td>
+							<td>
+								<span><t t-esc="upcomingWorkAnvData['bday_days_count'] || ''"/> days to complete <t t-esc="upcomingWorkAnvData['years_in_xploria'] || ''"/> year(s)</span>
+							</td>
+						</tr>
+					</t>
+				</tbody>
+			</table>
+		</t>
+		<t t-else="">
+			<p class="empty_data_message ml-3" style="margin-top: 3px !important;font-size:14px;font-weight:normal;">No One Celebrating their Work Anniversary today</p>
+		</t>
+	</t>
+	
+	<t t-name="eventGalleryPopupTemplate">
+		<style>
+			.event_gallery_corousel_img{
+				width: auto !important;
+		        height: 400px !important;
+		        object-fit: contain !important;
+		        margin: auto !important;
+			}
+		</style>
+		<div class="row">
+        	<div class="announcement_text p-4 text-center">
+        		<t t-if="datas and datas.length">
+    			   <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+					  <ol class="carousel-indicators" style="bottom:-42px !important;">
+					    <t t-set="indicator_counter" t-value="0"/>
+					  	<t t-foreach="datas" t-as="data">
+					  		<t t-if="indicator_counter == 0">
+					  			<li data-target="#carouselExampleIndicators" style="background-color: black;" t-att-data-slide-to="indicator_counter" class="active"></li>
+					  		</t>
+					  		<t t-else="">
+						    	<li data-target="#carouselExampleIndicators" style="background-color: black;" t-att-data-slide-to="indicator_counter"></li>
+						    </t>
+					    	<t t-set="indicator_counter" t-value="indicator_counter + 1"/>
+					    </t>
+					  </ol>
+					  <div class="carousel-inner" style="text-align:center;">
+					    <t t-set="counter" t-value="0"/>
+					    <t t-foreach="datas" t-as="data">
+					    	<t t-set="counter" t-value="counter + 1"/>
+						    <t t-if="counter == 1">
+						        <div class="carousel-item active">
+							      <img class="d-block event_gallery_corousel_img" t-att-src="'data:image/png;base64,'+data['image_1024']"/>
+							    </div>
+						    </t>
+						    <t t-else="">
+						    	<div class="carousel-item">
+							      <img class="d-block event_gallery_corousel_img" t-att-src="'data:image/png;base64,'+data['image_1024']"/>
+							    </div>
+						    </t>
+						</t>
+					  </div>
+					  <a class="carousel-control-prev" style="top:0% !important;left:-7% !important;" href="#carouselExampleIndicators" role="button" data-slide="prev">
+					    <span class="carousel-control-prev-icon" style="background-color: gray;padding: 15px;height: 2.5rem !important;" aria-hidden="false"></span>
+					    <span class="sr-only">Previous</span>
+					  </a>
+					  <a class="carousel-control-next" style="top:0% !important;left:92% !important;" href="#carouselExampleIndicators" role="button" data-slide="next">
+					    <span class="carousel-control-next-icon" style="background-color: gray;padding: 15px;height: 2.5rem !important;" aria-hidden="false"></span>
+					    <span class="sr-only">Next</span>
+					  </a>
+					</div>
+    			</t>
+        	</div>
+		</div>
+	</t>
+	
+	<t t-name="allEventGalleryPopupTemplate">
+		<style>
+			.allEventCard {
+			  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+			  transition: 0.3s;
+			  height: 100%;
+			}
+			
+			.allEventCard:hover {
+			  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+			}
+			
+			.allEventContainer {
+			  padding: 2px 16px;
+			}
+		</style>
+		<div class="row employeeBasicInfo">
+			<t t-if="datas and datas.length">
+			<t t-foreach="datas" t-as="data">
+				<div class="col-sm-4 mb-4 gallery_image_col" style="cursor:pointer;" t-att-data_id="data['id']" t-att-title="data['name']">
+				<div class="card allEventCard">
+				  	<img t-att-src="'data:image/png;base64,'+data['event_details_data'][0]['image_256']" t-att-alt="data['name']" style="width:100%;min-height: 152px;height: 100%;max-height: 200px !important;"/>
+				 	<div class="container allEventContainer">
+					    <p><b><t t-esc="data['name']"/></b></p>
+				  	</div>
+				</div>
+				</div>
+			</t>
+		</t>
+		</div>
+	</t>
+	
+	<t t-name="ImportantContactTemplate">
+		<script>
+			$(".important_contact_list").bind("click", (function() {
+	             $(".view_important_contact_list").click();
+	         }));
+		</script>
+        <li class="dropdown important_contact_li" style="margin-top: 10px;">
+        	<span class="important_contact_list" style="cursor:pointer !important;text-decoration:underline !important;padding: 4px;font-size: 12px;">Important Contacts<!--<i class="pl-2 evi-users-2"></i>--></span>
+        </li>
+    </t>
+	
+</templates>

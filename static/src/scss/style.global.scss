@@ -1,0 +1,134 @@
+
+/*--------------------------------------------------------------------------------
+
+LIBRARIES STYLESHEET
+
+Name            : Global style
+Version         : 1.0
+Created on      : Jun 12, 2021, 07:07 PM
+Last change     : Oct 14, 2021, 01:39 PM
+
+--------------------------------------------------------------------------------
+[IMPORTS]                                                                     */
+
+
+
+/*------------------------------------------------------------------------------
+BASCIC ELEMENTS                                                               */
+
+
+
+* { outline: none !important; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-font-smoothing: antialiased;
+    -ms-font-smoothing: antialiased;
+    font-smoothing: antialiased;
+    font-family: $font-sans;
+    font-weight: 400;
+
+    &.modal-opened { overflow: hidden; }
+    
+    
+    &.theme-light {
+        background-color: #F0F3F4;
+        color: $color-txt-lit-dft;
+    }
+    
+    &.theme-dark {
+        background-color: #10141B;
+        color: rgba(#FFFFFF, 0.8);
+    }
+}
+
+
+.wrapper {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    @include clearfix;
+}
+
+footer {
+    font-size: 14px;
+    padding-bottom: 8px;
+}
+
+
+
+
+
+.container-outer {
+    width: 100%;
+    padding-right: 30%;
+    padding-left: 30%;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+@media only screen and (max-width: 2048px) {
+    
+    .container-outer {
+        width: 100%;
+        padding-right: 10%;
+        padding-left: 10%;
+        margin-right: auto;
+        margin-left: auto;
+    }
+    
+}
+
+@media only screen and (max-width: 1440px) {
+    
+    .container-outer {
+        width: 100%;
+        padding-right: 24px;
+        padding-left: 24px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+    
+}
+
+@media only screen and (max-width: 768px) {
+    
+    .container-outer {
+        width: 100%;
+        padding-right: 12px;
+        padding-left: 12px;
+        margin-right: auto;
+        margin-left: auto;
+    }
+    
+}
+
+
+
+
+
+
+.tableFamilyInfo {
+    tbody {
+        td { white-space: nowrap; }
+    }
+}
+
+
+
+#modalSlider {
+    
+    .carousel-indicators [data-bs-target] {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+    
+}

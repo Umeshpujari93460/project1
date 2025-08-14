@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+<header t-name="Menu" class="site-header scroll-hide">
+    <nav class="o_main_navbar navbar-inner">
+        <ul class="o_menu_apps"/>
+        <a class="o_menu_brand" role="button"/>
+        <ul class="o_menu_sections" role="menu"/>
+        <ul class="o_menu_systray" role="menu"/>
+    </nav>
+    <div class="headerKeyAttributes"></div>
+</header>
+
+<t t-name="UserMenu">
+    <li class="o_user_menu">
+        <a role="button" class="dropdown-toggle o-no-caret" data-toggle="dropdown" data-display="static" aria-expanded="false" href="#">
+            <!--<img class="rounded-circle oe_topbar_avatar" t-att-src="_s + '/web/static/src/img/user_menu_avatar.png'" alt="User"/>-->
+            <span class="oe_topbar_name"/>
+        </a>
+        <div class="dropdown-menu dropdown-menu-right" role="menu">
+            <t t-call="UserMenu.Actions"/>
+        </div>
+    </li>
+</t>
+
+<t t-name="UserMenu.Actions">
+     <!-- <div role="separator" class="dropdown-divider"/> -->
+    <a role="menuitem" href="#" data-menu="settings" class="dropdown-item">Preferences</a>
+    <a role="menuitem" href="#" data-menu="queuedemails" class="dropdown-item queuedemails">Queued Emails</a>
+    <a class="dropdown-item developerModePrefMenu" href="?debug=1">Activate the developer mode</a>
+    <a role="menuitem" href="#" data-menu="logout" class="dropdown-item">Log out</a>
+</t>
+
+
+<t t-extend="AppsMenu">
+    <t t-jquery="li.dropdown a.full i" t-operation="replace">
+		<i class="evi-thumbnail"/>
+    </t>
+</t>
+
+<t t-extend="mail.NotificationAlert">
+    <t t-jquery="center.o_notification_alert" t-operation="replace">
+        <center t-if="isNotificationBlocked" class="o_notification_alert alert alert-primary d-none">
+              Odoo Push notifications have been blocked. Go to your browser settings to allow them.
+          </center>
+    </t>
+</t>
+
+<t t-extend="notification-box">
+    <t t-jquery="button.close" t-operation="replace">
+		<button type="button" class="close" data-bs-dismiss="alert" aria-label="Close">
+            <span class="fa fa-times"></span>
+        </button>
+    </t>
+</t>
+
+<t t-extend="Dialog">
+    <t t-jquery="button.close" t-operation="replace">
+		<button type="button" class="close" data-bs-dismiss="modal" aria-label="Close" tabindex="-1">×</button>
+    </t>
+</t>
+
+
+<t t-extend="Notification">
+    <t t-jquery="button.close" t-operation="replace">
+		<button type="button"
+                    class="close o_notification_close"
+                    data-bs-dismiss="toast" aria-label="Close">
+                <span class="d-inline" aria-hidden="true">×</span>
+            </button>
+    </t>
+</t>
+
+<form t-extend="ChangePassword">
+    <t t-jquery="div.o_form_view" t-operation="replace">
+    <script>
+    $(document).ready(function() { 
+        $('.old_pwd').on('click', () => {
+             if ($('input#old_pwd').attr('type') === "password") {
+                 $('input#old_pwd').prop('type', 'text');
+                 $('.old_pwd i').toggleClass('evi-eye-alt');
+                 $('.old_pwd i').toggleClass('evi-eye-alt-slash');
+             } else {
+                 $('input#old_pwd').prop('type', 'password');
+                 $('.old_pwd i').toggleClass('evi-eye-alt');
+                 $('.old_pwd i').toggleClass('evi-eye-alt-slash');
+             }
+         });
+         $('.new_password').on('click', () => {
+             if ($('input#new_password').attr('type') === "password") {
+                 $('input#new_password').prop('type', 'text');
+                 $('.new_password i').toggleClass('evi-eye-alt');
+                 $('.new_password i').toggleClass('evi-eye-alt-slash');
+             } else {
+                 $('input#new_password').prop('type', 'password');
+                 $('.new_password i').toggleClass('evi-eye-alt');
+                 $('.new_password i').toggleClass('evi-eye-alt-slash');
+             }
+         });
+         $('.confirm_pwd').on('click', () => {
+             if ($('input#confirm_pwd').attr('type') === "password") {
+                 $('input#confirm_pwd').prop('type', 'text');
+                 $('.confirm_pwd i').toggleClass('evi-eye-alt');
+                 $('.confirm_pwd i').toggleClass('evi-eye-alt-slash');
+             } else {
+                 $('input#confirm_pwd').prop('type', 'password');
+                 $('.confirm_pwd i').toggleClass('evi-eye-alt');
+                 $('.confirm_pwd i').toggleClass('evi-eye-alt-slash');
+             }
+         });
+    });
+    </script>
+    	<input type="hidden" name="csrf_token"  t-att-value="csrf_token"/>
+        <div class="o_form_view">
+            <div class="form-floating mb-3">
+                 <input type="password" class="form-control textPassword" placeholder="Password" name="old_pwd" id="old_pwd" autocomplete="off" minlength="1"/>
+                 <label>Old Password</label>
+                 <a class="form-icon old_pwd" href="javascript:;"><i class="evi-eye-alt"></i></a>
+             </div>
+             <div class="form-floating mb-3">
+                 <input type="password" class="form-control textPassword" placeholder="Password" name="new_password" id="new_password" autocomplete="off" minlength="1"/>
+                 <label>New Password</label>
+                 <a class="form-icon new_password" href="javascript:;"><i class="evi-eye-alt"></i></a>
+             </div>
+             <div class="form-floating mb-3">
+                 <input type="password" class="form-control textPassword" placeholder="Password" name="confirm_pwd" id="confirm_pwd" autocomplete="off" minlength="1"/>
+                 <label>Confirm New Password</label>
+                 <a class="form-icon confirm_pwd" href="javascript:;"><i class="evi-eye-alt"></i></a>
+             </div>
+	    </div>
+    </t>
+</form>
+
+</templates>

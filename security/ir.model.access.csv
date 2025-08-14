@@ -1,0 +1,80 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ir_attachment_employee,ir.attachment.employee,base.model_ir_attachment,,1,1,1,1
+access_employee_profile_user, employee.profile.user.access,model_employee_profile,,1,1,1,1
+access_res_nationality_group_user,res.nationality.user,model_res_nationality,base.group_user,1,1,1,1
+access_email_correspondence_user, email.correspondence.user,model_employee_mail_correspondence,base.group_user,1,1,1,1
+access_email_correspondence_attachment_user, email.correspondence.attachment.user,model_employee_mail_correspondence_attachment,,1,1,1,1
+access_employee_audit_trail_user, employee.audit.trail.user,model_employee_audit_trail,,1,1,1,1
+access_hrms_leave_type_user, hrms.leave.type.user,model_leave_type,,1,1,1,1
+access_hr_employee_leave_user, hr.employee.leave.user,model_hr_employee_leave,,1,1,1,1
+access_email_template_user, email.template.admin,model_email_template,,1,1,1,1
+access_email_template_category_user, email.template.category.admin,model_email_template_category,,1,1,1,1
+access_employee_family_details_group_user,access.employee.family.details.user,model_employee_family_details,,1,1,1,1
+access_res_degree_header_user,res.degree.header.user,model_res_degree_header,,1,1,1,1
+access_res_specialization_details_user,res.specialization.details.user,model_res_specialization_details,,1,1,1,1
+access_employee_education_details_group_user,access.employee.education.details.user,model_employee_education_details,,1,1,1,1
+access_employee_employment_details_group_user,access.employee.employment.details.user,model_employee_employment_details,,1,1,1,1
+access_employee_identity_information_group_user,access.employee.identity.information.user,model_employee_identity_information,,1,1,1,1
+access_account_fiscal_year_group_user,access.account.fiscal.year.user,model_account_fiscalyear,,1,1,1,1
+access_account_period_group_user,access.account.period.user,model_account_period,,1,1,1,1
+access_payslip_components_group_user,access.payslip.components.user,model_payslip_components,,1,1,1,1
+access_employee_payslip_information_group_user,access.employee.payslip.information.user,model_employee_payslip_information,,1,1,1,1
+access_employee_res_users_user,access.res.users.user.group,base.model_res_users,,1,1,1,1
+access_employee_res_partner_user,access.res.partner.user.group,base.model_res_partner,,1,1,1,1
+access_employee_payslip_data_user,access.employee.payslip.data,model_employee_payslip_data,,1,1,1,1
+access_payslip_template_data_user, access.payslip.template.data.user,model_payslip_template_data,,1,1,1,1
+access_employee_tax_declarations_components_user,access.employee.tax.declarations.components.user,model_employee_tax_declarations_components,,1,1,1,1
+access_employee_tax_declarations_data_user,access.employee.tax.declarations.data.user,model_employee_tax_declarations_data,,1,1,1,1
+access_employee_tax_declarations_template_user,access.employee.tax.declarations.template.user,model_employee_tax_declarations_template,,1,1,1,1
+access_res_company_admin,res.company,base.model_res_company,,1,1,1,1
+access_employee_type_group_user,access.employee.type.user,model_employee_type,,1,1,1,1
+access_holiday_list_header_user,holiday.list.header.user,model_holiday_list_header,,1,1,1,1
+access_holiday_list_details_user,holiday.list.details.user,model_holiday_list_details,,1,1,1,1
+access_company_announcement_messages_user,company.announcement.messages.user,model_company_announcement_messages,,1,1,1,1
+mail.access_mail_mail_user,mail.mail.mail.user,mail.model_mail_mail,,1,1,1,0
+access_employee_form16_details_user,employee.form16.details.user,model_employee_form16_details,,1,1,1,1
+access_employee_increment_letter_data_user,employee.increment.letter.data.user,model_employee_increment_letter_data,,1,1,1,1
+access_employee_document_signature_user,employee.document.signature.user,model_employee_document_signature,,1,1,1,1
+access_employee_salary_structure_user,employee.salary.structure.user,model_employee_salary_structure,,1,1,1,1
+access_increment_letter_components_user,increment.letter.components.user,model_increment_letter_components,,1,1,1,1
+access_employee_resignation_documents_user,employee.resignation.documents.user,model_employee_resignation_documents,,1,1,1,1
+access_document_type_user,document.type.user,model_document_type,,1,1,1,1
+access_employee_supporting_documents_user,employee.supporting.documents.user,model_employee_supporting_documents,,1,1,1,1
+access_employee_exit_type_user,employee.exit.type.user,model_employee_exit_type,,1,1,1,1
+access_employee_exit_data_user,employee.exit.data.user,model_employee_exit_data,,1,1,1,1
+access_employee_exit_workflow_comments_user,employee.exit.workflow.comments.user,model_employee_exit_workflow_comments,,1,1,1,1
+access_candidate_profile_user,candidate.profile.user,model_candidate_profile,,1,1,1,1
+access_candidate_audit_trail_user,candidate.audit.trail.user,model_candidate_audit_trail,,1,1,1,1
+access_candidate_increment_letter_data_user,candidate.increment.letter.data.user,model_candidate_increment_letter_data,,1,1,1,1
+access_candidate_supporting_documents_user,candidate.supporting.documents.user,model_candidate_supporting_documents,,1,1,1,1
+access_candidate_offer_letter_user,candidate.offer.letter.user,model_candidate_offer_letter,,1,1,1,1
+access_candidate_appointment_letter_user,candidate.appointment.letter.user,model_candidate_appointment_letter,,1,1,1,1
+access_candidate_education_details_user,candidate.education.details.user,model_candidate_education_details,,1,1,1,1
+access_candidate_mail_correspondence_user,candidate.mail.correspondence.user,model_candidate_mail_correspondence,,1,1,1,1
+access_candidate_mail_correspondence_attachment_user,candidate.mail.correspondence.attachment.user,model_candidate_mail_correspondence_attachment,,1,1,1,1
+access_company_important_contacts_user,company.important.contacts.user,model_company_important_contacts,,1,1,1,1
+access_company_documents_user,company.documents.user,model_company_documents,,1,1,1,1
+access_quotes_details_user,quotes.details.user,model_quotes_details,,1,1,1,1
+access_employee_insurance_card_data_user,employee.insurance.card.data.user,model_employee_insurance_card_data,,1,1,1,1
+access_equipment_category_user,equipment.category.user,model_equipment_category,,1,1,1,1
+access_asset_equipments_user,access.asset.equipments.user,model_asset_equipments,,1,1,1,1
+access_employee_asset_equipment_data_user,access.employee.asset.equipment.data,model_employee_asset_equipment_data,,1,1,1,1
+access_equipment_publisher_user,equipment.publisher.user,model_equipment_publisher,,1,1,1,1
+access_event_header_user,access.event.header,model_event_header,,1,1,1,1
+access_event_details_user,access.event.details,model_event_details,,1,1,1,1
+admin_access, db_backup admin access,model_db_backup,,1,1,1,1
+access_user_notifications_user,access.user.notifications.users,model_user_notifications,,1,1,1,1
+access_attachment_data_user,access.attachment.data.users,model_attachment_data,,1,1,1,1
+access_notification_correspondence_user,notification.correspondence.user,model_notification_mail_correspondence,base.group_user,1,1,1,1
+access_employee_asset_equipment_audit_user,access.employee.asset.equipment.audit,model_employee_asset_equipment_audit,,1,1,1,1
+access_employee_reimbursement_details_user,access.employee.reimbursement.details.user,model_employee_reimbursement_details,,1,1,1,1
+access_company_gst_details_user,access.company.gst.details.user,model_company_gst_details,,1,1,1,1
+access_reimbursement_gst_items_user,access.reimbursement.gst.items.user,model_reimbursement_gst_items,,1,1,1,1
+access_office_location_user,access.office.location.user,model_office_location,,1,1,1,1
+access_api_config_user,access.api.config.user,model_res_company_api_configuration_details,,1,1,1,1
+access_res_company_employee_attendance_header_user,res.company.employee.attendance.header.user,model_res_company_employee_attendance_header,,1,1,1,1
+access_res_company_employee_attendance_details_user,res.company.employee.attendance.details.user,model_res_company_employee_attendance_details,,1,1,1,1
+access_employee_work_mode_group_user,access.employee.work.mode.user,model_employee_work_mode,,1,1,1,1
+access_employee_biometric_mapper_group_user,access.employee.biometric.mapper.user,model_employee_biometric_mapper,,1,1,1,1
+access_res_clients_group_user,access.res_.lients.user,model_res_clients,,1,1,1,1
+access_hr_industry_group_user,access.employee.hr.industry.user,model_hr_industry,,1,1,1,1

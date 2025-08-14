@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+	<t t-name="EmployeeAttendanceTreeHeader">
+        <script>
+        $(".employee_home_nav").bind("click", (function() {
+            $(".o_menu_brand").click();
+        }));
+		$(".export_employee_attendance_header").bind("click", (function() {
+            $(".export_employee_attendance_form").click();
+        }));
+        </script>
+        <div class="page-title">
+            <div class="container-outer">
+                <h2>
+                    <![CDATA[&nbsp;]]>Employee Attendance
+                </h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item active employee_home_nav">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">Employee Attendance</li>
+                </ol>
+                <!--<ul class="list-links right">
+                    <button class="btn btn-outline-primary export_employee_attendance_header">Export</button>
+                </ul>-->
+            </div>
+        </div>
+   </t>
+   
+   <t t-name="EmployeeAttendanceTreeView">
+   <style>
+            .employee_attendance_tree_data{cursor:pointer;}
+            @media only screen and (min-width:481px) and (max-width: 768px){
+				.dropbox{
+					font-size:10px;
+				}
+			}
+            @media only screen and (min-width:769px) and (max-width: 1024px){
+				.dropbox{
+					font-size:11px;
+				}
+			}
+            @media only screen and (min-width:1025px) and (max-width: 1200px){
+				.dropbox{
+					font-size:12px;
+				}
+			}
+            @media only screen and (min-width:1201px) and (max-width: 1300px){
+				.dropbox{
+					font-size:14px;
+				}
+			}
+        </style>
+        <div class="site-content" style="font-size: 16px; ">
+            <div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+                <div class="inner-content">
+                   <div class="row">
+                      <div class="col-md-12">
+                         <div class="row mb-2">
+                            <div class="col-md-3 mx-2 mt-2">
+                                <div class="form-floating mt-1">
+                                    <select class="form-select select-search employeeFilter" id="employee_candidate_filter">
+                                    	<option value = '' selected="true">Selected All</option>
+                                    </select>
+                                    <label for="employee_filter">Employee / Candidates</label>
+                                </div>
+                            </div>
+                            <div class="col-md-2 mx-2 mt-2">
+                                <div class="form-floating mt-1">
+                                    <select class="form-select select-search employeeModeFilter" id="employee_workmode">
+                                    	<option value = '' selected="true">All Workmodes</option>
+                                    </select>
+                                    <label for="employee_filter">Workmode</label>
+                                </div>
+                            </div>
+                            <div class="col-md-5 mx-2 mt-0">
+	                            <div class="row mb-3">
+	                                <div class="col-md-9">
+	                                    <div class="d-flex  ml-3 mt-3">
+	                                        <div class="hFilters">
+	                                            <div class="filterDateRange" style="border-radius:25px !important;">
+	                                                <i class="evi-calender-alt"></i><![CDATA[&nbsp;]]>
+	                                                <span class="filterDateRangeSpan"></span> <i class="fa fa-caret-down"></i>
+	                                            </div>
+	                                        </div>
+	                                    </div>
+	                                </div>
+	                            </div>
+	                        </div>
+                         </div>
+                       </div>
+                       
+                       <div class="col-md-12">
+                         <div class="card mb-3">
+                            <div class="card-body">
+                                <button class="export_employee_attendance_form" style="height:0px !important;display:none !important;"></button>
+                			</div>
+                			<div id="employee_attendance_table_div" class="m-3" style="overflow: auto;white-space: nowrap;width: 98%;"></div>
+                		</div>
+                	   </div>
+                   </div>
+                </div>
+             </div>
+         </div>
+   </t>
+   
+   <t t-name="employee_attendance_table_template">
+   		<style>
+   			#employee_attendance_tree_view_table th:first-child,
+			#employee_attendance_tree_view_table td:first-child {
+			    position: sticky;
+			    left: -1px;
+			    z-index: 10 !important;
+			    background-color: white; 
+			}
+			
+			
+			/* For subsequent rows to align correctly under the fixed header */
+			#employee_attendance_tree_view_table th:not(:first-child),
+			#employee_attendance_tree_view_table td:not(:first-child) {
+			    position: relative; 
+			}
+   		</style>
+   		<table id="employee_attendance_tree_view_table" class="table table-bordered table-striped" cellspacing="0" width="100%">
+            <thead class="employee_attendance_tree_view_table_head">
+            	<tr>
+		            <th scope="col" rowspan="2">Employee / Candidate</th>
+		            <t t-foreach="attendance_keys" t-as="date">
+		            	<th scope="col" colspan="3" t-esc="date"/>
+		            </t>
+		        </tr>
+		        <tr>
+		        	<t t-foreach="attendance_keys" t-as="date">
+		            	<th scope="col" style="z-index: 1 !important;">In<![CDATA[&nbsp;]]><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]><![CDATA[&nbsp;]]></th>
+		            	<th scope="col">Out</th>
+		            	<th scope="col" style="background-color: lightgray !important;">Hours</th>
+		            </t>
+		        </tr>
+            </thead>
+            <tbody>
+            	<t t-foreach="attendance_results" t-as="attendance_result">
+            		<tr t-att-id="attendance_result['person_id']" class="employee_attendance_tree">
+            			<td class="employee_attendance_tree_data" style="width:15% !important;">
+                            <t t-esc="attendance_result['person_name']"/>
+                        </td>
+                        <t t-foreach="attendance_keys" t-as="date">
+						    <t t-if="attendance_result[date] == undefined">
+						        <td></td>
+						        <td></td>
+						        <td></td>
+						    </t>
+						    <t t-else="">
+						        <td t-esc="attendance_result[date].split('/')[0]" />
+						        <td t-esc="attendance_result[date].split('/')[1]" />
+						        <td t-esc="attendance_result[date].split('/')[2]" />
+						    </t>
+						</t>
+            		</tr>
+            	</t>
+            </tbody>
+        </table>
+   </t>
+   
+   <t t-name='employee_attendance_new_row'>
+   		<tr>
+			<td>
+                <t t-esc="attendance_result[0]"/>
+            </td>
+            <t t-set="date_index" t-value="1"/>
+            <t t-foreach="attendance_keys" t-as="date">
+		        <td>
+                	<t t-esc="attendance_result[date_index + 1]"/>
+            	</td>
+		    </t>
+		</tr>
+   </t>
+</templates>

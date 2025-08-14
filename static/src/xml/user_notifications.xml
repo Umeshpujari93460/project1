@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+	<t t-name="UserNotificationTemplate">
+        <style>
+            .o_UserNotificationMenu .dropdown-menu.show{
+	            display:block !important;
+	            border-bottom: 1px solid black !important;
+	            border-left: 5px solid dodgerblue !important;
+	            padding: 8px !important;
+            }
+            .o_NotificationMenu_toggler{
+            	padding-top: 0.15rem !important;
+            }
+        </style>
+        <li class="dropdown notification">
+            <!-- START: Notification dropdown -->
+            <a href="javascript:;" class="dropdown-toggle o_NotificationMenu_toggler" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="evi-alarm"></i>
+                <i class="badge badge-danger sonarDanger" style="display:none;"><span class="o_UserNotification_counter badge badge-pill" style="padding: 0rem 0rem !important;">0</span></i>
+            </a>
+            <div class="dropdown-menu sdow-dp8 dropdown-menu-right">
+                <h5 class="notification-header">Notifications<span><a href="javascript:;" class="click_create_new_message" style="font-size:9px !important;float:right;cursor:pointer;display:none;">Create New Message</a></span></h5>
+                <div class="scroller" data-height="300px">
+                    <ul class="list-notifications o_UserNotification_dropdownMenu">
+                        <li class="">
+                            <a href="javascript:;"><span class="noti-subject">No Data Available</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </li>
+    </t>
+    <t t-name="UserNotificationTemplate.li">
+        <t t-foreach="result" t-as="res">
+        <li class="info">
+            <a href="javascript:;" class="o_UserNotification_data" style="cursor:pointer;" t-att-data_id="res['res_id']" t-att-res_id="res['id']" t-att-notification_type="res['notification_type']">
+                <i class="zmdi-chart"></i>
+                <span class="noti-subject"><t t-esc="res['short_description']"></t></span>
+            </a>
+            </li>
+        </t>
+    </t>
+    
+    <t t-name="UserNotificationBounceTemplate">
+    	<div class="modal fade" id="modalUserNotificationBounceTemplate" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-lg modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Bounced Email</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;">
+                          <div class="row">
+                            <div class="col-md-12 modalUserNotificationBounceTemplateContent">
+                            <strong>Subject: </strong><span class="modalUserNotificationBounceTemplateContentSubject"><t t-esc="result[0]"/></span>
+                            <br/>
+                            <strong>Body: </strong><span class="modalUserNotificationBounceTemplateContentBody"><t t-raw="result[1]"/></span>
+                            </div>
+                          </div>
+                    </div>
+                    <div class="modal-footer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

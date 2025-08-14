@@ -1,0 +1,1939 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+
+	<t t-name="CandidateProfileTreeHeader">
+      <script>
+         $(".employee_home_nav").bind("click", (function() {
+             $(".o_menu_brand").click();
+         }));
+         $("#show_employee_tree_view").bind("change", (function() {
+             $(".admin_show_employees_tree_view").click();
+         }));
+         $(".candidate_accpted_btn").bind("click", (function() {
+             $(".accept_selected_candidate").click();
+         }));
+         $(".candidate_rejected_btn").bind("click", (function() {
+             $(".reject_selected_candidate").click();
+         }));
+         $(".candidate_create_btn").bind("click", (function() {
+             $(".create_candidate").click();
+         }));
+      </script>
+      <style>
+         .employee_home_nav a:hover{color: var(--color-primary-dft) !important;}
+         .iti__selected-flag{
+         padding: 0px 6px 0px 7px !important;
+         }
+         .iti--allow-dropdown .iti__flag-container:hover .iti__selected-flag {
+         background-color: inherit !important;
+         }
+         .iti__country-list{  <!--Dropdown Option Width-->
+         max-width : 220px !important;
+         }
+         #employee_invite_mobile_country_code{
+         height: 50px !important;
+         padding-left : 37px !important;
+         padding-right: 21px !important;
+         }
+         #employee_alt_mobile_countryCode{
+         padding-right: 21px !important;
+         }
+         .employee_invite_mobile_col {
+         padding-left:0px !important;
+         }
+      </style>
+      <div class="page-title">
+         <div class="container-outer">
+            <h2>Candidates</h2>
+            <ol class="breadcrumb mb-0">
+               <li class="breadcrumb-item active employee_home_nav">
+                  <a href="javascript:;">Home</a>
+               </li>
+               <li class="breadcrumb-item">Candidates</li>
+            </ol>
+            <ul class="list-links right">
+            	<li class="candidate_tree_actions">
+            		<div class="form-check form-switch pr-5">
+                       <input class="form-check-input" type="checkbox" role="switch" id="show_employee_tree_view"/>
+                       <label class="form-check-label" for="show_employee_tree_view" id="show_employee_tree_view_label">Show Employees</label>
+                    </div>
+            	</li>
+                <li class="candidate_tree_actions" > <!-- style="display:none;" -->
+                  <div class="dropdown">
+                  	 <button class="btn btn-outline-primary candidate_accpted_btn candidate_action_btn" disabled="true">Accept</button>
+                     <button class="btn btn-outline-primary candidate_rejected_btn candidate_action_btn" disabled="true">Reject</button>
+                     <button class="btn btn-outline-primary candidate_create_btn">Create Candidate</button>
+                  </div>
+               </li>
+            </ul>
+         </div>
+      </div>
+   </t>
+	
+   <t t-name = "candidateProfileTreeView">
+   	<style>
+   		.candidate_profile_tree{cursor: pointer;}
+   	</style>
+	<div class="site-content" style="font-size: 16px; ">
+     	<div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+            <div class="inner-content">
+               <div class="row">
+               		<div class="col-md-12">
+                     <div class="row mb-5">
+                        <div class="col-md-9">
+                        	<div class="d-flex  ml-3 mt-2">
+	                            <div class="btn-group" role="group">
+	                            	<input type="checkbox" class="btn-check" name="candidate_status_group_filter" value="All" id="candidate_ftr_all" autocomplete="off" checked="1"/>
+	                                <label class="btn btn-outline-secondary " for="candidate_ftr_all" style="border-top-left-radius: 25px !important;border-bottom-left-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">All</label>
+	                                <input type="checkbox" class="btn-check" name="candidate_status_group_filter" value="Initiated" id="candidate_ftr_initiated" autocomplete="off"/>
+	                                <label class="btn btn-outline-secondary " for="candidate_ftr_initiated" style="font-size:16px !important;border:1px solid #ccc;">Initiated</label>
+	                                <input type="checkbox" class="btn-check" name="candidate_status_group_filter" value="Submitted" id="candidate_ftr_submitted" autocomplete="off"/>
+	                                <label class="btn btn-outline-secondary " for="candidate_ftr_submitted" style="font-size:16px !important;border:1px solid #ccc;">Submitted</label>
+	                                <input type="checkbox" class="btn-check" name="candidate_status_group_filter" value="Accepted" id="candidate_ftr_accepted" autocomplete="off"/>
+	                                <label class="btn btn-outline-secondary " for="candidate_ftr_accepted" style="font-size:16px !important;border:1px solid #ccc;">Accepted</label>
+	                                <input type="checkbox" class="btn-check" name="candidate_status_group_filter" value="Rejected" id="candidate_ftr_rejected" autocomplete="off"/>
+	                                <label class="btn btn-outline-secondary " for="candidate_ftr_rejected" style="border-top-right-radius: 25px !important;border-bottom-right-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">Rejected</label>
+	                            </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3" >
+                           <div class="m-3">
+                              <div class="header-search" style="width:75%;">
+                                 <input id="candidate_search_filter" type="search" class="form-control "  placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;font-size:16px !important;"/>
+                                 <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="col-md-12">
+                        	<div class="card mt-5 mb-3">
+                        		<div class="card-body">
+                        			<button class="reject_selected_candidate" style="height:0px !important;display:none !important;"></button>
+    								<button class="accept_selected_candidate" style="height:0px !important;display:none !important;"></button>
+    								<button class="create_candidate" style="height:0px !important;display:none !important;"></button>
+    								<button class="admin_show_employees_tree_view" style="height:0px !important;display:none !important;"></button>                    			
+	                        			
+                        			 <button class="btn btn_primary d-none" type="button"><i class="fa fa-search"></i></button>
+	                                 <table id="candidate_profile_tree_view_table" class="table tableProfiles" style="position:relative;top:-35px;width:100%;">
+		                              <thead>
+		                                 <th scope="col"><input style="margin-left: 18px;margin-top: 4px;position: relative;" id="candidate_id" class="form-check-input actions_candidate_profile_input check_all" type="checkbox"/></th>
+		                                 <th scope="col"> Candidate ID </th>
+		                                 <th scope="col"> Name </th>
+		                                 <th scope="col"> Date Of Joining </th>
+		                                 <th scope="col"> Work Location </th>
+		                                 <th scope="col"> Personal Email</th>
+		                                 <th scope="col"> Mobile </th>
+		                                 <th scope="col"> Alternate Mobile </th>
+		                                 <th scope="col"> Status </th>
+		                                 <th scope="col"> Active </th>
+		                              </thead>
+		                              <tbody>
+		                              		<t t-foreach="result" t-as="res">
+			                                    <tr t-att-id="res[0]" class="candidate_profile_tree">
+			                                       <td><input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_candidate_profile_input chk" t-att-id="res[0]" type="checkbox"/></td>
+			                                       <td style="text-transform:capitalize;width: 12% !important;">
+											            <t t-esc="res[1]"/>
+											         </td>
+											         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap" class="candidate_profile_tree_data">
+											            <t t-esc="res[2]"/>
+											         </td>
+											         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap" class="candidate_profile_tree_data">
+											            <t t-esc="res[5]"/>
+											         </td>
+											         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap" class="candidate_profile_tree_data">
+											            <t t-esc="res[6]"/>
+											         </td>
+											         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap" class="candidate_profile_tree_data">
+											            <t t-esc="res[3]"/>
+											         </td>
+											         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap" class="candidate_profile_tree_data">
+											            <t t-esc="res[4]"/>
+											         </td>
+											         <td style="width: 12% !important;" class="candidate_profile_tree_data">
+											            <t t-esc="res[9]"/>
+											         </td>
+											         <td style="width: 16% !important;" class="candidate_profile_tree_data">
+											            <t t-esc="res[10]"/>
+											         </td>
+			                                       <td style="width: 8% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap" class="candidate_profile_tree_data">
+											            <t t-if="res[8]==true">
+											                  <span class="badge bg-success">Active</span>
+											              </t>
+											              <t t-else="">
+											                  <span class="badge bg-warning">In Active</span>
+											              </t>
+											         </td>
+											         <td style="width: 8% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap" class="candidate_profile_tree_data">
+											            <t t-esc="res[7]"/>
+											         </td>
+			                                    </tr>
+			                                 </t>
+		                              </tbody>
+		                              </table>
+                        		</div>
+                        	</div>
+                        </div>
+                        
+                     </div>
+                  </div>
+               </div>
+             </div>
+         </div>
+     </div>
+   </t>
+   
+   <t t-name='candidate_profile_new_row'>
+      <tr t-att-cand_id="res[0]" >
+        <td><input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_candidate_profile_input chk" t-att-id="res[0]" type="checkbox"/></td>
+         <td style="text-transform:capitalize;width: 12% !important;">
+            <t t-esc="res[1]"/>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[2]"/>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[5]"/>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[6]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[3]"/>
+         </td>
+         <td style="width: 12% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[4]"/>
+         </td>
+         <td style="width: 12% !important;">
+            <t t-esc="res[9]"/>
+         </td>
+         <td style="width: 12% !important;">
+            <t t-esc="res[10]"/>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-if="res[8]==true">
+                  <span class="badge bg-success">Active</span>
+              </t>
+              <t t-else="">
+                  <span class="badge bg-warning">In Active</span>
+              </t>
+         </td>
+         <td style="width: 10% !important;text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap">
+            <t t-esc="res[7]"/>
+         </td>
+      </tr>
+   </t>
+
+   <t t-name="candidateProfileFormView">
+   		<script>
+	         var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+	         var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+	           return new bootstrap.Tooltip(tooltipTriggerEl)
+	         });
+	         
+	         var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+	         var popoverList = popoverTriggerList.map(function(popoverTriggerEl) {
+	             return new bootstrap.Popover(popoverTriggerEl)
+	         });
+	         $(document).ready(function() {
+	             $('.modal').on('shown.bs.modal', function () {
+	                 $('input:text:visible:first').focus();
+	             });
+	         })
+       </script>
+       <style>
+         .evi-calender-alt-2{
+         cursor: pointer;
+         }
+         .modal label{
+         z-index:1056;
+         }
+         <!--    .site-content .aside-div .nav-item{
+         width: 20%;
+         } -->
+         .left-steps.aside-div ul li{
+            width: 100%;
+         }
+         .site-content .aside-div .nav-item a{
+            display: flex !important;
+            align-items: center;
+         } 
+         .nav-item a{
+         	cursor: pointer;
+         }
+         [data-tip] {
+         	position:relative;
+         }
+         [data-tip]:before {
+         content:'';
+         /* hides the tooltip when not hovered */
+         display:none;
+         content:'';
+         border-left: 5px solid transparent;
+         border-right: 5px solid transparent;
+         border-bottom: 5px solid #1a1a1a;   
+         position:absolute;
+         top:30px;
+         left:35px;
+         z-index:8;
+         font-size:0;
+         line-height:0;
+         width:0;
+         height:0;
+         }
+         [data-tip]:after {
+         display:none;
+         content:attr(data-tip);
+         position:absolute;
+         top:35px;
+         left:0px;
+         padding:5px 8px;
+         background:#1a1a1a;
+         color:#fff;
+         z-index:9;
+         font-size: 0.75em;
+         height:18px;
+         line-height:18px;
+         -webkit-border-radius: 3px;
+         -moz-border-radius: 3px;
+         border-radius: 3px;
+         white-space:nowrap;
+         word-wrap:normal;
+         }
+         [data-tip]:hover:before,
+         [data-tip]:hover:after {
+         display:block;
+         }
+         .iti__selected-flag{
+         padding: 0px 6px 0px 7px !important;
+         }
+         .iti--allow-dropdown .iti__flag-container:hover .iti__selected-flag {
+         background-color: inherit !important;
+         }
+         <!--Less Than 100% -->
+         @media only screen and (min-width: 1340px) and (max-width: 1800px) { 
+         .employee_mobile_col,.employee_alt_mobile_col {
+         padding-left:8px !important;
+         }
+         label#employee_profile_label_alternate_mobile,label#employee_profile_label_mobile{
+         font-size: 14px !important;
+         }
+         .family_relationship_header,.family_dob_header{
+         width:16% !important;
+         }
+         .employee_family_member_contact_number_div{
+         padding-left:36px !important;
+         }
+         }
+         <!-- Greater Than 100% -->
+         @media only screen and (min-width: 1040px) and (max-width: 1300px) { 
+         .employee_mobile_col,.employee_alt_mobile_col {
+         padding-left:11px !important;
+         }
+         label#employee_profile_label_alternate_mobile,label#employee_profile_label_mobile{
+         font-size: 14px !important;
+         }
+         .family_relationship_header,.family_dob_header{
+         width:17% !important;
+         }
+         .employee_family_member_contact_number_div{
+         padding-left:36px !important;
+         }
+         }
+         <!--100 % Screen-->
+         @media only screen and (min-width: 1300px) and (max-width: 1440px) {
+         .employee_mobile_col,.employee_alt_mobile_col {
+         padding-left:0px !important;
+         }
+         label#employee_profile_label_alternate_mobile,label#employee_profile_label_mobile{
+         font-size: 15px !important;
+         }
+         .family_relationship_header,.family_dob_header{
+         width:15% !important;
+         }
+         .employee_family_member_contact_number_div{
+         padding-left:30px !important;
+         }
+         }
+         #tab_header > ul > li{
+         cursor:pointer !important;
+         }
+         #tab_header {
+         background: #eee;
+         }
+         #tab_header li.nav-item .nav-link {
+         background: #eee !important;
+         color: #2d2d2d !important;
+         }
+         #tab_header ul.nav-pills li a.nav-link.active {
+         background: var(--color-primary-drk) !important;
+         color: #ffffff !important;
+         border-radius: 0;
+         }
+         .secTitle{
+         	display: block;
+		    font-size: 18px;
+		    font-weight: 600;
+		    padding-left: 0px;
+		    margin-bottom: 0px;
+         }
+         #employee_SignedOfferLetterLabel{
+                border: 2px dotted rgb(146, 170, 176) !important;
+                width: 100%;
+                color: #86848a;
+                top: -7px;
+                height: 50px;
+                text-align: left;
+                text-align: center;
+                position: relative;
+                vertical-align: middle;
+                padding: 10px 10px 10px 10px;
+                cursor: pointer;
+                background: #f5f1fb;
+                margin-bottom: -7px;
+            }
+      </style>
+      		<div class="site-content">
+		        <div class="container-outer">
+		            <!--<div class="inner-content" style="border-radius:0px !important; border: 0px !important;">-->
+		            <div class="inner-content" style="display: flex;">
+		            	<aside class="panel-heading left-steps aside-div">
+                    		<div class="scroller" data-height="auto">
+                    			<ul class="nav nav-pills list-leftSteps">
+                            		<li class="nav-item active">
+                            			<a data-target="#candidate_details" data-toggle="tab">
+		                                    <i class="evi-user-alt-2"></i>
+		                                    <h5>Basic Details</h5>
+		                                </a>
+                            		</li>
+                            		<li class="nav_resume_tab nav-item candidate_other_info_nav_item_label" style="display:none !important;">
+		                                <a data-target="#candidate_resume_details" id="#candidate_resume_details" data-toggle="tab">
+		                                    <i class="evi-book"></i>
+		                                    <h5 style="word-break: break-all;margin-left: -6px;">Education Details</h5>
+		                                </a>
+		                            </li>
+                            		<li class="nav-item candidate_other_info_nav_item_label" style="display:none !important;">
+		                                <a data-target="#candidate_salary_structure_details" data-toggle="tab">
+		                                    <i class="evi-rupee-coin"></i>
+		                                    <h5>Salary Structure</h5>
+		                                </a>
+		                            </li>
+		                            <li class="nav-item candidate_other_info_nav_item_label" style="display:none !important;">
+		                                <a data-target="#candidate_supporting_documents" data-toggle="tab">
+		                                    <i class="evi-file-upload"></i>
+		                                    <h5>Supporting Documents</h5>
+		                                </a>
+		                            </li>
+		                            <li class="nav-item candidate_offer_letter_info_nav_item_label" style="display:none !important;">
+		                                <a data-target="#candidate_offer_letter" data-toggle="tab">
+		                                    <i class="evi-page"></i>
+		                                    <h5>Offer &amp; Appointment Letter</h5>
+		                                </a>
+		                            </li>
+                                    <!--<li class="nav-item candidate_appointment_letter_info_nav_item_label" style="display:none !important;">
+		                                <a data-target="#candidate_appointment_letter" data-toggle="tab">
+		                                    <i class="evi-page"></i>
+		                                    <h5>Appointment Letter</h5>
+		                                </a>
+		                            </li>-->
+		                            <li class="nav-item audit_trail_nav candidate_other_info_nav_item_label nonoperative" style="display:none !important;" t-if="session.is_admin">
+		                                  <a data-target="#candidate_audit_trail_tab_content" data-toggle="tab">
+		                                      <i class="evi-timer"></i>
+		                                      <h5 class="audit_details_tab">Audit Trail</h5>
+		                                  </a>
+		                             </li>
+                    			</ul>
+                    		</div>
+		            	</aside>
+		            	<div class="row mr-0 pt-2 right-content employee-tab-content" style="position: relative;width:100% !important;">
+                  			<div class="container-fluid pr-0">
+                     			<div class="tab-content">
+                                    <button class="back_employee_tree" id="candidate_form_back" style="background:none !important;display:none;height:0px !important;" type="button">Back </button>
+                        			<div class="tab-pane header_tab_pane active" id="candidate_details">
+                        				<!--<h5 class="pl-5">Personal Information</h5>
+                        				<div class="row  employeeBasicInfo">-->
+                        					<div class="secHeader">
+				                                <a href="javascript:;" class="headerLeftIcon menu-left-steps"><i class="evi-menu"></i></a>
+				                                <span class="secTitle">Personal Details</span>
+				                            </div>
+	                           				<div class="secContent" style="padding-right: calc(var(--bs-gutter-x) * .5) !important;">
+                                				<div class="row secBasicInfo" style="padding-right: 0px !important;">
+                                				<div class="row secBasicInfo employeeBasicInfo px-5" style="margin-bottom:1.5rem !important;">
+                                					<div class="col-sm-4 mb-4" id='employee_profile_div_first_name'>
+				                                        <div class="form-floating">
+				                                            <input type="text" id="employee_first_name" minlength="3" class="form-control" placeholder="First Name" autocomplete="off" t-att-value="data['first_name'] || '' "  style="text-transform:capitalize;"  onblur="capitalizeFunction(event)" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);" onpaste="return isCharacterPaste(event);"/>
+				                                            <label for="employee_profile_label_first_name" id='employee_profile_label_first_name'>First Name</label>
+				                                        </div>
+				                                    </div>
+				                                    <div class="col-sm-4 mb-4" id='employee_profile_div_middle_name'>
+				                                        <div class="form-floating">
+				                                            <input type="text" id="employee_middle_name" class="form-control" placeholder="Middle Name" autocomplete="off" t-att-value="data['middle_name'] || '' " style="text-transform:capitalize;"  onblur="capitalizeFunction(event)" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);" onpaste="return isCharacterPaste(event);"/>
+				                                            <label for="employee_middle_name" id='employee_profile_label_middle_name'>Middle Name</label>
+				                                        </div>
+				                                    </div>
+				                                    <div class="col-sm-4 mb-4" id='employee_profile_div_last_name'>
+				                                        <div class="form-floating">
+				                                            <input type="text" id="employee_last_name" class="form-control" placeholder="Last Name" autocomplete="off" t-att-value="data['last_name'] || '' "  style="text-transform:capitalize;"  onblur="capitalizeFunction(event)" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);" onpaste="return isCharacterPaste(event);"/>
+				                                            <label for="employee_last_name" id='employee_profile_label_last_name'>Last Name</label>
+				                                        </div>
+				                                    </div>
+				                                    <div class="col-sm-4 mb-4" id='employee_profile_div_email'>
+					                                        <div class="form-floating">
+					                                            <input type="text" id="employee_personal_email" class="form-control" placeholder="Personal Email" autocomplete="off" t-att-value="data['personal_email'] || '' "/>
+					                                            <label for="employee_personal_email" id='employee_profile_label_email'>Personal Email</label>
+					                                        </div>
+					                                    </div>
+					                                    <div class="col-sm-4 mb-4" id='employee_profile_div_mobile'>
+					                                        <div class="row">
+					                                            <div class="col-sm-3 employee_mobile_tel_col">
+					                                                <div class="form-floating">
+					                                                    <input type="tel" class="form-control employee_mobile_country_code" id="employee_mobile_countryCode" style="height:50px !important;padding-left: 45px !important;"/>
+					                                                </div>
+					                                            </div>
+					                                            <div class="col-sm-9 employee_mobile_col">
+					                                            <div class="form-floating">
+					                                                <input type="text" id="employee_mobile" minlength="8" maxlength="15" style="padding-left: 0.3rem;" class="form-control" placeholder="Mobile Number" autocomplete="off" t-att-value="data['mobile'] || '' " follow_pattern_code="true" mobile_pattern_code="+91" onkeydown='return preventEditCountryCode(event);' onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);" ondrop="return false;"/>
+					                                                <label for="employee_mobile" id='employee_profile_label_mobile'>Mobile Number</label>
+					                                            </div>
+					                                            </div>
+					                                        </div>
+					                                    </div>
+					                                    <div class="col-sm-4 mb-4" id='employee_profile_div_alternate_mobile'>
+					                                        <div class="row">
+					                                            <div class="col-sm-3 employee_alt_mobile_tel_col">
+					                                                <div class="form-floating">
+					                                                    <input type="tel" class="form-control employee_alt_mobile_country_code" id="employee_alt_mobile_countryCode" style="height:50px !important;padding-left: 45px !important;"/>
+					                                                </div>
+					                                            </div>
+					                                            <div class="col-sm-9 employee_alt_mobile_col">
+					                                                <div class="form-floating">
+					                                                    <input type="text" id="employee_alternate_mobile" minlength="8" maxlength="15" class="form-control" style="padding-left: 0.3rem;" placeholder="Alternate Mobile" autocomplete="off" t-att-value="data['alternate_mobile'] || '' " follow_pattern_code="true" mobile_pattern_code="+91" onkeydown='return preventEditCountryCode(event);' onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);" ondrop="return false;"/>
+					                                                    <label for="employee_alternate_mobile" id='employee_profile_label_alternate_mobile'>Alternate Mobile</label>
+					                                                </div>
+					                                            </div>
+					                                        </div>
+					                                    </div>
+					                                    <div class="col-sm-4" id='employee_profile_div_gender'>
+					                                        <div class="form-floating">
+					                                            <select class="form-select" id="employee_gender" style="width: 100% !important;">
+					                                                <option value="" selected="selected">Select</option>
+					                                                <option value="Male">Male</option>
+					                                                <option value="Female">Female</option>
+					                                                <option value="Others">Others</option>
+					                                            </select>
+					                                            <label for="employee_gender" id='employee_profile_label_gender'>Gender</label>
+					                                        </div>
+					                                    </div>
+					                                    <div class="col-sm-4" id='employee_profile_div_nationality_id'>
+					                                        <input type="hidden" id="employee_nationality" t-att-value="data['nationality_id'] ? data['nationality_id'][0] || '' : ''"/>
+					                                        <div class="form-floating">
+					                                            <input type="text" class="form-control" t-att-value="data['nationality_id'] ? data['nationality_id'][1] || '' : ''" id="employee_nationality_value" placeholder="Nationality"/>
+					                                            <label for="employee_nationality" id='employee_profile_label_nationality_id'>Nationality</label>
+					                                        </div>
+					                                    </div>
+		            							</div>
+      		</div>
+		        							</div>
+                                            <h5 class="pl-5 ml-3">Address Information</h5>
+		        							<div class="row">
+		        								<div class="secContent" style="padding-right: calc(var(--bs-gutter-x) * .5) !important;">
+                                					<div class="row secBasicInfo employeeBasicInfo px-5"> <!--style="margin-bottom:1.5rem !important;"-->
+                                						<div class="col-sm-3 mb-4" id='candidate_profile_div_zipcode'>
+                                                            <div class="form-floating">
+                                                                <input type="text" maxlength="6" class="form-control" id="candidate_profile_zipcode" autocomplete="off" placeholder="Zipcode" t-att-value="data['zipcode'] || '' " onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);"/>
+                                                                <label for="candidate_zipcode" id='candidate_profile_zipcode'>Zipcode</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-3 mb-4" id='candidate_zipcode_profile_div_city'>
+                                                            <div class="form-floating">
+                                                                <input type="text" class="form-control" id="candidate_profile_city" autocomplete="off" placeholder="City" t-att-value="data['city'] || '' " style="text-transform: capitalize !important;" onblur="capitalizeFunction(event)" onkeypress="return isCharacterNumericKey(event);"/>
+                                                                <label for="candidate_profile_city" id='candidate_profile_city_label'>City</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-3 mb-4" id='candidate_profile_state_id_div'>
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search" id="candidate_profile_state_id">
+                                                                    <t t-if="data['state_id']">
+                                                                        <option t-att-value="data['state_id'][0]" selected="selected">
+                                                                            <t t-esc="data['state_id'][1]"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="candidate_profile_state_id" id='candidate_profile_state_id_label'>State</label>
+                                                            </div>
+                                                        </div>
+                                                      <div class="col-sm-3 mb-4" id='candidate_profile_country_id_div'>
+                                                            <div class="form-floating">
+                                                                <select class="form-select select-search" id="candidate_profile_country_id">
+                                                                    <t t-if="data['country_id']">
+                                                                        <option t-att-value="data['country_id'][0]" selected="selected">
+                                                                            <t t-esc="data['country_id'][1]"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="candidate_profile_country_id" id='candidate_profile_country_id_label'>Country</label>
+                                                            </div>
+                                                        </div>
+                                					</div>
+                                				</div>
+		        							</div>
+		        							<h5 class="pl-5 ml-3">Work Information</h5>
+		        							<div class="row">
+		        								<div class="secContent" style="padding-right: calc(var(--bs-gutter-x) * .5) !important;">
+                                					<div class="row secBasicInfo employeeBasicInfo px-5"> <!--style="margin-bottom:1.5rem !important;"-->
+                                						<div class="col-sm-4" id='employee_profile_div_date_of_joining'>
+					                                        <div class="form-floating"> 
+					                                            <input type="text" id="employee_date_of_joining" class="form-control date-picker" t-att-value="data['date_of_joining'] || '' " placeholder="Date Of Joining" autocomplete="off" onkeydown="return allow_tab_key(event);"/>
+					                                            <label for="employee_date_of_joining" id='employee_profile_label_date_of_joining'>Date Of Joining</label>
+					                                            <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+					                                        </div>
+					                                    </div>
+                                						<div class="col-sm-4" id='employee_profile_div_designation'>
+		                                                    <div class="form-floating">
+		                                                        <div class="form-floating mb-4">
+		                                                            <input type="text" id="employee_designation" class="form-control" placeholder="Designation" autocomplete="off" t-att-value="data['designation'] || '' "/>
+		                                                            <label id="employeeDesignationLabel">Designation</label>
+		                                                        </div>
+		                                                    </div>
+		                                                </div>
+                                						<div class="col-sm-4" id='employee_profile_div_work_location'>
+                                                            <div class="form-floating mb-4">
+                                                                <select class="form-select select-search" id="employee_work_location">
+                                                                    <t t-if="data['work_location']">
+                                                                        <option t-att-value="data['work_location']" selected="selected">
+                                                                            <t t-esc="data['work_location']"/>
+                                                                        </option>
+                                                                    </t>
+                                                                </select>
+                                                                <label for="employee_work_location">Work Location</label>
+                                                            </div>
+		                                                </div>
+		                                                <div class="col-sm-4" id='employee_profile_div_fresher'>
+							                                <div class="form-check form-check-inline mt-2">
+													            <input type="checkbox" class="form-check-input is_fresher_check" name="fresher_chk" id="fresher_check" autocomplete="off"/>
+																<label class="form-check-label" for="fresher_check">Check if Candidate a Fresher</label>
+															</div>
+							                            </div>
+                                                        <div class="col-sm-8"></div>
+                                                        <div class="col-sm-4" id='candidate_profile_div_intern'>
+							                                <div class="form-check form-check-inline mt-2">
+													            <input type="checkbox" class="form-check-input is_intern_check" name="intern_chk" id="intern_check" autocomplete="off"/>
+																<label class="form-check-label" for="intern_check">Check if Candidate a Intern</label>
+															</div>
+							                            </div>
+                                                        <div class="col-sm-8"></div>
+                                                        <div class="col-sm-12 intern_related_data" id='intern_related_data' style="display:none;">
+                                                            <div class="row">
+                                                                <div class="col">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" id="candidate_intern_start_date" class="form-control date-picker" t-att-value="data['intern_start_date'] || '' " placeholder="Internship Start Date" autocomplete="off" onkeydown="return allow_tab_key(event);"/>
+                                                                        <label for="candidate_intern_start_date" id='candidate_intern_start_date_label'>Internship Start Date</label>
+                                                                        <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <div class="form-floating">
+                                                                        <input type="text" id="candidate_intern_end_date" class="form-control date-picker" t-att-value="data['intern_end_date'] || '' " placeholder="Internship End Date" autocomplete="off" onkeydown="return allow_tab_key(event);"/>
+                                                                        <label for="candidate_intern_end_date" id='candidate_intern_end_date_label'>Internship End Date</label>
+                                                                        <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <!--<div class="form-floating">
+                                                                        <div class="form-floating mb-4">
+                                                                            <input type="text" id="employee_intern_location" class="form-control" placeholder="Internship Location" autocomplete="off" t-att-value="data['intern_location'] || '' "/>
+                                                                            <label id="employeeInternLocationLabel">Internship Location</label>
+                                                                        </div>
+                                                                    </div>-->
+                                                                    <div class="form-floating mb-4">
+                                                                        <select class="form-select select-search" id="employee_intern_location">
+                                                                            <t t-if="data['intern_location']">
+                                                                                <option t-att-value="data['intern_location']" selected="selected">
+                                                                                    <t t-esc="data['intern_location']"/>
+                                                                                </option>
+                                                                            </t>
+                                                                        </select>
+                                                                        <label for="employee_intern_location">Work Location</label>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col">
+                                                                    <div class="form-floating">
+                                                                        <select class="form-select" id="candidate_intern_type" style="width: 100% !important;">
+                                                                            <option value="" selected="selected">Select</option>
+                                                                            <option value="Unpaid">Unpaid</option>
+                                                                            <option value="Paid">Paid</option>
+                                                                        </select>
+                                                                        <label for="candidate_intern_type" id='candidate_intern_type_label'>Internship Type</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                					</div>
+                                				</div>
+		        							</div>
+		        							<t t-if = "data['status']">
+			        							<div class="row px-0">
+			        								<div class="col-md-3"><h5 class="pl-5 ml-3">Profile Status</h5></div>
+		        								</div>
+	        									<div class="row px-0">
+			        								<div class="pl-5 ml-5 col-md-9">
+			        									<span>
+			        										<t t-if="data['status'] == 'Initiated'"><span class="badge bg-primary" style="font-size:14px !important;">Initiated</span></t>
+									                        <t t-if="data['status'] == 'Submitted'"><span class="badge bg-warning" style="font-size:14px !important;">Submitted</span></t>
+									                        <t t-elif="data['status'] == 'Accepted'"><span class="badge bg-success" style="font-size:14px !important;">Accepted</span></t>
+									                        <t t-elif="data['status'] == 'Rejected'"><span class="badge bg-danger" style="font-size:14px !important;">Rejected</span></t>
+									                     </span>
+			        								</div>
+			        							</div>
+		        							</t>
+      									<!--</div>-->
+      									<div class="secFooter text-end">
+			      							<a href="javascript:;" class="btn btn-primary nextEmployeeTab candidate_other_info_nav_item_label" style="display:none !important;" tab_name="Basic Details">Next</a>
+			      							<a href="javascript:;" class="btn btn btn-primary action_save_candidate_profile_form" tab_name="Basic Details">Save</a>
+			                            </div>
+                        			</div>
+
+                        			<div class="tab-pane header_tab_pane" id="candidate_resume_details">
+			                            <div class="secHeader"><a href="javascript:;" class="headerLeftIcon menu-left-steps"><i class="evi-menu"></i></a>
+			                                <span class="secTitle">Education Details</span>
+			                            </div>
+			                            <div class="secContent">
+			                        	<div class="row">
+			                        		<div class="col-md-12">
+			                        			<div class="education_div_row row">
+					                        		<div class="col-md-9 pl-4">
+					                        			<span class="secTitle">Education Details </span>
+					      							</div>
+						                        	<div class="col-md-3">
+						                        		<a href="javascript:;" class="btn btn-primary addEducationDetails float-right mr-3 mt-2 mb-2" employee_id="" data-heading="Education Details">Add <i class="evi-graduate-alt"></i></a>
+						                        	</div>
+						                        	<div class="education_timeline_div col-md-12">
+					      							</div>
+			      								</div>
+			      							</div>
+			      						</div>
+			      						</div>
+			      						<div class="secFooter text-end">
+			      							<a href="javascript:;" class="btn btn-secondary previousEmployeeTab">Previous</a>
+			                                <a href="javascript:;" class="btn btn-primary nextEmployeeTab" tab_name="Resume">Next</a>
+			                            </div>
+			                        </div>
+
+                        			<div class="tab-pane header_tab_pane candidate_other_info_tab_pane" id="candidate_salary_structure_details">
+			                        	<div class="secContent salaryStructureDetailsSection">
+			                                <div class="row">
+			                                    <div>Please Enter your password</div>
+			                                    <div class="col-md-11">
+			                                    <div class="form-floating mb-3">
+			                                         <input type="password" class="form-control" placeholder="Password" autocomplete="new-password" id="salaryStructurePassword"/>
+			                                         <label for="salaryStructurePassword">Password</label>
+			                                         <p class="salaryStructurePasswordWarning" style="color: red; font-size: 0.7rem;display:none;">*Invalid Password</p>
+			                                      </div>
+			                                    </div>
+			                                    <div class="col-md-1" style="margin-top:0.5%;">
+			                                        <button class="btn btn-primary float-end validateSalaryStructurePassword">Validate</button>
+			                                    </div>
+			                                </div>
+			                            </div>
+			                            <div class="secFooter text-end">
+			      							<a href="javascript:;" class="btn btn-secondary previousEmployeeTab">Previous</a>
+			                                <a href="javascript:;" class="btn btn-primary nextEmployeeTab" tab_name="Salary Details">Next</a>
+			                            </div>
+			                        </div>
+                        			<div class="tab-pane header_tab_pane candidate_other_info_tab_pane" id="candidate_supporting_documents">
+		                        	<style>
+							    		div.employee_supporting_documents_div #employee_supporting_documents_label{
+							                border: 2px dotted rgb(146, 170, 176) !important;
+							                width: 100%;
+							                color: #86848a;
+							                top: 0px;
+							                height: 40px;
+							                text-align: left;
+							                text-align: center;
+							                position: relative;
+							                vertical-align: middle;
+							                padding: 5px 10px 10px 10px;
+							                cursor: pointer;
+							                background: #f5f1fb;
+							                margin-bottom: -7px;
+							            }
+							            div.documentTypeSelect span.select9-selection{
+							            	height: 50px !important;
+							    			padding-top: 3% !important;
+							    			padding-bottom : 0% !important;
+							            }
+							            div.documentTypeSelect span.select9-selection__arrow{top:20% !important;}
+							    	</style>
+								    	<div class="card supporting_documents_card h-100 mt-3 mb-3">
+											<div class="card-header supporting_documents_card_header pt-3 ml-2">
+			    								<div class="row px-1">
+			    									<div class="col-md-9"><span class="secTitle">Supporting Documents</span></div>
+			    									<div class="col-md-3">
+												    	<div class="clearfix text-end mb-3">
+												            <button type="button" class="btn btn-primary add_supporting_documents_row" >Add Row</button>
+												            <button type="button" class="btn btn-primary save_supporting_documents" >Save</button>
+												        </div>
+								    				</div>
+									         	</div>
+									         	<div class="row mt-3 mb-3 px-3">
+								    				<table id="supporting_documents_tree_view_table" class="table table-striped table-bordered" style="width:100%;">
+										              	  <thead>
+											                 <th scope="col" width="25% !important;">Document Type</th>
+											                 <th scope="col" width="65% !important;">Document</th>
+											                 <th scope="col" width="10% !important;">Actions</th>
+										                  </thead>
+											              <tbody class="employee_supporting_documents_table_body">
+											              	 <t t-if="supporting_documents_data and supporting_documents_data.length">
+											              	  	   <t t-foreach="supporting_documents_data" t-as="supporting_data">
+											              	  	   		<tr class="employee_supporting_documents_table_body_row">
+											              	  	   			<td>
+											              	  	   				<input type="hidden" id="employee_supporting_document_id" name="employee_supporting_document_id" t-att-value="supporting_data.id || '' "/>
+														                        <label class="documentType" id="document_type" t-att-employee_document_type_id="supporting_data.document_type_id[0] || ''">
+														                            <t t-esc="supporting_data.document_type_id[1] || '-'"/>
+														                        </label>
+														                    </td>
+														                    <td>
+														                    	<t t-call="separateViewDocs">
+										                                            <t t-set="res" t-value="document_file_details"/>
+										                                            <t t-set="isDelVis" t-value="false"/>
+										                                        </t>
+														                    </td>
+														                    <td style="position:relative;height: 50px !important;text-align:center;">
+														                    	<i class="fa fa-download download_employee_supporting_document" t-att-id="supporting_data.id || ''" style="padding-right:18px;cursor:pointer;"></i>
+														                    	<t t-if="session.is_admin">
+																                	<i class="fa fa-trash delete_employee_supporting_document" style="cursor:pointer;"></i>
+																                </t>
+																            </td>
+											              	  	   		</tr>
+											              	  	   </t>
+											              	  </t>
+											              </tbody>
+										           </table>
+								    			</div>
+									         </div>
+			      						</div>
+			      						<div class="secFooter text-end">
+			                                <a href="javascript:;" class="btn btn-secondary previousEmployeeTab">Previous</a>
+			                                <a href="javascript:;" class="btn btn-primary nextEmployeeTab" tab_name="Supporting Documents">Next</a>
+			                            </div>
+			                        </div>
+                        			<div class="tab-pane header_tab_pane" id="candidate_audit_trail_tab_content" t-if="session.is_admin">
+			                            <div class="row mr-0 pt-2" style="position: relative;">
+			                                <div>
+			                                    <ul class="nav nav-tabs">
+			                                        <li class="nav-item active">
+			                                            <a class="nav-link active" data-toggle="tab" href="#employee_audit_trail_tab" id="employee_activities_audit_trail">Candidate Activities</a>
+			                                        </li>
+			                                        <li class="nav-item">
+			                                            <a class="nav-link" data-toggle="tab" href="#employee_email_audit_trail_tab" id="employee_email_audit_trail">Email Audit</a>
+			                                        </li>
+			                                    </ul>
+			                                    <div class="tab-content">
+			                                        <div class="tab-pane container active" id="employee_audit_trail_tab">
+			                                            <div class="secContent candidate_audit_trail_content"></div>
+			                                        </div>
+			                                        <div class="tab-pane container fade" id="employee_email_audit_trail_tab">
+			                                            <div class="secContent employee_email_audit_trail_content pl-0"></div>
+			                                        </div>
+			                                    </div>
+			                                </div>
+			                            </div>
+			                            <div class="secFooter text-end">
+			                                <a href="javascript:;" class="btn btn-secondary previousEmployeeTab">Previous</a>
+			                            </div>
+			                        </div>
+                        			<div class="tab-pane header_tab_pane" id="candidate_offer_letter">
+                        				<div class="card offer_letter_card h-100 mt-3 mb-3">
+											<div class="card-header offer_letter_card_header pt-3 ml-2">
+			    								<div class="row px-1">
+			    									<div class="col-md-6"><span class="secTitle">Offer Letter</span></div>
+			    									<div class="col-md-3">
+			    										<div class="form-floating">
+                                                            <select class="form-select select-search offer_letter_select" id="candidate_offer_letter_id">
+                                                            </select>
+                                                            <label for="candidate_offer_letter_id" id='candidate_offer_letter_id_label'>Offer Letter</label>
+                                                        </div>
+			    									</div>
+			    									<div class="col-md-3 mt-2">
+												    	<div class="clearfix text-end mb-3">
+												    		<button type="button" class="btn btn-primary generate_offer_letter" >Generate Offer Letter</button>
+												        </div>
+								    				</div>
+									         	</div>
+									         	<div class="row mt-3 mb-3 px-3">
+								    				<table id="supporting_documents_tree_view_table" class="table table-striped table-bordered" style="width:100%;">
+										              	  <thead>
+											                 <th scope="col" width="25% !important;">Offer Letter</th>
+											                 <th scope="col" width="10% !important;">Actions</th>
+										                  </thead>
+											              <tbody class="employee_offer_letter_table_body">
+											              	<div class="offer_letter_table_row"></div>
+											              </tbody>
+										           </table>
+								    			</div>
+								    			<!--<div class="row mt-3">
+								    				<div class="col-md-12 mt-2">
+												    	<div class="clearfix text-end mb-3">
+												    		<t t-if="data['status'] == 'Accepted'">
+												    			<button type="button" class="btn btn-primary convert_candidate_into_employee" >Convert Into Employee</button>
+												    		</t>
+												        </div>
+								    				</div>
+								    			</div>-->
+                                                <div class="row px-1">
+			    									<div class="col-md-5"><span class="secTitle">Appointment Letter</span></div>
+			    									<div class="col-md-3">
+			    										<div class="form-floating">
+                                                            <select class="form-select select-search appointment_letter_select" id="candidate_appointment_letter_id">
+                                                            </select>
+                                                            <label for="candidate_appointment_letter_id" id='candidate_appointment_letter_id_label'>Appointment Letter</label>
+                                                        </div>
+			    									</div>
+			    									<div class="col-md-4 mt-2">
+												    	<div class="clearfix text-end mb-3">
+												    		<button type="button" class="btn btn-primary generate_appointment_letter" >Generate Appointment Letter</button>
+												        </div>
+								    				</div>
+									         	</div>
+									         	<div class="row mt-3 mb-3 px-3">
+								    				<table id="supporting_documents_tree_view_table" class="table table-striped table-bordered" style="width:100%;">
+										              	  <thead>
+											                 <th scope="col" width="25% !important;">Appointment Letter</th>
+											                 <th scope="col" width="10% !important;">Actions</th>
+										                  </thead>
+											              <tbody class="employee_appointment_letter_table_body">
+											              	<div class="appointment_letter_table_row"></div>
+											              </tbody>
+										           </table>
+								    			</div>
+								    			<div class="row mt-3">
+								    				<div class="col-md-12 mt-2">
+												    	<div class="clearfix text-end mb-3">
+												    		<t t-if="data['status'] == 'Accepted'">
+												    			<button type="button" class="btn btn-primary convert_candidate_into_employee" >Convert Into Employee</button>
+												    		</t>
+												        </div>
+								    				</div>
+								    			</div>
+									         </div>
+									     </div>
+									     <div class="secFooter text-end">
+			                                <a href="javascript:;" class="btn btn-secondary previousEmployeeTab">Previous</a>
+			                                <a href="javascript:;" class="btn btn-primary nextEmployeeTab" tab_name="Offer Letter">Next</a>
+			                            </div>
+      								</div>
+<!--                                    <div class="tab-pane header_tab_pane" id="candidate_appointment_letter">-->
+<!--                        				<div class="card appointment_letter_card h-100 mt-3 mb-3">-->
+<!--											<div class="card-header appointment_letter_card_header pt-3 ml-2">-->
+<!--			    								<div class="row px-1">-->
+<!--			    									<div class="col-md-5"><span class="secTitle">Appointment Letter</span></div>-->
+<!--			    									<div class="col-md-3">-->
+<!--			    										<div class="form-floating">-->
+<!--                                                            <select class="form-select select-search appointment_letter_select" id="candidate_appointment_letter_id">-->
+<!--                                                            </select>-->
+<!--                                                            <label for="candidate_appointment_letter_id" id='candidate_appointment_letter_id_label'>Appointment Letter</label>-->
+<!--                                                        </div>-->
+<!--			    									</div>-->
+<!--			    									<div class="col-md-4 mt-2">-->
+<!--												    	<div class="clearfix text-end mb-3">-->
+<!--												    		<button type="button" class="btn btn-primary generate_appointment_letter" >Generate Appointment Letter</button>-->
+<!--												        </div>-->
+<!--								    				</div>-->
+<!--									         	</div>-->
+<!--									         	<div class="row mt-3 mb-3 px-3">-->
+<!--								    				<table id="supporting_documents_tree_view_table" class="table table-striped table-bordered" style="width:100%;">-->
+<!--										              	  <thead>-->
+<!--											                 <th scope="col" width="25% !important;">Appointment Letter</th>-->
+<!--											                 <th scope="col" width="10% !important;">Actions</th>-->
+<!--										                  </thead>-->
+<!--											              <tbody class="employee_appointment_letter_table_body">-->
+<!--											              	<div class="appointment_letter_table_row"></div>-->
+<!--											              </tbody>-->
+<!--										           </table>-->
+<!--								    			</div>-->
+<!--								    			<div class="row mt-3">-->
+<!--								    				<div class="col-md-12 mt-2">-->
+<!--												    	<div class="clearfix text-end mb-3">-->
+<!--												    		<t t-if="data['status'] == 'Accepted'">-->
+<!--												    			<button type="button" class="btn btn-primary convert_candidate_into_employee" >Convert Into Employee</button>-->
+<!--												    		</t>-->
+<!--												        </div>-->
+<!--								    				</div>-->
+<!--								    			</div>-->
+<!--									         </div>-->
+<!--									     </div>-->
+<!--									     <div class="secFooter text-end">-->
+<!--			                                <a href="javascript:;" class="btn btn-secondary previousEmployeeTab">Previous</a>-->
+<!--			                                <a href="javascript:;" class="btn btn-primary nextEmployeeTab" tab_name="Appointment Letter">Next</a>-->
+<!--			                            </div>-->
+<!--      								</div>-->
+
+      								
+		            			</div>
+		        			</div>
+      					</div>
+		        	</div>
+      			</div>
+      		</div>
+      		<t t-call="CandidateFormModals"/>
+    </t>
+    
+    <t t-name="candidate_salary_structure_details_template">
+    	<style>
+    		div.salaryComponentsSelect span.select9-selection{
+            	height: 40px !important;
+    			padding-top: 2% !important;
+    			padding-bottom : 0% !important;
+            }
+            div.salaryComponentsSelect span.select9-selection__arrow{top:15% !important;}
+    	</style>
+    	<div class="row">
+    		<div class="col-md-12">
+    			<div class="salary_structure_div_row row">
+            		<div class="col-md-3 pl-4">
+            			<span class="secTitle">Salary Structure Details</span>
+					</div>
+					<t t-if="session.is_admin">
+						<div class="col-md-7">
+	    					<div class="form-check form-switch">
+	                           <input class="form-check-input" type="checkbox" role="switch" id="show_employee_view"/>
+	                           <label class="form-check-label" for="show_employee_view" id="show_employee_view_label">Show Candidate View</label>
+	                        </div>
+	    				</div>
+	    				<div class="col-md-2 pl-4">
+	                        <button class="btn btn-primary refreshSalaryStructurePassword"><span class="aui-icon aui-icon-small aui-iconfont-refresh" style="top:-2px;"></span>Refresh</button> 
+	                    </div>
+					</t>
+				</div>
+			</div>
+		</div>
+    	<div class="card salary_structure_block_card h-100 mt-3 mb-3">
+    		<div class="card-header salary_structure_block_card_header pt-3">
+    			<div class="row px-1">
+    				<t t-if="session.is_admin and show_employee_view != true">
+    				<div class="col-md-3">
+    					<div class="form-floating mb-4">
+    						<input type="hidden" id="employee_salary_structure_id" name="employee_salary_structure_id" t-att-value="data['id'] || ''"/>
+                			<input type="text" id="employeeSalaryStructureEffectiveDate" class="form-control date-picker" t-att-value="data['effective_date'] || ''" ondrop="return false;"/>
+		                    <label for="employeeSalaryStructureEffectiveDate">Effective Date</label>
+		                    <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2 salary_structure_calendar_icon"></i></a>
+		                </div>
+    				</div>
+    				<div class="col-md-3">
+    					<!--<div class="form-check form-switch float-start" style="margin-top: 5%;margin-left: 50%;">
+                           <input class="form-check-input" type="checkbox" role="switch" id="isactiveSalaryflexSwitchChecked" t-attr-checked="data['active'] == true ? checked : undefined;"/>
+                           <label class="form-check-label" for="isactiveSalaryflexSwitchChecked" id="employee_salary_structure_label_is_active">Active</label>
+                        </div>-->
+    				</div>
+    				<div class="col-md-3">
+	                     <!--<span>
+	                        <t t-if="data['status'] == 'Initiated'"><span class="badge bg-primary" style="font-size:18px !important;margin-top:4% !important;">Initiated</span></t>
+	                        <t t-elif="data['status'] == 'Approved'"><span class="badge bg-succcess" style="font-size:18px !important;margin-top:4% !important;">Approved</span></t>
+	                        <t t-elif="data['status'] == 'Rejected'"><span class="badge bg-danger" style="font-size:18px !important;margin-top:4% !important;">Rejected</span></t>
+	                     </span>-->
+                  	</div>
+    				<div class="col-md-3">
+				    	<div class="clearfix text-end mb-3">
+				            <button type="button" class="btn btn-primary add_salary_structure_detail_row" >Add Row</button>
+				            <button type="button" class="btn btn-primary save_salary_structure" >Save</button>
+				        </div>
+    				</div>
+    				</t>
+    			</div>
+    			<div class="row mt-3 mb-3 px-3">
+    				<table id="employee_salary_structure_tree_view_table" class="table table-striped table-bordered" style="width:100%;">
+		              	  <thead>
+			                 <th scope="col">Payslip Component</th>
+			                 <t t-if="session.is_admin and show_employee_view != true">
+			                 	<th scope="col">Type of Salary Payment</th>
+			                 	<th scope="col">Amount (Rs.)</th>
+			                 	<th scope="col" style="text-align:center;">Actions</th>
+			                 </t>
+			                 <t t-if="session.is_hrms_employee or show_employee_view == true">
+			                    <th scope="col" id="employee_family_label_actions">Per Month (In Rs.)</th>
+			                    <th scope="col" id="employee_family_label_actions">Per Annum (In Rs.)</th>
+			                </t>
+		                  </thead>
+			              <tbody class="employee_salary_structure_table_body">
+			              		<t t-if="data.increment_component_data and data.increment_component_data.length">
+						            <t t-foreach="data.increment_component_data" t-as="component_data">
+						            	<t t-if="component_data.amount != '0.00'">
+						                <tr class="employee_salary_structure_table_body_row">
+						                	<td>
+						                        <label class="salaryComponents" id="employee_salary_component" t-att-dpd_id="'salary_components'+ payslip_component[0]" t-att-employee_salary_component_id="component_data.payslip_component[0] || ''">
+						                            <t t-if="session.is_admin and show_employee_view != true">
+						                            	<t t-esc="component_data.payslip_component[1] || '-'"/>
+						                            </t>
+						                            <t t-else="">
+						                            	<t t-esc="component_data.payslip_component[3] || '-'"/>
+						                            </t>
+						                        </label>
+						                    </td>
+						                    <td>
+						                    	<t t-if="session.is_admin and show_employee_view != true">
+							                        <label id="employee_salary_credit_type">
+							                            <t t-esc="component_data.type_of_salary_credited || '-'"/>
+							                        </label>
+						                    	</t>
+						                    	<t t-if="session.is_hrms_employee or show_employee_view == true">
+						                    		<t t-if="component_data.type_of_salary_credited =='Monthly'">
+						                    			<label style="float:right;">
+						                    				<t t-esc="component_data.amount || '-'"/>
+						                    			</label>
+						                    		</t>
+						                    	</t>
+						                    </td>
+						                    <td style="text-align:right;">
+						                        <label id="employee_salary_amount">
+						                            <t t-if="component_data.type_of_salary_credited =='Monthly' and (session.is_hrms_employee or show_employee_view == true)">
+						                    			<t t-esc="(component_data.yearly_amount) || '-'"/>
+						                    		</t>
+						                    		<t t-else="">
+						                    			<t t-esc="component_data.amount || '-'"/>
+						                    		</t>
+						                        </label>
+						                    </td>
+						                    <t t-if="session.is_admin and show_employee_view != true">
+						                    <td style="position:relative;height: 50px !important;text-align:center;">
+								                <i class="fa fa-pencil-square-o edit_employee_salary_structure" style="padding-right:18px;cursor:pointer;"></i>
+								                <i class="fa fa-trash delete_employee_salary_structure" style="cursor:pointer;"></i>
+								            </td>
+						                    </t>
+						                </tr>
+			              				</t>
+						            </t>
+			              		</t>
+			              </tbody>
+		           </table>
+		           <t t-if="session.is_admin and show_employee_view != true">
+		           <div class="salary_structure_total">
+		              <div class="row">
+		                  <div class="col-md-6">
+		                      <span>Monthly Total:</span>
+		                      <span class="salary_structure_total_monthly"></span>
+		                  </div>
+		                  <div class="col-md-6">
+                              <span>Yearly Total:</span>
+                              <span class="salary_structure_total_yearly"></span>
+                          </div>
+		              </div>
+		           </div>
+		           </t>
+    			</div>
+    			<div class="row mb-3 mt-3 px-1">
+    				<div class="col-md-6">
+	    				 <label for="employee_salary_structure_additional_notes">Notes</label>
+	    				 <div class="form-static">
+	    				 	<!--<t t-if='session.is_admin and show_employee_view != true'>
+	    				 		<textarea id="employee_salary_structure_additional_notes" class="form-control" maxlength="120"><t t-esc="data['additional_notes'] || ''"/></textarea>
+	    				 	</t>
+	    				 	<t t-if="session.is_hrms_employee or show_employee_view == true">
+	    				 		<label id="employee_salary_structure_notes_label">
+	    				 			<t t-esc="data['additional_notes'] || ''"/>
+	    				 		</label>
+	    				 	</t>-->
+	    				 	<ul class="employee_salary_structure_notes">
+	    				 		<t t-if="data.notice and data.notice.length">
+						            <t t-foreach="data.notice" t-as="notice">
+						            	<li t-att-class="notice.class"><t t-esc="notice.value"/></li>
+	    				 			</t>
+	    				 		</t>
+	    				 	</ul>
+	    				 </div>
+    				</div>
+    			</div>
+ 	   		</div>
+    	</div>
+    	<!--<div class="secFooter text-end">
+			<a href="javascript:;" class="btn btn-secondary previousEmployeeTab">Previous</a>
+            <a href="javascript:;" class="btn btn-primary nextEmployeeTab" tab_name="Resume">Next</a>
+        </div>-->
+    </t>
+    
+    <t t-name='add_candidate_supporting_documents_detail'>
+    	<tr class="employee_supporting_documents_table_body_row">
+            <td>
+            	<input type="hidden" id="employee_supporting_document_id" name="employee_supporting_document_id" value=""/>
+            	<div class="d-flex">
+	            	<div class="col-md-12 px-0">
+	            		<div class="form-floating documentTypeSelect">
+			                <select class="form-select select-search documentType" t-att-id="'document_type'+ rowId"> 
+			                    <option value="">Select</option>
+			                </select>
+	                	</div>
+	            	</div>
+            	</div>
+            </td>
+            <td>
+                <div class="row">
+                	 <div class="col-md-12 employee_supporting_documents_div">
+                        <div class="form-group uploadDocGroup">
+		                    <label t-att-for="'employee_supporting_document'+ rowId" id="employee_supporting_documents_label">Drag and Drop File Here <span style="position: relative;">(.pdf,.jpg,.jpeg,.png,.doc,.docx,.zip,.jar,.7z)</span> </label>
+		                    <p class="employee_supporting_documents_warning pb-2" style="font-size:0.7rem;margin-top:5px;margin-bottom:-25px;">*File size should not exceed <t t-esc="session.supporting_document_file_limit ? Math.floor((session.supporting_document_file_limit/1000)/1000) : 1"/> MB and supported formats (.pdf,.jpg,.jpeg,.png,.doc,.docx,.zip,.jar,.7z)</p>
+		                    <input class="form-control employee_supporting_documentsClass" type="file" t-att-id="'employee_supporting_document'+ rowId" style="display:none;"/>
+		                </div>
+                        <div class="employeeSupportingDocumentsDocRows ml-3" style="display:none;">
+                            <ul class="list-attachments employeeSupportingDocumentsDocRowsUL row" style="display:flex;">
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </td>
+            <td style="position:relative;height: 50px !important;text-align:center;">
+                <i class="fa fa-check save_editable_employee_supporting_document" style="padding-right:18px;cursor:pointer;"></i>
+                <i class="fa fa-trash delete_employee_supporting_document" style="cursor:pointer;"></i>
+            </td>
+        </tr>
+    </t>
+    
+    <t t-name="separateCandidateViewDocs">
+        <li style="cursor:pointer;margin-right: 4px !important;" class="file-control-view separateDocContent col mb-2" >
+            <div t-att-class="(res['file_type'] == 'zip' || res['file_type'] == 'doc' || res['file_type'] == 'docx' || res['file_type'] == '7z'|| res['file_type'] == 'jar') ? 'view_DocContent_doc DocContent_doc' : 'view_DocContent_doc DocContent_doc view_separateViewDocs'" t-att-model="res['model'] || ''" t-att-data_type="res['file_data_type']" t-att-data_id="res['id']" t-att-data="res['file']" t-att-file_name="res['file_name']"  t-att-file_size="res['file_size']">
+                <t t-if="res['file_type'] == 'pdf'">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-pdf.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-elif="res['file_type'] == 'zip'">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-zip.png" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-elif="res['file_type'] == 'xls' || res['file_type'] == 'xlsx' ">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-xls.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-elif="res['file_type'] == 'doc' || res['file_type'] == 'docx' ">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-doc.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-elif="res['file_type'] == '7z' ">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-7z.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-elif="res['file_type'] == 'jar' ">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-jar.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <t t-else="">
+                    <img class="" src="hr_xploria/static/src/img/ico-file-jpg.svg" t-att-alt="res['file_name']"/>
+                </t>
+                <span class="title">
+                    <t t-esc="res['file_name']"/>
+                </span>
+                <span class="size">
+                	<t t-esc="res['file_size']"/>
+                	<t t-if="!res['model']">
+                		KB
+                	</t>
+                	<!--<t t-else="">
+                		KB
+                	</t>-->
+                </span>
+            </div>
+            <t t-if="isDelVis==true">
+            <ul class="list-actions delete_DocContent_ul">
+                <li class="delete_DocContent"><a href="javascript:;"><i class="evi-trash-can"></i></a></li>
+            </ul>
+            </t>
+        </li>
+    </t>
+    
+    <t t-name="candidate_supporting_documents_template">
+        <div class="card-header supporting_documents_card_header pt-3 ml-2">
+	        <div class="row px-1">
+	            <div class="col-md-9"><span class="secTitle">Supporting Documents</span></div>
+	            <div class="col-md-3">
+	                <div class="clearfix text-end mb-3">
+	                    <button type="button" class="btn btn-primary add_supporting_documents_row" >Add Row</button>
+	                    <button type="button" class="btn btn-primary save_supporting_documents" >Save</button>
+	                </div>
+	            </div>
+	        </div>
+	        <div class="row mt-3 mb-3 px-3">
+	            <table id="supporting_documents_tree_view_table" class="table table-striped table-bordered" style="width:100%;">
+	                  <thead>
+	                     <th scope="col" width="25% !important;">Document Type</th>
+	                     <th scope="col" width="65% !important;">Document</th>
+	                     <th scope="col" width="10% !important;">Actions</th>
+	                  </thead>
+	                  <tbody class="employee_supporting_documents_table_body">
+	                     <t t-if="supporting_documents_data and supporting_documents_data.length">
+	                           <t t-foreach="supporting_documents_data" t-as="supporting_data">
+	                                <tr class="employee_supporting_documents_table_body_row">
+	                                    <td>
+	                                        <input type="hidden" id="employee_supporting_document_id" name="employee_supporting_document_id" t-att-value="supporting_data.id || '' "/>
+	                                        <label class="documentType" id="document_type" t-att-employee_document_type_id="supporting_data.document_type_id[0] || ''">
+	                                            <t t-esc="supporting_data.document_type_id[1] || '-'"/>
+	                                        </label>
+	                                    </td>
+	                                    <td>
+	                                        <t t-call="separateViewDocs">
+	                                            <t t-set="res" t-value="document_file_details"/>
+	                                            <t t-set="isDelVis" t-value="false"/>
+	                                        </t>
+	                                    </td>
+	                                    <td style="position:relative;height: 50px !important;text-align:center;">
+	                                        <i class="fa fa-download download_employee_supporting_document" t-att-id="supporting_data.id || ''" style="padding-right:18px;cursor:pointer;"></i>
+	                                        <t t-if="session.is_admin">
+	                                            <i class="fa fa-trash delete_employee_supporting_document" style="cursor:pointer;"></i>
+	                                        </t>
+	                                    </td>
+	                                </tr>
+	                           </t>
+	                      </t>
+	                  </tbody>
+	           </table>
+	        </div>
+        </div>
+   </t>
+   
+   <t t-name="CandidateFormModals">
+   		<style>
+   			div.employee_invite_mobile_countrycode_div .iti__country-list {
+			    max-width: 220px !important;
+			}
+			
+			div.employee_invite_mobile_countrycode_div .iti__country-list {
+			    position: absolute;
+			    z-index: 9998;
+			    list-style: none;
+			    text-align: left;
+			    padding: 0;
+			    margin: 0 0 0 -1px;
+			    box-shadow: 1px 1px 4px rgb(0 0 0 / 20%);
+			    background-color: white;
+			    border: 1px solid #CCC;
+			    white-space: nowrap;
+			    max-height: 200px;
+			    overflow-y: scroll;
+			    -webkit-overflow-scrolling: touch;
+			}
+   		</style>
+        <script>
+            $(document).ready(function() {
+                $('#modalUploadPE').on('hidden.bs.modal', function() {
+                   $('#primary_education_mobile_country_code').remove();
+                });
+                $('#modalViewDoc').on('shown.bs.modal', function() {
+                    const element = document.getElementById('panzoom')
+                    const panzoom = Panzoom(element, {
+                          // options here
+                    });
+                    
+                    // enable mouse wheel
+                    const parent = element.parentElement
+                    parent.addEventListener('wheel', panzoom.zoomWithWheel);
+                });
+                $('#modalViewDoc').on('hidden.bs.modal', function() {
+                    const element = document.getElementById('panzoom')
+                    const panzoom = Panzoom(element, {
+                          // options here
+                    });
+                    panzoom.destroy();
+                });
+                $('#modalInviteProfile').on('shown.bs.modal', function() {
+	               $('#modalInviteProfile #InviteProfileFirstName').focus();
+	             });
+	             $('#modalInviteProfile').on('hidden.bs.modal', function() {
+	                $('.employee_invite_mobile_countrycode').remove();
+	             });
+            });
+        </script>
+        <div class="modal fade" id="modalViewDoc" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="exampleModalLabel">Uploaded Document</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:500px;text-align:center;">
+                        <embed class="embed_data_exp_doc"
+                            type="application/pdf"
+                            frameBorder="0"
+                            height="100%" width="100%" 
+                            ></embed>
+                            <div id="panzoom">
+                              <img class="embed_data_exp_img" style="max-height:100%; max-width:100%;"></img>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalEmailBodyData" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="apiDataModalLabel">Email Body</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height: 500px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalInviteProfile" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+               <div class="modal-dialog modal-dialog-centered">
+                  <div class="modal-content">
+                     <div class="modal-header">
+                        <h5 class="modal-title" id="UploadDocModalLabel">Convert Candidate as Employee</h5>
+                        <div class="btn-group ml-3" role="group">
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                     </div>
+                     <div class="modal-body" style="overflow: hidden;">
+                        <div class="row single_invite_body">
+                           <div class="col-md-6">
+                              <div class="form-floating mb-3">
+                                 <input type="text" class="form-control" placeholder="First Name" autocomplete="password" id="InviteProfileFirstName" pattern="^[A-Za-z][A-Za-z\\s]*$" onblur="capitalizeFunction(event)" style="text-transform:capitalize;" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);" onpaste="return isCharacterPaste(event);" ondrop="return false;"/> <!--  pattern="^[a-zA-Z\\s][a-zA-Z\\s]*$" -->
+                                 <label for="InviteProfileFirstName">First Name</label>
+                                 <p class="InviteProfileFirstNameWarning" style="color: red; font-size: 0.7rem;display:none;">*Invalid Name</p>
+                              </div>
+                           </div>
+                           <div class="col-md-6">
+                              <div class="form-floating mb-3">
+                                 <input type="text" class="form-control" placeholder="Last Name" autocomplete="password" id="InviteProfileLastName" pattern="^[A-Za-z][A-Za-z\\s]*$" onblur="capitalizeFunction(event)" style="text-transform:capitalize;" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);" onpaste="return isCharacterPaste(event);" ondrop="return false;"/> <!--  pattern="^[a-zA-Z\\s][a-zA-Z\\s]*$" -->
+                                 <label for="InviteProfileLastName">Last Name</label>
+                                 <p class="InviteProfileLastNameWarning" style="color: red; font-size: 0.7rem;display:none;">*Invalid Name</p>
+                              </div>
+                           </div>
+                            <div class="col-md-12 candidateEmailCrendentialsDiv" style="display:none;">
+                                <div class="form-floating mb-3">
+                                     <input type="text" class="form-control" placeholder="Email" id="InviteProfilePersonalEmail" ondrop="return false;" autocomplete="password" onkeyup='return ValidateEmailKeyUp(event)'/>
+                                     <label for="InviteProfilePersonalEmail">Personal Email</label>
+                                     <p class="InviteProfilePersonalEmailWarning" style="color: red; font-size: 0.7rem;display:none;">*Invalid email</p>
+                                  </div>
+                           </div>
+                           <div class="col-md-6">
+                              <div class="form-floating mb-3">
+                                 <input type="text" class="form-control" placeholder="Email" id="InviteProfileEmail" ondrop="return false;" autocomplete="password" onkeyup='return ValidateEmailKeyUp(event)'/>
+                                 <label for="InviteProfileEmail">Work Email</label>
+                                 <p class="InviteProfileEmailWarning" style="color: red; font-size: 0.7rem;display:none;">*Invalid email</p>
+                              </div>
+                           </div>
+                            <div class="col-md-6 candidateEmailCrendentialsDiv" style="display:none;margin">
+                              <div class="form-floating mb-3">
+                                 <input type="password" class="form-control" placeholder="Password" autocomplete="new-password" id="oneDotComPassword"/>
+                                 <label for="oneDotComPassword">Password</label>
+                            </div>
+                           </div>
+                            <div class="row">
+					           <div class="col-md-12">
+						            <div class="form-check form-check-inline mb-3">
+							            <input type="checkbox" class="form-check-input is_personalCredentialShow" name="personal_credential__candidate_show" id="is_personal_credential_candidate_show" autocomplete="off"/>
+										<label class="form-check-label" for="is_personalCredentialShow">Add Xploria Email Account Credentials</label>
+									</div>
+					            </div>
+                           </div>
+                           <div class="col-md-6">
+                              <div class="row">
+                                 <div class="col-sm-3 mb-3">
+                                    <div class="form-floating employee_invite_mobile_countrycode_div">
+                                       <input tabindex="-1" type="tel" class="form-control employee_invite_mobile_countrycode" autocomplete="password" id="employee_invite_mobile_country_code" style="height : 50px !important;"/>
+                                    </div>
+                                 </div>
+                                 <div class="col-sm-9 employee_invite_mobile_col">
+                                    <div class="form-floating mb-3">
+                                       <input type="text" minlength="8" maxlength="15" class="form-control" autocomplete="password" placeholder="Mobile" id="InviteProfileMobile" follow_pattern_code="true" onkeydown='return preventEditCountryCode(event);' onkeypress='return isNumericKey(event);' onpaste="return isNumericPaste(event);" ondrop="return false;"/>
+                                       <label for="InviteProfileMobile">Mobile</label>
+                                    </div>
+                                 </div>
+                              </div>
+                           </div>
+                           <div class="col-md-6">
+                              <div class="form-floating mb-3">
+                                 <input type="text" class="form-control date-picker" autocomplete="password" placeholder="Joining Data" id="InviteProfileJoiningDate"/>
+                                 <label for="InviteProfileJoiningDate">Joining Date</label>
+                                 <a class="form-icon"><i class="evi-calender-alt-2"></i></a>
+                              </div>
+                           </div>
+                           <div class="col-md-6">
+                              <div class="form-floating mb-3">
+                                 <input type="text" class="form-control" placeholder="Designation" autocomplete="password" id="InviteProfileDesignation" allow_spl="true" onblur="capitalizeFunction(event)" style="text-transform:capitalize;" onkeypress="return capitalizeTheFirstLetterOfEachWord(event);"  onpaste="return isCharacterPaste(event);" ondrop="return false;"/>
+                                 <label for="InviteProfileDesignation" id="UploadDocNumberLabel">Designation</label>
+                              </div>
+                           </div>
+                           <div class="col-md-6 quick_invite_employee_type_div">
+	                            <div class="form-floating mb-3">
+	                                <select class="form-select select-search employeeTypeID" id="employeeTypeId" t-att-disabled="session.is_admin == true ? undefined : true">
+	                                    <option value="">Select</option>
+	                                </select>
+				                    <label for="employeeTypeId" id="employeeTypeLabel">Employee Type</label>
+	                            </div>
+                           </div>
+                           <div class="col-md-6">
+                                <div class="form-check form-check-inline mt-2">
+						            <input type="checkbox" class="form-check-input isFreshercheck" name="fresher_chk" id="InviteProfileFreshercheck" autocomplete="off" disabled="disabled"/>
+									<label class="form-check-label" for="InviteProfileFreshercheck" style="opactity:1 !important;">Check for Fresher</label>
+								</div>
+                            </div>
+                          <!--<div class="row mb-3">
+					           <div class="col-md-12">
+						            <div class="form-check form-check-inline">
+							            <input type="checkbox" class="form-check-input is_personalCredentialShow" name="personal_credential__candidate_show" id="is_personal_credential_candidate_show" autocomplete="off"/>
+										<label class="form-check-label" for="is_personalCredentialShow">Add Xploria Email Account Credentials</label>
+									</div>
+					            </div>
+					       </div>
+                           <div class="col-md-6 candidateEmailCrendentialsDiv" style="display:none;margin">
+                              <div class="form-floating mb-3">
+                                 <input type="text" class="form-control" placeholder="Email" id="InviteProfilePersonalEmail" ondrop="return false;" autocomplete="password" onkeyup='return ValidateEmailKeyUp(event)'/>
+                                 <label for="InviteProfilePersonalEmail">Personal Email</label>
+                                 <p class="InviteProfilePersonalEmailWarning" style="color: red; font-size: 0.7rem;display:none;">*Invalid email</p>
+                              </div>
+                           </div>
+                           <div class="col-md-6 candidateEmailCrendentialsDiv" style="display:none;">
+                           		<div class="form-floating mb-3">
+	                                 <input type="password" class="form-control" placeholder="Password" autocomplete="new-password" id="oneDotComPassword"/>
+	                                 <label for="oneDotComPassword">Password</label>
+                                </div>
+      					   </div>-->
+                        </div>
+                     </div>
+                     <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary btn-sm save_candidate_and_invite_profile">Convert &amp; Invite</button>
+                     </div>
+                  </div>
+               </div>
+            </div>
+    </t>
+    
+    <t t-name="candidate_profile_audit_table_template">
+        <table id="candidate_profile_audit_table" class="table table-striped" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th style="width:20%">Updated Date Time</th>
+                    <th style="width:20%">Updated By</th>
+                    <th style="width:60%">Remarks</th>
+                    <!-- <th>Remarks</th> -->
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="result" t-as="audit">
+                    <tr>
+                        <td>
+                            <t t-esc="audit['last_modified_datetime_str']"/>
+                        </td>
+                        <td>
+                            <t t-esc="audit['name']"/>
+                        </td>
+                        <td>
+                            <t t-esc="audit['remarks']"/>
+                        </td>
+                        <td>
+                            <t t-esc="audit['last_modified_datetime']"/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+    
+    <t t-name="offer_letter_table_rows">
+    	<t t-if="offerLetterData and offerLetterData.length">
+    		<t t-foreach="offerLetterData" t-as="data">
+    			<tr>
+			    	<td>
+			    		<span><t t-esc="data.offer_letter_file_name"/></span>
+			    	</td>
+			      	 <td style="position:relative;height: 50px !important;text-align:center;">
+			            <button type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Download Offer Letter" class="btn btn-outline-secondary "><span style="font-size:16px;cursor:pointer;" class="form-icon download_candidate_offer_letter" t-att-data_id="data['id']" href="javascript:;"><i class="evi-download"></i></span></button>
+			            <button type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="View Offer Letter" class="btn btn-outline-secondary primary_education_send_email_btn"><span style="font-size:16px;cursor:pointer;" class="form-icon view_separateViewDocs" model="candidate.offer.letter" t-att-data_id="data['id']" t-att-file_name="data['offer_letter_file_name'] || ''"  href="javascript:;"><i class="evi-eye-alt"></i></span></button>
+			            <button type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Send Mail" class="btn btn-outline-secondary primary_education_send_email_btn"><span style="font-size:16px;cursor:pointer;" class="form-icon send_mail_candidate_offer_letter" t-att-data_id="data['id']" href="javascript:;"><i class="evi-envelope"></i></span></button>
+			        </td>
+		        </tr>
+    		</t>
+        </t>
+    </t>
+
+    <t t-name="appointment_letter_table_rows">
+    	<t t-if="appointmentLetterData and appointmentLetterData.length">
+    		<t t-foreach="appointmentLetterData" t-as="data">
+    			<tr>
+			    	<td>
+			    		<span><t t-esc="data.appointment_letter_file_name"/></span>
+			    	</td>
+			      	 <td style="position:relative;height: 50px !important;text-align:center;">
+			            <button type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Download Appointment Letter" class="btn btn-outline-secondary "><span style="font-size:16px;cursor:pointer;" class="form-icon download_candidate_appointment_letter" t-att-data_id="data['id']" href="javascript:;"><i class="evi-download"></i></span></button>
+			            <button type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="View Appointment Letter" class="btn btn-outline-secondary primary_education_send_email_btn"><span style="font-size:16px;cursor:pointer;" class="form-icon view_separateViewDocs" model="candidate.appointment.letter" t-att-data_id="data['id']" t-att-file_name="data['appointment_letter_file_name'] || ''"  href="javascript:;"><i class="evi-eye-alt"></i></span></button>
+			            <button type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="Send Mail" class="btn btn-outline-secondary primary_education_send_email_btn"><span style="font-size:16px;cursor:pointer;" class="form-icon send_mail_candidate_appointment_letter" t-att-data_id="data['id']" href="javascript:;"><i class="evi-envelope"></i></span></button>
+			        </td>
+		        </tr>
+    		</t>
+        </t>
+    </t>
+
+    <t t-name ="send_candidate_offer_letter_email">
+    	<style>
+    	#EmployeeEmailAttachmentsLabel{
+	            border: 2px dotted rgb(146, 170, 176) !important;
+	            width: 100%;
+	            color: #86848a;
+	            top: -7px;
+	            height: 50px;
+	            text-align: left;
+	            text-align: center;
+	            position: relative;
+	            vertical-align: middle;
+	            padding: 10px 10px 10px 10px;
+	            cursor: pointer;
+	            background: #f5f1fb;
+	            margin-bottom: -7px;
+            }
+    	</style>
+    	<ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#home">Email</a>
+            </li>
+            <!-- <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#menu1">Attachments</a>
+                </li> -->
+        </ul>
+        <!-- Tab panes -->
+        <div class="tab-content">
+            <div class="tab-pane container active email_template_div" id="home">
+                <div class="row mt-3" style="padding:0px;">
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <input type="text" placeholder="Email To" class="form-control email_to" id="email_to"/>
+                            <label>Email To</label>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="form-floating">
+                        	<input type="text" placeholder="Email CC" class="form-control email_cc" id="email_cc"/>
+	                        <label for='email_cc'>Email CC</label>
+                        </div>
+                    </div>
+                    <!-- <div class="mb-2">
+                        <div class="form-floating">
+                            <select class="form-select email_template_category" id="email_template" style="width:100% !important">
+                                <option value='0' selected="selected">Select</option>
+                                <t t-if="result">
+                                    <t t-foreach ="result.email_templates_category"  t-as="template">
+                                        <option t-att-value="template.id">
+                                            <t t-esc="template.name"/>
+                                        </option>
+                                    </t>
+                                </t>
+                            </select>
+                            <label>Template Category</label>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <select class="form-select email_template" id="email_template" style="width:100% !important">
+                                <option value='0' selected="selected">Select</option>
+                            </select>
+                            <label>Template</label>
+                        </div>
+                    </div>-->
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <input type="text" placeholder="Email Subject" class="form-control mail_subject" id="email_subject" />
+                            <label>Email Subject</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 emailOfferLetterAttachmentsDiv">
+                    	<div class="form-group">
+                            <label for="email_body">Attachment</label>
+                            <label for="employeeEmailAttachments" id="EmployeeEmailAttachmentsLabel">Drag and Drop Files Here <span style="position: relative;">(.pdf,.jpg,.jpeg,.png)</span> </label>
+                            <p class="employee_email_attachment_warning" style="font-size:0.7rem;margin-top:3px;margin-bottom:-3px;">*Max of <t t-esc="result.email_attachment_file_count_limit"/> Files ,File size should not exceed <t t-esc="Math.floor(session.max_file_upload_size/1000)"/> KB and Supported formats (.pdf,.jpg,.jpeg,.png)</p>
+		            		<input class="form-control employeeEmailAttachmentsClass" type="file" id="employeeEmailAttachments" multiple="multiple" accept="image/*,application/pdf" style="display:none;"/>
+                        </div>
+                        <div class="emailAttachmentsDocRows" style="display:none;">
+                        	<ul class="list-attachments emailAttachmentsDocRowsUL row" style="display:flex;">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="email_body">Email Body</label>
+                            <textarea class="form-control" rows="5" id="email_body"></textarea>
+                        </div>
+                        <div class="row" style="float:right">
+                            <div class="action_btn_offer">
+                                <button type="button" class="btn btn-primary send_email">Send</button>
+                                <button type="button" class="btn btn-secondary cancel_email">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane container fade" id="menu1">
+                <div class="row">
+                    <div class="col-md-12" style="padding:0px;">
+                    </div>
+                    <div class="row col-md-12" style="float:right">
+                        <div class="action_btn_offer">
+                            <button type="button" class="btn btn-primary send_email">Send</button>
+                            <button type="button" class="btn btn-secondary cancel_email">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name ="send_candidate_appointment_letter_email">
+    	<style>
+    	#EmployeeEmailAttachmentsLabel{
+	            border: 2px dotted rgb(146, 170, 176) !important;
+	            width: 100%;
+	            color: #86848a;
+	            top: -7px;
+	            height: 50px;
+	            text-align: left;
+	            text-align: center;
+	            position: relative;
+	            vertical-align: middle;
+	            padding: 10px 10px 10px 10px;
+	            cursor: pointer;
+	            background: #f5f1fb;
+	            margin-bottom: -7px;
+            }
+    	</style>
+    	<ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-toggle="tab" href="#home">Email</a>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane container active email_template_div" id="home">
+                <div class="row mt-3" style="padding:0px;">
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <input type="text" placeholder="Email To" class="form-control email_to" id="email_to"/>
+                            <label>Email To</label>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="form-floating">
+                        	<input type="text" placeholder="Email CC" class="form-control email_cc" id="email_cc"/>
+	                        <label for='email_cc'>Email CC</label>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="form-floating">
+                            <input type="text" placeholder="Email Subject" class="form-control mail_subject" id="email_subject" />
+                            <label>Email Subject</label>
+                        </div>
+                    </div>
+                    <div class="col-md-12 emailappointmentLetterAttachmentsDiv">
+                    	<div class="form-group">
+                            <label for="email_body">Attachment</label>
+                            <label for="employeeEmailAttachments" id="EmployeeEmailAttachmentsLabel">Drag and Drop Files Here <span style="position: relative;">(.pdf,.jpg,.jpeg,.png)</span> </label>
+                            <p class="employee_email_attachment_warning" style="font-size:0.7rem;margin-top:3px;margin-bottom:-3px;">*Max of <t t-esc="result.email_attachment_file_count_limit"/> Files ,File size should not exceed <t t-esc="Math.floor(session.max_file_upload_size/1000)"/> KB and Supported formats (.pdf,.jpg,.jpeg,.png)</p>
+		            		<input class="form-control employeeEmailAttachmentsClass" type="file" id="employeeEmailAttachments" multiple="multiple" accept="image/*,application/pdf" style="display:none;"/>
+                        </div>
+                        <div class="emailAttachmentsDocRows" style="display:none;">
+                        	<ul class="list-attachments emailAttachmentsDocRowsUL row" style="display:flex;">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label for="email_body">Email Body</label>
+                            <textarea class="form-control" rows="5" id="email_body"></textarea>
+                        </div>
+                        <div class="row" style="float:right">
+                            <div class="action_btn_offer">
+                                <button type="button" class="btn btn-primary send_email">Send</button>
+                                <button type="button" class="btn btn-secondary cancel_email">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane container fade" id="menu1">
+                <div class="row">
+                    <div class="col-md-12" style="padding:0px;">
+                    </div>
+                    <div class="row col-md-12" style="float:right">
+                        <div class="action_btn_offer">
+                            <button type="button" class="btn btn-primary send_email">Send</button>
+                            <button type="button" class="btn btn-secondary cancel_email">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="candidate_profile_email_audit_table_template">
+        <script>
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+              return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+        </script>
+
+        <table id="employee_profile_email_audit_table" class="table table-striped" style="width:100% !important;">
+            <thead>
+                <tr>
+                    <th style="width:10% !important;">Email Sent on</th>
+                    <th style="width:10% !important;">Email From</th>
+                    <th style="width:10% !important;">Email To</th>
+                    <th style="width:15% !important;">Email CC</th>
+                    <th style="width:40% !important;">Email Subject</th>
+                    <th style="width:5% !important;">State</th>
+                    <!-- <th>Remarks</th> -->
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="result" t-as="audit">
+                    <tr>
+                        <td style="width:10% !important;">
+                            <t t-esc="audit['mail_date_sent_str']"/>
+                        </td>
+                        <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="audit['mail_from'] ? audit['mail_from'] : 'Email From'" style="text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap;width:10%">
+                            <!--<t t-esc="audit['mail_from']"/>-->
+                            <t t-if="audit['mail_from']">
+                                <t t-esc="audit['mail_from']"/>
+                            </t>
+                        </td>
+                        <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="audit['mail_to'] ? audit['mail_to'] : 'Email To'" style="text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap;width:10%;">
+                            <!--<t t-esc="audit['mail_to']"/>-->
+                            <t t-if="audit['mail_to']">
+                                <t t-foreach="audit['mail_to']" t-as="audit_mail_to">
+                                    <t t-esc="audit_mail_to"/><br></br>
+                                </t>
+                            </t>
+                        </td>
+                        <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="audit['mail_cc'] ? audit['mail_cc'] : 'Email Cc'" style="text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap;width:15%;">
+                            <!--<t t-esc="audit['mail_cc']"/>-->
+                            <t t-if="audit['mail_cc']">
+                                <t t-foreach="audit['mail_cc']" t-as="audit_mail_cc">
+                                    <t t-esc="audit_mail_cc"/><br></br>
+                                </t>
+                            </t>
+                        </td>
+                        <td style="width:40% !important;">
+                            <a href="javascript:;" id="view_email_audit_subject" t-att-email_body="audit['mail_body']">
+                                <t t-raw="audit['mail_subject']"/>
+                            </a>
+                        </td>
+                        <td style="text-transform: capitalize;width:5%;">
+                            <t t-if="audit['state']!='incoming'">
+                                <a class="form-icon" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" title="Outgoing"><i class="evi-message-outgoing"></i></a>
+                            </t>
+                            <t t-else="">
+                                <a class="form-icon" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" title="Incoming"><i class="evi-message-incoming"></i></a>
+                            </t>
+                        </td>
+                        <td>
+                            <t t-esc="audit['mail_date_sent']"/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+    <t t-name="CandidateProfileTopBarView">
+      <script>
+         $(".employee_form_back").bind("click", (function() {
+             $("#candidate_form_back").click();
+         }));
+      </script>
+      <div class="container-outer">
+         <ul class="keyAttributeBlocks">
+         	<li style="width: 10.3333% !important">
+               <div class="panel-body" style="width: 100% !important;">
+                  <div class="row-attribute">
+                     <span style="width: 100% !important;white-space: break-spaces;">Candidate Profile <i class="evi-users-2"></i></span>
+                  </div>
+                  <div class="row-attribute pl-4">
+                     <a href="javascript:;" class="btn btn-outline-primary btn-sm employee_form_back">
+                        <i class="evi-arrow-left"></i>
+                     </a>
+                  </div>
+               </div>
+            </li>
+            <li style="width: 33.3333% !important">
+               <div class="panel-body">
+                  <div class="row-attribute">
+                     <label>First Name</label>
+                     <span style="text-transform:capitalize;">
+                        <t t-esc="data['first_name'] || '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Middle Name</label>
+                     <span style="text-transform:capitalize;">
+                        <t t-esc="data['middle_name'] || '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Last Name</label>
+                     <span style="text-transform:capitalize;">
+                        <t t-esc="data['last_name'] || '-' "/>
+                     </span>
+                  </div>
+               </div>
+            </li>
+            <li style="width: 33.3333% !important">
+               <div class="panel-body">
+                  <div class="row-attribute">
+                     <label>Email ID</label>
+                     <span>
+                        <t t-esc="data['email'] || '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Mobile Number</label>
+                     <span class="header_card_employee_mobile_number">
+                        <t t-esc="data['mobile'] || '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Alternate Mobile</label>
+                     <span class="header_card_employee_alt_mobile_number">
+                        <t t-esc="data['alternate_mobile'] || '-' "/>
+                     </span>
+                  </div>
+               </div>
+            </li>
+            <li style="width: 33.3333% !important">
+               <div class="panel-body">
+                  <div class="row-attribute">
+                     <label>Gender</label>
+                     <span>
+                        <t t-esc="data['gender'] || '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Nationality</label>
+                     <span>
+                        <t t-esc="data['nationality_id'] ? data['nationality_id'][1] || '-' : '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Designation</label>
+                     <span style="text-transform:capitalize;">
+                        <t t-esc="data['designation'] || '-' "/>
+                     </span>
+                  </div>
+               </div>
+            </li>
+            <li style="width: 33.3333% !important">
+            	<div class="panel-body">
+                  <div class="row-attribute">
+                     <label>Work Location</label>
+                     <span>
+                        <t t-esc="data['work_location'] || '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Date Of Joining</label>
+                     <span>
+                        <t t-esc="data['date_of_joining'] || '-' "/>
+                     </span>
+                  </div>
+                  <div class="row-attribute">
+                     <label>Status</label>
+                     <span>
+                        <t t-if="data['status'] == 'Initiated'"><span class="badge bg-primary" style="font-size:13px !important;">Initiated</span></t>
+                        <t t-elif="data['status'] == 'Submitted'"><span class="badge bg-warning" style="font-size:13px !important;">Submitted</span></t>
+                        <t t-elif="data['status'] == 'Accepted'"><span class="badge bg-success" style="font-size:13px !important;">Accepted</span></t>
+                        <t t-elif="data['status'] == 'Rejected'"><span class="badge bg-danger" style="font-size:13px !important;">Rejected</span></t>
+                     </span>
+                  </div>
+               </div>
+            </li>
+         </ul>
+      </div>
+    </t>
+</templates>

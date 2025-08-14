@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+    <t t-name="employee_reimbursement_employee_tree_template">
+        <table id="employee_profile_reimbursement_table" class="table" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>Reimbursement ID</th>
+                    <th>Customer Name</th>
+                    <th>Invoice Number</th>
+                    <th>Invoice Date</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Payment Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-if="data.length">
+                    <t t-foreach="data" t-as="asset">
+                        <tr>
+                            <td>
+                                <t t-esc="asset['reimbursement_id']"/>
+                            </td>
+                            <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset['customer_name']" style="text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap;width:10%">
+                                <t t-esc="asset['customer_name']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['bill_number']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['invoice_date']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['total_amount']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['status']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['payment_status']"/>
+                            </td>
+                            <td>
+                                <i class="fa fa-pencil-square-o edit_reimburse_row" t-att-data_id="asset['id']" style="padding-right:18px;cursor:pointer;"></i>
+                            </td>
+                        </tr>
+                    </t>
+                </t>
+                <t t-else="">
+                    <tr class="odd"><td valign="top" colspan="8" class="dataTables_empty" style="text-align:center;">No Pending Reimbursement Available</td></tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+    <t t-name="employee_reimbursement_popup_template">
+        <div id='reimbursement_modal'>
+            <input type="hidden" class="employeeReimburseId" t-att-value="data['id'] || ''"/>
+            <div class="row" t-if="data['reimbursement_id']">
+                <div class="col-md-12">
+                    <strong>
+                        <h4 class="title_style mb-0 py-2 pt-2"  style ="color: #4c4c4c !important;">
+                            <label>Reimbursement ID - <t t-esc="data['reimbursement_id']"/></label>
+                        </h4>
+                    </strong>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" placeholder="Bill Number" autocomplete="password" id="bill_number"  t-att-value="data['bill_number'] || '' "/>
+                        <label for="bill_number">Bill Number</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" id="invoice_date" class="form-control date-picker" t-att-value="data['invoice_date'] || '' " placeholder="Invoice Date" autocomplete="off" onkeydown="return allow_tab_key(event);"/>
+                        <label for="invoice_date">Invoice Date</label>
+                        <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <div class="form-check form-switch float-start">
+                        <input class="form-check-input" type="checkbox" role="switch" id="isgstflexSwitchCheckChecked"/>
+                        <label class="form-check-label" for="isgstflexSwitchCheckChecked" id="is_gst_applicable">GST Applicable</label>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-2" t-if="session.is_admin">
+                    <div class="form-check form-switch float-start">
+                        <input class="form-check-input" type="checkbox" role="switch" id="is_rent_switch"/>
+                        <label class="form-check-label" for="is_rent_switch" id="is_rent">Rent</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" id="customer_gst_number" class="form-control" t-att-value="data['customer_gst_number'] || '' " placeholder="Customer GST Number" autocomplete="off"/>
+                        <label for="customer_gst_number">Customer GST Number</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-floating">
+                        <input type="text" id="customer_name" class="form-control" t-att-value="data['customer_name'] || '' " placeholder="Customer Name" autocomplete="off" />
+                        <label for="customer_name">Customer Name</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 mt-2 mb-2">
+                    <div class="form-floating">
+                        <textarea class="form-control" style="min-height: 100px;" id="customer_address" placeholder="Customer Address"><t t-esc="data['customer_address'] || ''"/></textarea>
+                        <label for="customer_address">Customer Address</label>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 mt-2 mb-2">
+                    <div class="form-floating">
+                        <textarea class="form-control" style="min-height: 100px;" id="description" placeholder="Description"><t t-esc="data['description'] || ''"/></textarea>
+                        <label for="description">Description</label>
+                    </div>
+                </div>
+            </div>
+            <div class='row'>
+                <div class = "card h-100 mt-3 mb-3">
+                    <div class="row px-1">
+                        <div class="col-md-10"><span class="secTitle"><h4>Reimbursement Lines</h4></span></div>
+
+                        <div class="col-md-2 text-end">
+                            <t t-if="data['status']=='Initiated' || data['status'] == undefined">
+                                <button type="button" class="btn btn-primary add_new_item" >Add Line</button>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="row  mt-3 mb-3 px-3">
+                        <table id="gst_items" class="table table-striped table-bordered" cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th>Line Description</th>
+                                    <th>CGST Amount</th>
+                                    <th>SGST Amount</th>
+                                    <th>IGST Amount</th>
+                                    <th>Line Total Amount</th>
+                                    <t t-if="data['status']=='Initiated' || data['status'] == undefined"><th>Action</th></t>
+                                </tr>
+                            </thead>
+                            <tbody id="gst_items_body">
+                                <!-- <t t-else="">
+                                    <tr class="odd"><td valign="top" colspan="5" class="dataTables_empty" style="text-align:center;">Please Add Reimbursement Lines</td></tr>
+                                </t> -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-between">
+                <div class = 'card'>
+                    <div class="row px-1">
+                        <div class="col-md-10"><span class="secTitle"><h4>Totals</h4></span></div>
+                    </div>
+                    <div class="row  mt-3 mb-3 px-3">
+                        <div class="col">
+                            <div class="form-floating">
+                                <input type="text" id="cgst_amount" class="form-control gst_amount" t-att-value="data['cgst_amount'] || '0.00' " placeholder="CGST Amount" autocomplete="off" percentage_field="true" onkeypress='return isNumericKey(event);'/>
+                                <label for="cgst_amount">Total CGST Amount</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-floating">
+                                <input type="text" id="sgst_amount" class="form-control gst_amount" t-att-value="data['sgst_amount'] || '0.00' " placeholder="SGST Amount" autocomplete="off" percentage_field="true" onkeypress='return isNumericKey(event);'/>
+                                <label for="sgst_amount">Total SGST Amount</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-floating">
+                                <input type="text" id="igst_amount" class="form-control gst_amount" t-att-value="data['igst_amount'] || '0.00' " placeholder="IGST Amount" autocomplete="off" percentage_field="true" onkeypress='return isNumericKey(event);'/>
+                                <label for="igst_amount">Total IGST Amount</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-floating">
+                                <input type="text" id="total_amount" class="form-control" t-att-value="data['total_amount'] || '0.00' " placeholder="Total Amount" autocomplete="off" percentage_field="true" onkeypress='return isNumericKey(event);'/>
+                                <label for="total_amount">Total Amount</label>
+                            </div>
+                        </div>
+                        <div class="col">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-2 mb-2 justify-content-between">
+                <div class="col reimbursement_file_div">
+                    <t t-if="!data['bill_attachment_file_name']">
+                        <t t-call="reimburse_empty_file"/>
+                    </t>
+                    <t t-else="">
+                        <t t-call="reimburse_file_template">
+                            <t t-set="doc" t-value="{'file_name': data['bill_attachment_file_name'], 'model': data['model'], 'field': data['field'], 'id': data['id']}"/>
+                        </t>
+                    </t>
+                </div>
+                <div class="col align-self-center">
+                    <div class="form-floating">
+                        <input type="text" id="tds_amount" class="form-control" t-att-value="data['tds_amount'] || '0.00' " placeholder="TDS Amount" autocomplete="off" onkeypress='return isNumericKey(event);'/>
+                        <label for="tds_amount">TDS </label>
+                    </div>
+                </div>
+            </div>
+            <div class="row" t-if="session.is_admin">
+                <div class="col-md-4">
+                </div>
+            </div>
+            <div class="row mt-2 float-right">
+                <div class="col-md-12 mb-3">
+                    <button t-if="data['status'] == 'Submitted' and session.is_admin" class="btn btn-primary approve_reimbursement_data">Approve</button>
+                    <button t-if="data['status'] == 'Submitted' and session.is_admin" class="btn btn-danger reject_reimbursement_data">Reject</button>
+                    <button t-if="data['status'] == 'Initiated' || data['status'] == undefined || session.is_admin" class="btn btn-primary save_reimbursement_data">Save</button>
+                    <button t-if="data['status'] == 'Initiated' || data['status'] == undefined" class="btn btn-primary submit_reimbursement_data">Submit</button>
+                    <button t-if="data['id']" t-att-id="data['id'] and data['status'] != 'Submitted'" class="btn btn-primary clone_reimbursement">Clone</button>
+                    <button t-if="data['status'] == 'Initiated'" t-att-id="data['id']" class="btn btn-danger delete_reimbursement">Delete</button>
+                    <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="reimburse_empty_file">
+        <input type="file" class="reimbursement_file" style="height:0px !important; display:none !important;" accept="image/*,application/pdf"/>
+        <a style="width: 100% !important;" href="javascript:;" class="reimbursement_file_a">Upload Attachment</a>
+        <p class="reimbursement_file_warning" style="font-size:0.7rem;margin-top:3px;margin-bottom:-3px;">File size should not exceed <t t-esc="formatBytes(session.reimburse_file_limit, 2)"/> <br/> Supported formats (.pdf,.jpg,.jpeg,.png)</p>
+    </t>
+
+    <t t-name="reimburse_file_template">
+        <li style="cursor:pointer;margin-right: 4px !important;height:50px;" class="file-control-view view_reimburse_file uploadedDocContent col mb-2" t-att-reimburse_id="doc['id']"  t-att-file_name="doc['file_name']"  t-att-file_size="doc['file_size']" t-att-file="doc['file']" t-att-model="doc['model']" t-att-field="doc['field']">
+            <div class="view_doc">
+                <t t-if="doc['file_name'].split('.')[1] == 'pdf'">
+                    <img class="" style="width: 25px;" src="hr_xploria/static/src/img/ico-file-pdf.svg" t-att-alt="doc['file_name']"/>
+                </t>
+                <t t-else="">
+                    <img class="" style="width: 25px;" src="hr_xploria/static/src/img/ico-file-jpg.svg" t-att-alt="doc['file_name']"/>
+                </t>
+                <span class="title">
+                    <t t-esc="doc['file_name']"/>
+                </span>
+                <ul class="list-actions delete_reimburse_doc_ul">
+                    <li class="delete_reimburse_doc"><a href="javascript:;"><i class="evi-trash-can"></i></a></li>
+                </ul>
+            </div>
+        </li>
+    </t>
+
+    <t t-name="employee_reimbursement_approval_tree_template">
+        <div class="dropdown" style="float:right;">
+            <a href="javascript:;" class="btn btn-outline-primary employee_reimbursements_approval_view_header dropdown-toggle" data-bs-toggle="dropdown">Actions</a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item approve_reimburse_approval_template" href="javascript:;">Approve Reimbursement</a></li>
+                <li><a class="dropdown-item reject_reimburse_approval_template" href="javascript:;">Reject Reimbursement</a></li>
+            </ul>
+        </div>
+
+        <table id="employee_profile_reimbursement_table" class="table" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th scope="col"><input style="margin-left: 1%;margin-top: 4px;position: relative;" id="reimbursement_ids" class="form-check-input check_all" type="checkbox"/></th>
+                    <th>Reimbursement ID</th>
+                    <th>Employee</th>
+                    <th>Invoice Number</th>
+                    <th>Invoice Date</th>
+                    <th>Description</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Payment Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-if="data.length">
+                    <t t-foreach="data" t-as="asset">
+                        <tr t-att-data_id="asset['id']">
+                            <td>
+                                <input style="margin-left: 1%;margin-top: 4px;position: relative;" class="form-check-input  chk" t-att-id="asset['id']" type="checkbox"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['reimbursement_id']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['employee_details']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['bill_number']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['invoice_date']"/>
+                            </td>
+                            <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset['description']" style="text-overflow: ellipsis;overflow: hidden;max-width:120px;white-space:nowrap;width:10%">
+                                <t t-esc="asset['description']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['total_amount']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['status']"/>
+                            </td>
+                            <td>
+                                <t t-esc="asset['payment_status']"/>
+                            </td>
+                            <td>
+                                <span class="aui-icon aui-icon-small aui-iconfont-like approve_reimburse_row text-success" t-attr-id="asset['id']" style="--aui-icon-size:20px !important;margin-top:0px !important;cursor:pointer;"></span>
+                                <span class="aui-icon aui-icon-small aui-iconfont-like reject_reimburse_row text-danger" t-attr-id="asset['id']" style="transform: rotate(180deg);--aui-icon-size:20px !important;margin-top:0px !important;cursor:pointer;"></span>
+                            </td>
+                        </tr>
+                    </t>
+                </t>
+                <t t-else="">
+                    <tr class="odd"><td valign="top" colspan="10" class="dataTables_empty" style="text-align:center;">No Pending Reimbursement Available</td></tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="EmployeeReimbursementTreeView">
+        <style>
+            .employee_reimbursement_tree_data{cursor:pointer;}
+            @media only screen and (min-width:481px) and (max-width: 768px){
+				.dropbox{
+					font-size:10px;
+				}
+			}
+            @media only screen and (min-width:769px) and (max-width: 1024px){
+				.dropbox{
+					font-size:11px;
+				}
+			}
+            @media only screen and (min-width:1025px) and (max-width: 1200px){
+				.dropbox{
+					font-size:12px;
+				}
+			}
+            @media only screen and (min-width:1201px) and (max-width: 1300px){
+				.dropbox{
+					font-size:14px;
+				}
+			}
+        </style>
+        <div class="site-content" style="font-size: 16px; ">
+            <div class="container-outer" style="padding-right: 8% !important;padding-left: 8% !important;">
+                <div class="inner-content">
+                   <div class="row">
+                      <div class="col-md-12">
+                         <div class="row mb-2">
+                            <div class="col">
+                                <div class="d-flex ml-3 mt-2">
+                                    <div class="btn-group" role="group">
+                                        <input type="checkbox" class="btn-check" name="employee_status_group_filter" value="All" id="employee_ftr_all" autocomplete="off" checked="1"/>
+                                        <label class="btn btn-outline-secondary " for="employee_ftr_all" style="border-top-left-radius: 25px !important;border-bottom-left-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">All</label>
+                                        <input type="checkbox" class="btn-check" name="employee_status_group_filter" value="Initiated" id="employee_ftr_initiated" autocomplete="off"/>
+                                        <label class="btn btn-outline-secondary " for="employee_ftr_initiated" style="font-size:16px !important;border:1px solid #ccc;">Initiated</label>
+                                        <input type="checkbox" class="btn-check" name="employee_status_group_filter" value="Submitted" id="employee_ftr_submitted" autocomplete="off"/>
+                                        <label class="btn btn-outline-secondary " for="employee_ftr_submitted" style="font-size:16px !important;border:1px solid #ccc;">Submitted</label>
+                                        <input type="checkbox" class="btn-check" name="employee_status_group_filter" value="Approved" id="employee_ftr_approved" autocomplete="off"/>
+                                        <label class="btn btn-outline-secondary " for="employee_ftr_approved" style="font-size:16px !important;border:1px solid #ccc;">Approved</label>
+                                        <input type="checkbox" class="btn-check" name="employee_status_group_filter" value="Rejected" id="employee_ftr_rejected" autocomplete="off"/>
+                                        <label class="btn btn-outline-secondary " for="employee_ftr_rejected" style="border-top-right-radius: 25px !important;border-bottom-right-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">Rejected</label>
+                                    </div>
+                                </div>
+                            </div>
+                             <div class="col">
+                                 <div class="form-floating mt-1">
+                                    <select class="form-select select-search" id="reimburse_payment_type">
+                                        <option value="">Select</option>
+                                        <option value="Initiated">Initiated</option>
+                                        <option value="Reimbursed">Reimbursed</option>
+                                        <option value="Not Applicable">Not Applicable</option>
+                                    </select>
+                                    <label class = "dropbox" for="reimburse_payment_type">Payment Status</label>
+                                </div>
+                             </div>
+                            <div class="col" t-if="session.is_admin">
+                                <div class="form-floating mt-1">
+                                    <select class="form-select select-search" id="reimburse_tax_type">
+                                        <option value="">Select</option>
+                                        <option value="Not Filed">Not Filed</option>
+                                        <option value="Filed">Filed</option>
+                                        <option value="Not Applicable">Not Applicable</option>
+                                        <option value="Input Credit Not Applicable">Input Credit Not Applicable</option>
+                                    </select>
+                                    <label class="dropbox" for="reimburse_tax_type">Tax Status</label>
+                                </div>
+                            </div>
+                            <div class="col" t-if="session.is_admin">
+                                <div class="form-floating mt-1">
+                                    <select class="form-select select-search" id="reimburse_date_filter_applies">
+                                        <option value="">Select</option>
+                                        <option value="Payment">Payment</option>
+                                        <option value="Tax">Tax</option>
+                                    </select>
+                                    <label class = "dropbox" for="reimburse_tax_type">Date Applies On</label>
+                                </div>
+                            </div>
+                            <div class="col" t-if="session.is_admin">
+                                <div class="form-floating mt-1">
+                                    <select class="form-select select-search period_tree_filter" id="period_tree_filter"></select>
+                                    <label for="period_tree_filter">Month/Year</label>
+                                </div>
+                            </div>
+                            <div class="col">
+                               <div class="m-3">
+                                  <div class="header-search" style="width:75%;">
+                                     <input id="employee_reimburse_search_filter" type="search" class="form-control"  placeholder="Search..." style="-webkit-box-shadow: none;border:1px solid #CED4DA;font-size:16px !important;"/>
+                                     <a href="javascript:;"><i class="evi-search-alt"></i></a>
+                                     <button class="btn btn_primary d-none" type="button"><i class="fa fa-search"></i></button>
+                                  </div>
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                      <div class="col-md-12">
+                         <div class="card mb-3">
+                            <div class="card-body">
+                                <button class="reimburse_breadcrumb_home_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="reimburse_tax_processed_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="reimburse_clone_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="approve_reimburse_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="reject_reimburse_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="export_approved_reimburse_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="export_filters_reimburse_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="create_reimburse_form" style="height:0px !important;display:none !important;"></button>
+                                <button class="reimburse_payment_processed_form" style="height:0px !important;display:none !important;"></button>
+                                <table id="employee_profile_reimburse_tree_view_table" class="table" cellspacing="0" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col"><input style="margin-left: 18px;margin-top: 4px;position: relative;" id="employee_profile_id" class="form-check-input actions_employee_profile_input check_all" type="checkbox"/></th>
+                                            <th scope="col">Reimburse ID</th>
+                                            <th scope="col">Employee</th>
+                                            <th scope="col">Customer Name</th>
+                                            <th scope="col">Description</th>
+                                            <th scope="col">Invoice Number</th>
+                                            <th scope="col">Invoice Date</th>
+                                            <th scope="col">Creation Date</th>
+                                            <th scope="col">Approved Date</th>
+                                            <th scope="col">Total Amount</th>
+                                            <th scope="col">Status</th>
+                                            <th scope="col">Payment Status</th>
+                                            <th scope="col" t-if="session.is_admin">Tax Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="result" t-as="asset">
+                                            <tr t-att-id="asset[0]" class="employee_profile_reimburse_tree">
+                                                <td style="width:9%;">
+                                                    <input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_employee_profile_reimburse_input chk" t-att-id="asset[0]" type="checkbox"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[1]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                                                    <t t-esc="asset[1]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[4]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                                                    <t t-esc="asset[4]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[2]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                                                    <t t-esc="asset[2]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[3]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                                                    <t t-esc="asset[3]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 10% !important;">
+                                                    <t t-esc="asset[5]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 10% !important;">
+                                                    <t t-esc="asset[6]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 10% !important;">
+                                                    <t t-esc="asset[12]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 10% !important;">
+                                                    <t t-esc="asset[13]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 8% !important;">
+                                                    <t t-esc="asset[7]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 8% !important;">
+                                                    <t t-esc="asset[9]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 8% !important;">
+                                                    <t t-esc="asset[10]"/>
+                                                </td>
+                                                <td class="employee_reimbursement_tree_data" style="width: 8% !important;" t-if="session.is_admin">
+                                                    <t t-esc="asset[11]"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                         </div>
+                      </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalReimbursePayment" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalReimbursePaymentLabel">Reimburse Payment Process</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;text-align:center;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-floating">
+                                    <input type="text" id="payment_date" class="form-control date-picker" placeholder="Payment Date" autocomplete="off" onkeydown="return allow_tab_key(event);"/>
+                                    <label for="payment_date">Payment Date</label>
+                                    <a class="form-icon" href="javascript:;"><i class="evi-calender-alt-2"></i></a>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-2">
+                                <div class="form-floating">
+                                    <textarea class="form-control" style="min-height: 100px;" id="payment_description" placeholder="Description"></textarea>
+                                    <label for="payment_description">Description</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary save_reimburse_payment_processed_form">Save</button>
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalReimburseTax" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalReimburseTaxLabel">Reimburse Tax Process</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-floating">
+                                    <select class="form-select select-search tax_filed_period" id="tax_filed_period"></select>
+                                    <label for="tax_filed_period">Month/Year</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-2">
+                                <div class="form-floating">
+                                    <select class="form-select select-search tax_status" id="tax_status">
+                                        <option value="">Select</option>
+                                        <option value="Filed">Filed</option>
+                                        <option value="Input Credit Not Applicable">Input Credit Not Applicable</option>
+                                    </select>
+                                    <label for="tax_status">Tax Status</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mt-2">
+                                <div class="form-floating">
+                                    <textarea class="form-control" style="min-height: 100px;" id="tax_description" placeholder="Description"></textarea>
+                                    <label for="tax_description">Description</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary save_reimburse_tax_processed_form">Save</button>
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalExportReimburseData" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalExportReimburseDataLabel">Export Reimbursement Data</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;">
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <div class="form-floating">
+                                    <select class="form-select select-search reimburse_export_fiscal_period_class" id="reimburse_export_fiscal_period"></select>
+                                    <label for="reimburse_export_fiscal_period_class">Month/Year</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-floating">
+                                    <select class="form-select select-search reimburse_export_fiscal_year_class" id="reimburse_export_fiscal_year"></select>
+                                    <label for="reimburse_export_fiscal_year">Year</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary export_approved_reimburse_data">Export</button>
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modalExportReimburseDataFilters" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered" style="max-width:70% !important;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalExportReimburseDataFiltersLabel">Export Reimbursement Data with Filters</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body" style="height:fit-content;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="row mb-2">
+                                    <div class="col">
+                                        <div class="d-flex ml-3 mt-2">
+                                            <div class="btn-group" role="group">
+                                                <input type="checkbox" class="btn-check" name="modal_employee_status_group_filter" value="All" id="modal_employee_ftr_all" autocomplete="off" checked="1"/>
+                                                <label class="btn btn-outline-secondary " for="modal_employee_ftr_all" style="border-top-left-radius: 25px !important;border-bottom-left-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">All</label>
+                                                <input type="checkbox" class="btn-check" name="modal_employee_status_group_filter" value="Initiated" id="modal_employee_ftr_initiated" autocomplete="off"/>
+                                                <label class="btn btn-outline-secondary " for="modal_employee_ftr_initiated" style="font-size:16px !important;border:1px solid #ccc;">Initiated</label>
+                                                <input type="checkbox" class="btn-check" name="modal_employee_status_group_filter" value="Submitted" id="modal_employee_ftr_submitted" autocomplete="off"/>
+                                                <label class="btn btn-outline-secondary " for="modal_employee_ftr_submitted" style="font-size:16px !important;border:1px solid #ccc;">Submitted</label>
+                                                <input type="checkbox" class="btn-check" name="modal_employee_status_group_filter" value="Approved" id="modal_employee_ftr_approved" autocomplete="off"/>
+                                                <label class="btn btn-outline-secondary " for="modal_employee_ftr_approved" style="font-size:16px !important;border:1px solid #ccc;">Approved</label>
+                                                <input type="checkbox" class="btn-check" name="employee_status_group_filter" value="Rejected" id="modal_employee_ftr_rejected" autocomplete="off"/>
+	                                            <label class="btn btn-outline-secondary " for="modal_employee_ftr_rejected" style="border-top-right-radius: 25px !important;border-bottom-right-radius: 25px !important;font-size:16px !important;border:1px solid #ccc;">Rejected</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                     <div class="col">
+                                         <div class="form-floating mt-1">
+                                            <select class="form-select select-search" id="modal_reimburse_payment_type">
+                                                <option value="">Select</option>
+                                                <option value="Initiated">Initiated</option>
+                                                <option value="Reimbursed">Reimbursed</option>
+                                                <option value="Not Applicable">Not Applicable</option>
+                                            </select>
+                                            <label for="reimburse_payment_type">Payment Status</label>
+                                        </div>
+                                     </div>
+                                    <div class="col">
+                                        <div class="form-floating mt-1">
+                                            <select class="form-select select-search" id="modal_reimburse_tax_type">
+                                                <option value="">Select</option>
+                                                <option value="Not Filed">Not Filed</option>
+                                                <option value="Filed">Filed</option>
+                                                <option value="Not Applicable">Not Applicable</option>
+                                                <option value="Input Credit Not Applicable">Input Credit Not Applicable</option>
+                                            </select>
+                                            <label for="reimburse_tax_type">Tax Status</label>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-floating mt-1">
+                                            <select class="form-select select-search" id="modal_reimburse_date_filter_applies">
+                                                <option value="">Select</option>
+                                                <option value="Payment">Payment</option>
+                                                <option value="Tax">Tax</option>
+                                            </select>
+                                            <label for="reimburse_tax_type">Date Applies On</label>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="form-floating mt-1">
+                                            <select class="form-select select-search period_tree_filter" id="modal_period_tree_filter"></select>
+                                            <label for="period_tree_filter">Month/Year</label>
+                                        </div>
+                                    </div>
+                                </div>
+                              </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-primary export_filtered_reimburse_data">Export</button>
+                        <button class="btn btn-outline-primary" data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <t t-call="EmployeeFormModals"/>
+    </t>
+
+    <t t-name="EmployeeReimbursementTreeHeader">
+        <script>
+        $(".employee_home_nav").bind("click", (function() {
+            $(".o_menu_brand").click();
+        }));
+
+        $(".reimburse_clone_header").bind("click", (function() {
+            $(".reimburse_clone_form").click();
+        }));
+        $(".approve_reimburse_header").bind("click", (function() {
+            $(".approve_reimburse_form").click();
+        }));
+        $(".reject_reimburse_header").bind("click", (function() {
+            $(".reject_reimburse_form").click();
+        }));
+        $(".export_approved_reimburse_header").bind("click", (function() {
+            $(".export_approved_reimburse_form").click();
+        }));
+        $(".export_filters_reimburse_header").bind("click", (function() {
+            $(".export_filters_reimburse_form").click();
+        }));
+        $(".create_reimburse_header").bind("click", (function() {
+            $(".create_reimburse_form").click();
+        }));
+        $(".reimburse_payment_processed_header").bind("click", (function() {
+            $(".reimburse_payment_processed_form").click();
+        }));
+        $(".reimburse_tax_processed_header").bind("click", (function() {
+            $(".reimburse_tax_processed_form").click();
+        }));
+        $(".reimburse_breadcrumb_home").bind("click", (function() {
+            $(".reimburse_breadcrumb_home_form").click();
+        }));
+        </script>
+        <div class="page-title">
+            <div class="container-outer">
+                <h2>
+                    <a href="javascript:;" class="btn btn-outline-primary btn-sm reimburse_breadcrumb_home" t-if="isFromScreen">
+                        <i class="evi-arrow-left"></i>
+                    </a>
+                        <![CDATA[&nbsp;]]>Employee Reimbursements
+                </h2>
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item active employee_home_nav">
+                        <a href="javascript:;">Home</a>
+                    </li>
+                    <li class="breadcrumb-item">Employee Reimbursements</li>
+                </ol>
+                <ul class="list-links right" t-if="session.is_admin">
+                    <li class="employee_tree_actions" style="display:none;">
+                        <div class="dropdown">
+                        <a href="javascript:;" class="btn btn-outline-primary employee_actions_button_header dropdown-toggle" data-bs-toggle="dropdown">Actions</a> <!--  style="display:none;" -->
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item reimburse_clone_header" href="javascript:;" style="display:none;">Clone Reimbursement</a></li>
+                                <li><a class="dropdown-item approve_reimburse_header" href="javascript:;" style="display:none;">Approve Reimbursement</a></li>
+                                <li><a class="dropdown-item reject_reimburse_header" href="javascript:;" style="display:none;">Reject Reimbursement</a></li>
+                                <li><a class="dropdown-item reimburse_payment_processed_header" href="javascript:;" style="display:none;">Reimburse Payment Processed</a></li>
+                                <li><a class="dropdown-item reimburse_tax_processed_header" href="javascript:;" style="display:none;">Reimburse Tax Processed</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <button class="btn btn-outline-primary export_approved_reimburse_header">Export</button>
+                    <button class="btn btn-outline-primary export_filters_reimburse_header">Export with Filters</button>
+                    <button class="btn btn-primary create_reimburse_header">Create</button>
+                </ul>
+                <ul class="list-links right" t-if="session.is_hrms_employee">
+                    <li>
+                        <button class="btn btn-primary create_reimburse_header">Create</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+   </t>
+
+    <t t-name='employee_profile_reimburse_new_row'>
+        <tr t-att-id="asset[0]">
+            <td style="width:9%;">
+                <input style="margin-left: 18px;margin-top: 4px;position: relative;" class="form-check-input actions_employee_profile_reimburse_input chk" t-att-id="asset[0]" type="checkbox"/>
+            </td>
+            <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[1]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                <t t-esc="asset[1]"/>
+            </td>
+            <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[4]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                <t t-esc="asset[4]"/>
+            </td>
+            <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[2]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                <t t-esc="asset[2]"/>
+            </td>
+            <td href="javascript:;" data-bs-toggle="tooltip" data-bs-placement="top" t-att-title="asset[3]" style="text-overflow: ellipsis;overflow: hidden;max-width:9%;white-space:nowrap;width:8%;">
+                <t t-esc="asset[3]"/>
+            </td>
+            <td style="width:9%;">
+                <t t-esc="asset[5]"/>
+            </td>
+            <td style="width:9%;">
+                <t t-esc="asset[6]"/>
+            </td>
+            <td style="width:9%;">
+                <t t-esc="asset[12]"/>
+            </td>
+            <td style="width:9%;">
+                <t t-esc="asset[13]"/>
+            </td>
+            <td style="width:9%;">
+                <t t-esc="asset[7]"/>
+            </td>
+            <td style="width:9%;">
+                <t t-esc="asset[9]"/>
+            </td>
+            <td style="width:9%;">
+                <t t-esc="asset[10]"/>
+            </td>
+            <td t-if="session.is_admin" style="width:9%;">
+                <t t-esc="asset[11]"/>
+            </td>
+        </tr>
+    </t>
+
+    <t t-name ='item_gst_new_row'>
+        <t t-if='data.length'>
+            <t t-foreach="data" t-as='rec'>
+                <tr class="reimbursement_line" t-att-id='rec["id"]'>
+                    <td>
+                        <input type="text" placeholder='Line Description' class="form-control item_description" t-att-value="rec['item_description'] || '' " autocomplete="off"/>
+                    </td>
+                    <td>
+                        <input type="text" percentage_field="true" class="form-control line_gst_data item_gst_amount" t-att-value="rec['item_cgst_amount'] || '0.00' " autocomplete="off" onkeypress='return isNumericKey(event);'/>
+                    </td>
+                    <td>
+                        <input type="text" percentage_field="true" class="form-control line_gst_data item_gst_amount" t-att-value="rec['item_sgst_amount'] || '0.00' " autocomplete="off" onkeypress='return isNumericKey(event);'/>
+                    </td>
+                    <td>
+                        <input type="text" percentage_field="true" class="form-control line_gst_data item_gst_amount" t-att-value="rec['item_igst_amount'] || '0.00' " autocomplete="off" onkeypress='return isNumericKey(event);'/>
+                    </td>
+                    <td>
+                        <input type="text" percentage_field="true" class="form-control line_gst_data item_total_amount" t-att-value="rec['item_total_amount'] || '0.00' " autocomplete="off" onkeypress='return isNumericKey(event);'/>
+                    </td>
+                    <t t-if="form_status=='Initiated' || form_status == undefined"><td class="text-center">
+                        <i class="fa fa-trash delete_gst_item" style="cursor:pointer;"></i>
+                    </td></t>
+                </tr>
+            </t>
+        </t>
+        <t t-else="">
+            <tr class="odd"><td valign="top" colspan="6" class="dataTables_empty" style="text-align:center;">No Reimbursement Line</td></tr>
+        </t>
+    </t>
+</templates>
